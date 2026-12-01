@@ -37,3 +37,33 @@ func hsl_to_color(hsl: Vector4) -> Color:
 	hsv.h = hsl.x
 	
 	return hsv
+
+func get_grid_lines(canvas_size: Vector2i, canvas_zoom: float, cell_size: int = 1) -> PackedVector2Array:
+	var lines: PackedVector2Array = []
+	
+	var canvas_pixel_width = canvas_zoom
+	var canvas_pixel_height = canvas_zoom
+	
+	var visible_rect = StateManager.canvas_visible_rect
+	var v_line_start = max(0.0, visible_rect.position.x)
+	var v_line_end = min(canvas_size.x + 1, visible_rect.position.x + visible_rect.size.x)
+	var h_line_start = max(0.0, visible_rect.position.y)
+	var h_line_end = min(canvas_size.y + 1, visible_rect.position.y + visible_rect.size.y)
+	
+	for i in range(v_line_start, v_line_end):
+		if i % cell_size != 0: continue
+		var pos_x = (canvas_pixel_width * i)
+		var start = Vector2(pos_x, 0)
+		var end = Vector2(pos_x, canvas_size.y * canvas_zoom)
+		lines.append(start)
+		lines.append(end)
+	
+	for i in range(h_line_start, h_line_end):
+		if i % cell_size != 0: continue
+		var pos_y = (canvas_pixel_height * i)
+		var start = Vector2(0, pos_y)
+		var end = Vector2(canvas_size.x * canvas_zoom, pos_y)
+		lines.append(start)
+		lines.append(end)
+	
+	return lines

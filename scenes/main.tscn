@@ -39,6 +39,7 @@
 [ext_resource type="Script" uid="uid://bryq8yorteqgj" path="res://scripts/ui/project_tabs/project_tab_spacer.gd" id="24_fv21b"]
 [ext_resource type="Script" uid="uid://clns7xp5pku77" path="res://scripts/ui/sidebar_panels/left_sidebar.gd" id="36_t5ykj"]
 [ext_resource type="Script" uid="uid://ctsicakeb7oem" path="res://scripts/ui/sidebar_panels/panel_template.gd" id="37_augu2"]
+[ext_resource type="Script" uid="uid://cu0pdhgwovgyu" path="res://scripts/ui/viewport/canvas_chunk_grid.gd" id="43_152kg"]
 [ext_resource type="Script" uid="uid://b85bbnwxpi2qy" path="res://scripts/ui/viewport/canvas_content_container.gd" id="43_tm6hj"]
 [ext_resource type="Texture2D" uid="uid://b4o436yvgbe47" path="res://resources/icons/panel_tools/zoom.svg" id="45_0loja"]
 [ext_resource type="Script" uid="uid://duw2irtyswalo" path="res://scripts/ui/viewport/basic_brush_cursor.gd" id="46_ro3en"]
@@ -567,6 +568,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("73_155or")
+
+[node name="CanvasChunkGrid" type="Control" parent="VBoxContainer/MainContainer/VBoxContainer/ViewportWrapper/EditorViewport/CanvasMargin/CanvasWrapper/CanvasTransformControl/CanvasOverlayContainer" unique_id=1472744453]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("43_152kg")
 
 [node name="VisibilityPortionTester" type="Control" parent="VBoxContainer/MainContainer/VBoxContainer/ViewportWrapper/EditorViewport/CanvasMargin/CanvasWrapper/CanvasTransformControl" unique_id=1922597144]
 anchors_preset = 0
