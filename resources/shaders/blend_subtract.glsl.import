@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://l230xu014pie"
+path="res://.godot/imported/blend_subtract.glsl-8b69e6f03a9aec1ff6cb13b04406f028.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_subtract.glsl"
+dest_files=["res://.godot/imported/blend_subtract.glsl-8b69e6f03a9aec1ff6cb13b04406f028.res"]
+
+[params]
+

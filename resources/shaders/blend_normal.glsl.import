@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b2atm2388viu8"
+path="res://.godot/imported/blend_normal.glsl-8a7229f6fcf9d339fa39766ccae07f1c.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_normal.glsl"
+dest_files=["res://.godot/imported/blend_normal.glsl-8a7229f6fcf9d339fa39766ccae07f1c.res"]
+
+[params]
+

@@ -11,15 +11,20 @@ var compiler_wg_size = 32
 var shader_size = 32
 var rd_groups = ceili(float(VincentProject.chunk_size) / shader_size)
 
-# mix shader
-const shader_file_blend_mix: RDShaderFile = preload("res://resources/shaders/blend_mix.glsl")
-var shader_mix := rd.shader_create_from_spirv(shader_file_blend_mix.get_spirv())
-var pipeline_shader_mix := rd.compute_pipeline_create(shader_mix)
+# blend normal shader
+const shader_file_blend_normal: RDShaderFile = preload("res://resources/shaders/blend_normal.glsl")
+var shader_normal := rd.shader_create_from_spirv(shader_file_blend_normal.get_spirv())
+var pipeline_shader_normal := rd.compute_pipeline_create(shader_normal)
 
-# add shader
+# blend add shader
 const shader_file_blend_add: RDShaderFile = preload("res://resources/shaders/blend_add.glsl")
 var shader_add := rd.shader_create_from_spirv(shader_file_blend_add.get_spirv())
 var pipeline_shader_add := rd.compute_pipeline_create(shader_add)
+
+# blend subtract shader
+const shader_file_blend_subtract: RDShaderFile = preload("res://resources/shaders/blend_subtract.glsl")
+var shader_subtract := rd.shader_create_from_spirv(shader_file_blend_subtract.get_spirv())
+var pipeline_shader_subtract := rd.compute_pipeline_create(shader_subtract)
 
 class WorkspaceChunk extends RefCounted:
 	var x := 0
@@ -31,7 +36,7 @@ class WorkspaceChunk extends RefCounted:
 	var base_rid: RID
 
 enum BlendMode {
-	MIX,
+	NORMAL,
 	ADD,
 	SUBTRACT,
 	MULTIPLY,
@@ -279,13 +284,17 @@ func draw_ws_chunk(x: int, y: int, blend: BlendMode) -> void:
 	var target_shader: RID
 	var target_shader_pipeline: RID
 	
-	if (blend == BlendMode.MIX):
-		target_shader = shader_mix
-		target_shader_pipeline = pipeline_shader_mix
+	if (blend == BlendMode.NORMAL):
+		target_shader = shader_normal
+		target_shader_pipeline = pipeline_shader_normal
 	
 	if (blend == BlendMode.ADD):
 		target_shader = shader_add
 		target_shader_pipeline = pipeline_shader_add
+	
+	if (blend == BlendMode.SUBTRACT):
+		target_shader = shader_subtract
+		target_shader_pipeline = pipeline_shader_subtract
 	
 	if (target_shader == RID()):
 		rd.texture_copy(

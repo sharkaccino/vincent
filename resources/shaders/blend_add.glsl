@@ -7,6 +7,11 @@ layout(set = 0, binding = 0, rgba16f) readonly restrict uniform image2D base_ima
 layout(set = 0, binding = 1, rgba16f) readonly restrict uniform image2D ws_image;
 layout(set = 0, binding = 2, rgba16f) writeonly restrict uniform image2D output_image;
 
+// add blend
+vec3 blend(vec3 Cb, vec3 Cs) {
+  return clamp(Cb + Cs, vec3(0,0,0), vec3(1,1,1));
+}
+
 void main() {
   ivec2 uv = ivec2(gl_GlobalInvocationID.xy);
   vec4 dst_px = imageLoad(base_image, uv);
@@ -17,13 +22,16 @@ void main() {
   float as = src_px.a;
   float ab = dst_px.a;
 
-  // additive composite
+  // source-over composite
   float Fa = 1;
-  float Fb = 1;
+  float Fb = 1 - as;
+
+  // apply blend
+  Cs = (1 - ab) * Cs + ab * blend(Cb, Cs);
 
   // apply composite
-  vec3 Co = clamp(as * Cs + ab * Cb, vec3(0,0,0), vec3(1,1,1));
-  float ao = clamp(as + ab, 0, 1);
+  vec3 Co = clamp(as * Fa * Cs + ab * Fb * Cb, vec3(0,0,0), vec3(1,1,1));
+  float ao = clamp(as * 1 + ab * (1 - as), 0, 1);
   Co /= ao;
 
   vec4 output_color = vec4(Co, ao);
