@@ -9,18 +9,24 @@ layout(set = 0, binding = 2, rgba16f) writeonly restrict uniform image2D output_
 
 void main() {
   ivec2 uv = ivec2(gl_GlobalInvocationID.xy);
-  vec4 basepx = imageLoad(base_image, uv);
-  vec4 wspx = imageLoad(ws_image, uv);
+  vec4 dst_px = imageLoad(base_image, uv);
+  vec4 src_px = imageLoad(ws_image, uv);
 
-  vec4 output_color = basepx;
+  vec3 Cs = src_px.rgb;
+  vec3 Cb = dst_px.rgb;
+  float as = src_px.a;
+  float ab = dst_px.a;
 
-  if (output_color.a == 0) {
-    output_color = wspx;
-  } else {
-    output_color.rgb = wspx.rgb * wspx.a + output_color.rgb * output_color.a * (1.0 - wspx.a);
-    output_color.a = wspx.a + output_color.a * (1.0 - wspx.a);
-    output_color.rgb /= output_color.a;
-  }
+  // additive composite
+  float Fa = 1;
+  float Fb = 1;
+
+  // apply composite
+  vec3 Co = clamp(as * Cs + ab * Cb, vec3(0,0,0), vec3(1,1,1));
+  float ao = clamp(as + ab, 0, 1);
+  Co /= ao;
+
+  vec4 output_color = vec4(Co, ao);
 
   imageStore(output_image, uv, output_color);
 }
