@@ -69,7 +69,7 @@ void main() {
     ))
   );
 
-  // stop here if the current pixel is gauranteed to be unaffected
+  // stop here if the current pixel is guaranteed to be unaffected
   // imageStore(image, uv, vec4(vec3(0), 1));
 
   if (uv.x < point_top_left.x) return;

@@ -42,27 +42,41 @@ class Layer:
 		if (data.get_size() != _size):
 			return ERR_INVALID_DATA
 		
-		chunks = []
+		chunks.clear()
 		
-		var r_width = _size.x
-		var r_height = _size.y
+		#var r_width = _size.x
+		#var r_height = _size.y
 		
+		if (data.is_invisible()):
+			for i in range(_chunk_count.x * _chunk_count.y):
+				chunks.append(null)
+			return OK
+			
 		for y in range(_chunk_count.y):
-			r_width = _size.x
 			for x in range(_chunk_count.x):
+				var chunk_width = VincentProject.chunk_size
+				var chunk_height = VincentProject.chunk_size
+				if (x + 1 == _chunk_count.x):
+					chunk_width = _size.x % VincentProject.chunk_size
+				if (y + 1 == _chunk_count.y):
+					chunk_height = _size.y % VincentProject.chunk_size
+				
 				var chunk_data = data.get_region(Rect2i(
 					VincentProject.chunk_size * x,
 					VincentProject.chunk_size * y,
-					min(VincentProject.chunk_size, r_width),
-					min(VincentProject.chunk_size, r_height)
+					chunk_width,
+					chunk_height
 				))
+				
+				prints("created baked chunk (", chunk_width, "x", chunk_height, ") at", x, y)
 				
 				# for debugging
 				#chunk_data.fill(Color(randf(), randf(), randf()))
 				
-				chunks.append(chunk_data)
-				r_width -= VincentProject.chunk_size
-			r_height -= VincentProject.chunk_size
+				if (chunk_data.is_invisible()):
+					chunks.append(null)
+				else:
+					chunks.append(chunk_data)
 		return OK
 		
 

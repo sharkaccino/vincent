@@ -67,3 +67,14 @@ func get_grid_lines(canvas_size: Vector2i, canvas_zoom: float, cell_size: int = 
 		lines.append(end)
 	
 	return lines
+
+## Converts 2D coordinates into a 1D index. 
+## Returns -1 if given coord is out-of-bounds, or grid size is <1 on either dimension.
+func grid_coord_to_index(x: int, y: int, grid_size: Vector2i) -> int:
+	if x < 0: return -1
+	if y < 0: return -1
+	if x >= grid_size.x: return -1
+	if y >= grid_size.y: return -1
+	if grid_size.x < 1: return -1
+	if grid_size.y < 1: return -1
+	return (grid_size.x * y) + x

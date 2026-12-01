@@ -20,11 +20,8 @@ var brush_shader = rd.shader_create_from_spirv(brush_shader_file.get_spirv())
 var rd_storage_buffer: RID
 var rd_stamping_buffer: RID
 
-var affected_chunks: Array[Vector2i] = []
-
 func update_canvas(target_pos: Vector2, target_size: float) -> void:
-	var pipeline := rd.compute_pipeline_create(brush_shader)
-	
+	# TODO: cache this?
 	var last_stamp_data := rd.buffer_get_data(rd_stamping_buffer).to_float32_array()
 	var last_stamp := {
 		"chunk_x": last_stamp_data[0],
@@ -33,6 +30,21 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 		"y": last_stamp_data[3],
 		"brush_size": last_stamp_data[4],
 	}
+	
+	var last_stamp_pos_exact = Vector2(
+		last_stamp.x + (VincentProject.chunk_size * last_stamp.chunk_x),
+		last_stamp.y + (VincentProject.chunk_size * last_stamp.chunk_y)
+	)
+	
+	var dist = target_pos.distance_to(last_stamp_pos_exact)
+	if (dist != 0):
+		var dist_target_size = (target_size / 2) * (spacing_input.value / 100)
+		var dist_last_size = (last_stamp.brush_size / 2) * (spacing_input.value / 100)
+		
+		if ((dist - dist_target_size) - (dist_last_size) <= 0):
+			return
+	
+	var pipeline := rd.compute_pipeline_create(brush_shader)
 	
 	var point_top_left = Vector2(
 		min(
@@ -65,16 +77,12 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 		floori(float(point_bottom_right.x) / VincentProject.chunk_size),
 		floori(float(point_bottom_right.y) / VincentProject.chunk_size)
 	)
-	#print(last_stamp)
-	#prints(chunk_top_left, chunk_bottom_right)
 	
 	var project := StateManager.get_active_project()
 	var chunk_limit = (project.chunks.x * project.chunks.y) - 1
 	var target_chunk := Vector2i(chunk_top_left.x, chunk_top_left.y)
 	# TODO: use secondary color if drawing started with right-click
 	var current_color := StateManager.primary_color
-	
-	#print(target_chunk)
 	
 	# i cant believe do...while loops don't exist in gdscript
 	while true:
@@ -130,7 +138,10 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 			var image_uniform := RDUniform.new()
 			image_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
 			image_uniform.binding = 2
-			image_uniform.add_id(CanvasManager.chunks[chunk_idx].texture_rd_rid)
+			image_uniform.add_id(CanvasManager.get_workspace_chunk(
+				target_chunk.x, 
+				target_chunk.y
+			))
 			
 			var uniform_set := rd.uniform_set_create([
 				parameter_uniform,
@@ -144,8 +155,11 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 			rd.compute_list_dispatch(compute_list, rd_groups, rd_groups, 1)
 			rd.compute_list_end()
 			
-			if (chunk_oob != 1.0) && affected_chunks.has(target_chunk) == false:
-				affected_chunks.append(target_chunk)
+			CanvasManager.draw_ws_chunk(
+				target_chunk.x, 
+				target_chunk.y,
+				CanvasManager.BlendMode.MIX
+			)
 			
 			rd.free_rid(uniform_set)
 				
@@ -159,7 +173,6 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 			target_chunk.x += 1
 	
 	rd.free_rid(pipeline)
-	#prints("chunks processed:", _done)
 
 func on_pointer_down(button_index: MouseButton) -> void:
 	if tool_active == false: return
@@ -221,8 +234,7 @@ func on_pointer_up(_button_index: MouseButton) -> void:
 	if drawing == false: return
 	drawing = false
 	
-	CanvasManager.bake_chunks(affected_chunks)
-	affected_chunks.clear()
+	CanvasManager.bake_ws_chunks()
 	rd.free_rid(rd_storage_buffer)
 	rd.free_rid(rd_stamping_buffer)
 

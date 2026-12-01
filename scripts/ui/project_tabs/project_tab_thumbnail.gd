@@ -32,8 +32,8 @@ func _ready() -> void:
 	if connected_project.id == 0: return
 	
 	# TODO: use texture2DRD instead
-	var image_data: Image = await CanvasManager.get_image()
-	texture = ImageTexture.create_from_image(image_data)
+	#var image_data: Image = await CanvasManager.get_image()
+	#texture = ImageTexture.create_from_image(image_data)
 	
 	await get_tree().process_frame
 	

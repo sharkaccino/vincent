@@ -1,6 +1,7 @@
 extends Control
 
 var ci_rid
+var chunks_rendered: Array[Vector2i] = []
 
 func update_view_mode(new_value: Enums.ViewMode) -> void:
 	# default values
@@ -54,28 +55,40 @@ func on_resized() -> void:
 	var xform = Transform2D().scaled(Vector2(width_diff, height_diff))
 	RenderingServer.canvas_item_set_transform(ci_rid, xform)
 
-func redraw_chunks() -> void:
+func build_chunk_single(x, y) -> void:
+	var project = StateManager.get_active_project()
+	if (project.id == 0): return
+	
+	if (chunks_rendered.has(Vector2i(x, y))): return
+	var index = Utils.grid_coord_to_index(x, y, project.chunks)
+	if (index < 0): return
+	var chunk = CanvasManager.displayed_chunks[index]
+	
+	if (chunk == null): return
+	
+	RenderingServer.canvas_item_add_texture_rect(
+		ci_rid, 
+		Rect2(
+			VincentProject.chunk_size * x,
+			VincentProject.chunk_size * y,
+			chunk.get_width(),
+			chunk.get_height()
+		), 
+		chunk
+	)
+	
+	chunks_rendered.append(Vector2i(x, y))
+	RenderingServer.canvas_item_reset_physics_interpolation(ci_rid)
+
+func build_chunks() -> void:
 	RenderingServer.canvas_item_clear(ci_rid)
+	chunks_rendered.clear()
 	var project = StateManager.get_active_project()
 	if (project.id == 0): return
 	
 	for y in range(project.chunks.y):
 		for x in range(project.chunks.x):
-			var index = (project.chunks.x * y) + x
-			var chunk: Texture2DRD = CanvasManager.chunks[index]
-			
-			RenderingServer.canvas_item_add_texture_rect(
-				ci_rid, 
-				Rect2(
-					VincentProject.chunk_size * x,
-					VincentProject.chunk_size * y,
-					chunk.get_width(),
-					chunk.get_height()
-				), 
-				chunk
-			)
-			
-			RenderingServer.canvas_item_reset_physics_interpolation(ci_rid)
+			build_chunk_single(x, y)
 			
 	on_resized() # ensure large canvases are loaded in at the correct scale
 
@@ -84,6 +97,7 @@ func _ready() -> void:
 	RenderingServer.canvas_item_set_parent(ci_rid, get_canvas_item())
 	RenderingServer.canvas_item_set_material(ci_rid, material)
 	
-	CanvasManager.chunks_rebuilt.connect(redraw_chunks)
+	CanvasManager.chunks_rebuilt.connect(build_chunks)
+	CanvasManager.chunk_update.connect(build_chunk_single)
 	StateManager.view_mode_changed.connect(update_view_mode)
 	resized.connect(on_resized)

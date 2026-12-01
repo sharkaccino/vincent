@@ -3,21 +3,13 @@
 [ext_resource type="Theme" uid="uid://n486m4af3wkh" path="res://resources/themes/DarkTheme.tres" id="1_iegue"]
 [ext_resource type="Script" uid="uid://dgk1ocg26upn" path="res://plugins/_builtin/tools/paintbrush/scripts/paintbrush.gd" id="2_iegue"]
 
-[sub_resource type="Texture2DRD" id="Texture2DRD_cpxhb"]
-
 [node name="PaintbrushSettings" type="PanelContainer" unique_id=443640056]
-offset_right = 185.0
-offset_bottom = 169.0
+custom_minimum_size = Vector2(200, 0)
+offset_right = 200.0
+offset_bottom = 202.0
 theme = ExtResource("1_iegue")
 script = ExtResource("2_iegue")
 metadata/tool_id = ""
-
-[node name="PaintbrushRD" type="TextureRect" parent="." unique_id=1109743755]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-texture = SubResource("Texture2DRD_cpxhb")
-expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1263199386]
 layout_mode = 2
@@ -69,6 +61,32 @@ update_on_text_changed = true
 suffix = "%"
 select_all_on_focus = true
 
+[node name="OpacityControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=604657039]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OpacityControl" unique_id=1137364126]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opacity"
+
+[node name="OpacityInput" type="SpinBox" parent="MarginContainer/VBoxContainer/OpacityControl" unique_id=1691175992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+rounded = true
+update_on_text_changed = true
+suffix = "%"
+select_all_on_focus = true
+
+[node name="AccumulateControl" type="CheckButton" parent="MarginContainer/VBoxContainer" unique_id=1750864988]
+modulate = Color(1, 1, 1, 0.5019608)
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "Accumulate"
+
 [node name="SpacingControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=690008352]
 layout_mode = 2
 
@@ -89,11 +107,24 @@ update_on_text_changed = true
 suffix = "%"
 select_all_on_focus = true
 
-[node name="AccumulateControl" type="CheckButton" parent="MarginContainer/VBoxContainer" unique_id=1750864988]
-visible = false
+[node name="JitterControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1377276510]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/JitterControl" unique_id=1755050258]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Jitter"
+
+[node name="JitterInput" type="SpinBox" parent="MarginContainer/VBoxContainer/JitterControl" unique_id=873517569]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
-text = "Accumulate"
+size_flags_horizontal = 3
+max_value = 1000.0
+update_on_text_changed = true
+suffix = "%"
+select_all_on_focus = true
 
 [node name="BlendControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=987877348]
 visible = false
@@ -102,15 +133,18 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BlendControl" unique_id=280317854]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Blend Mode"
+text = "Blending Mode"
+text_overrun_behavior = 5
 
 [node name="BlendModeInput" type="OptionButton" parent="MarginContainer/VBoxContainer/BlendControl" unique_id=1151765124]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 selected = 0
 item_count = 4
-popup/item_0/text = "Mix (Default)"
+popup/item_0/text = "Mix"
 popup/item_0/id = 0
 popup/item_1/text = "Add"
 popup/item_1/id = 1

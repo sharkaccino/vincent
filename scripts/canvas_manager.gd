@@ -1,11 +1,61 @@
 extends Node
 
-var chunks: Array[Texture2DRD] = []
+var displayed_chunks: Array[Texture2DRD] = []
 var rd = RenderingServer.get_rendering_device()
 var _overlay_container
-var compiler_shader_file = preload("res://resources/chunk_builder.glsl")
+
+const compiler_shader_file: RDShaderFile = preload("res://resources/chunk_builder.glsl")
 var compiler_wg_size = 32
-var _compiling = false
+#var _compiling = false
+
+var shader_size = 32
+var rd_groups = ceili(float(VincentProject.chunk_size) / shader_size)
+
+# mix shader
+const shader_file_blend_mix: RDShaderFile = preload("res://resources/shaders/blend_mix.glsl")
+var shader_mix := rd.shader_create_from_spirv(shader_file_blend_mix.get_spirv())
+var pipeline_shader_mix := rd.compute_pipeline_create(shader_mix)
+
+# add shader
+const shader_file_blend_add: RDShaderFile = preload("res://resources/shaders/blend_add.glsl")
+var shader_add := rd.shader_create_from_spirv(shader_file_blend_add.get_spirv())
+var pipeline_shader_add := rd.compute_pipeline_create(shader_add)
+
+class WorkspaceChunk extends RefCounted:
+	var x := 0
+	var y := 0
+	var width := 1
+	var height := 1
+	var index := 0
+	var rid: RID
+	var base_rid: RID
+
+enum BlendMode {
+	MIX,
+	ADD,
+	SUBTRACT,
+	MULTIPLY,
+	DIVIDE,
+	REPLACE,
+	#SCREEN,
+	#OVERLAY,
+	#DARKEN,
+	#LIGHTEN,
+	#COLOR_DODGE,
+	#COLOR_BURN,
+	#HARD_LIGHT
+	#SOFT_LIGHT
+	#DIFFERENCE,
+	#EXCLUSION
+	#HUE,
+	#SATURATION,
+	#LUMINOSITY
+	#COLOR
+}
+
+var workspace_chunks: Array[WorkspaceChunk] = []
+
+var oob_chunk: RID
 
 # TODO: move these to user config
 var grid_size = 12
@@ -17,7 +67,7 @@ signal chunks_rebuilt
 signal chunk_update
 @warning_ignore("unused_signal")
 signal canvas_update
-signal _compilation_finish
+#signal _compilation_finish
 
 func add_overlay(node: Node) -> void:
 	_overlay_container.add_child(node)
@@ -25,17 +75,19 @@ func add_overlay(node: Node) -> void:
 func redraw_chunk(x: int, y: int) -> void:
 	var project = StateManager.get_active_project()
 	if (project.id == 0): return
-	var index = (project.chunks.x * y) + x
+	var index = Utils.grid_coord_to_index(x, y, project.chunks)
+	if (index < 0): return
 	# TODO: compile chunks from all layers
 	var chunk: Image = project.layers[0].chunks[index]
-	rd.texture_update(chunks[index].texture_rd_rid, 0, chunk.get_data())
+	rd.texture_update(displayed_chunks[index].texture_rd_rid, 0, chunk.get_data())
 	chunk_update.emit(x, y)
 
 func rebuild_chunks() -> void:
-	for tex in chunks:
+	for tex in displayed_chunks:
+		if (tex == null): continue
 		rd.free_rid(tex.texture_rd_rid)
 	
-	chunks.clear()
+	displayed_chunks.clear()
 	var project = StateManager.get_active_project()
 	if (project.id == 0): 
 		chunks_rebuilt.emit()
@@ -43,9 +95,13 @@ func rebuild_chunks() -> void:
 	
 	for y in range(project.chunks.y):
 		for x in range(project.chunks.x):
-			var index = (project.chunks.x * y) + x
+			var index = Utils.grid_coord_to_index(x, y, project.chunks)
 			# TODO: compile chunks from all layers
 			var chunk: Image = project.layers[0].chunks[index]
+			
+			if (chunk == null): 
+				displayed_chunks.append(null)
+				continue
 			
 			var texture_view := RDTextureView.new()
 			var texture_format := RDTextureFormat.new()
@@ -56,16 +112,260 @@ func rebuild_chunks() -> void:
 				RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
 				RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
 				RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
+				RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT +
 				RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
 			)
 			
+			#var cstart = Time.get_ticks_usec()
 			var rd_texture = rd.texture_create(texture_format, texture_view, [chunk.get_data()])
+			#var cend = Time.get_ticks_usec()
+			#print("texture creation time: ", float(cend - cstart) / 1000, "ms")
+			
 			var t2drd = Texture2DRD.new()
 			t2drd.texture_rd_rid = rd_texture
-			chunks.append(t2drd)
+			displayed_chunks.append(t2drd)
 			
-	print("chunk count: ", chunks.size())
+	#print("chunk count: ", displayed_chunks.size())
 	chunks_rebuilt.emit()
+
+func get_displayed_chunk(x: int, y: int) -> RID:
+	var project = StateManager.get_active_project()
+	
+	var displayed_chunk_index = Utils.grid_coord_to_index(x, y, project.chunks)
+	if (displayed_chunk_index < 0): return oob_chunk
+	
+	var existing_chunk = displayed_chunks[displayed_chunk_index]
+	if (existing_chunk != null):
+		return existing_chunk.texture_rd_rid
+	
+	# TODO: use chunk size from config
+	var chunk_size = VincentProject.chunk_size
+	var width = chunk_size
+	var height = chunk_size
+	if (float(chunk_size * (x + 1)) / project.size.x) > 1.0:
+		width = project.size.x % chunk_size
+	if (float(chunk_size * (y + 1)) / project.size.y) > 1.0:
+		height = project.size.y % chunk_size
+	
+	var blank_data = PackedByteArray([])
+	blank_data.resize(width * height * 8)
+	blank_data.fill(0)
+	
+	var texture_view := RDTextureView.new()
+	var texture_format := RDTextureFormat.new()
+	texture_format.width = width
+	texture_format.height = height
+	texture_format.format = RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM
+	texture_format.usage_bits = (
+		RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
+		RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT +
+		RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+	)
+	
+	var id = rd.texture_create(texture_format, texture_view, [blank_data])
+	var t2drd = Texture2DRD.new()
+	t2drd.texture_rd_rid = id
+	displayed_chunks[displayed_chunk_index] = t2drd
+	#prints("new chunk created at index", displayed_chunk_index)
+	
+	return id
+
+func get_workspace_chunk(x: int, y: int) -> RID:
+	var project = StateManager.get_active_project()
+	
+	var displayed_chunk_index = Utils.grid_coord_to_index(x, y, project.chunks)
+	if (displayed_chunk_index < 0): return oob_chunk
+	
+	for find_chunk in workspace_chunks:
+		if (find_chunk.x == x && find_chunk.y == y):
+			return find_chunk.rid
+	
+	# TODO: use chunk size from config
+	var chunk_size = VincentProject.chunk_size
+	var width = chunk_size
+	var height = chunk_size
+	if (float(chunk_size * (x + 1)) / project.size.x) > 1.0:
+		width = project.size.x % chunk_size
+	if (float(chunk_size * (y + 1)) / project.size.y) > 1.0:
+		height = project.size.y % chunk_size
+	
+	var blank_data = PackedByteArray([])
+	blank_data.resize(width * height * 8)
+	blank_data.fill(0)
+	
+	var texture_view := RDTextureView.new()
+	var texture_format := RDTextureFormat.new()
+	texture_format.width = width
+	texture_format.height = height
+	texture_format.format = RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM
+	texture_format.usage_bits = (
+		RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
+		RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT +
+		RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+	)
+	
+	var ws_chunk = WorkspaceChunk.new()
+	ws_chunk.x = x
+	ws_chunk.y = y
+	ws_chunk.width = width
+	ws_chunk.height = height
+	ws_chunk.rid = rd.texture_create(texture_format, texture_view, [blank_data])
+	
+	#prints("created ws chunk (", width, "x", height, ") at", x, y)
+	
+	# TODO: use current layer
+	var displayed_chunk := get_displayed_chunk(x, y)
+	var base_chunk = rd.texture_create(texture_format, texture_view, [blank_data])
+	
+	var result = rd.texture_copy(
+		displayed_chunk, 
+		base_chunk, 
+		Vector3(0, 0, 0),
+		Vector3(0, 0, 0),
+		Vector3(width, height, 1),
+		0, 
+		0, 
+		0, 
+		0
+	)
+	
+	if (result != OK): 
+		printerr(error_string(result))
+	
+	ws_chunk.base_rid = base_chunk
+	ws_chunk.index = displayed_chunk_index
+	workspace_chunks.append(ws_chunk)
+	return ws_chunk.rid
+
+func draw_ws_chunk(x: int, y: int, blend: BlendMode) -> void:
+	var ws_chunk: WorkspaceChunk = null
+	for find_chunk in workspace_chunks:
+		if (find_chunk.x == x && find_chunk.y == y):
+			ws_chunk = find_chunk
+			break
+	if (ws_chunk == null): return
+	
+	var project = StateManager.get_active_project()
+	var displayed_chunk := get_displayed_chunk(x, y)
+	
+	# TODO: use chunk size from config
+	var chunk_size = VincentProject.chunk_size
+	var width = chunk_size
+	var height = chunk_size
+	if (float(chunk_size * (x + 1)) / project.size.x) > 1.0:
+		width = project.size.x % chunk_size
+	if (float(chunk_size * (y + 1)) / project.size.y) > 1.0:
+		height = project.size.y % chunk_size
+	
+	var base_image_uniform := RDUniform.new()
+	base_image_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+	base_image_uniform.binding = 0
+	base_image_uniform.add_id(ws_chunk.base_rid)
+	
+	var ws_image_uniform := RDUniform.new()
+	ws_image_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+	ws_image_uniform.binding = 1
+	ws_image_uniform.add_id(ws_chunk.rid)
+	
+	var output_image_uniform := RDUniform.new()
+	output_image_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+	output_image_uniform.binding = 2
+	output_image_uniform.add_id(displayed_chunk)
+	
+	var target_shader: RID
+	var target_shader_pipeline: RID
+	
+	if (blend == BlendMode.MIX):
+		target_shader = shader_mix
+		target_shader_pipeline = pipeline_shader_mix
+	
+	if (blend == BlendMode.ADD):
+		target_shader = shader_add
+		target_shader_pipeline = pipeline_shader_add
+	
+	if (target_shader == RID()):
+		rd.texture_copy(
+			ws_chunk.rid, 
+			displayed_chunk, 
+			Vector3(0,0,0), 
+			Vector3(0,0,0), 
+			Vector3(
+				width,
+				height,
+				1
+			), 0, 0, 0, 0
+		)
+	else:
+		var uniform_set := rd.uniform_set_create([
+			base_image_uniform,
+			ws_image_uniform,
+			output_image_uniform
+		], target_shader, 0)
+		
+		var compute_list := rd.compute_list_begin()
+		rd.compute_list_bind_compute_pipeline(compute_list, target_shader_pipeline)
+		rd.compute_list_bind_uniform_set(compute_list, uniform_set, 0)
+		rd.compute_list_dispatch(compute_list, rd_groups, rd_groups, 1)
+		rd.compute_list_end()
+		
+		rd.free_rid(uniform_set)
+	
+	chunk_update.emit(x, y)
+
+func bake_ws_chunks() -> void:
+	var project = StateManager.get_active_project()
+	if (project.id == 0): return
+	if (workspace_chunks.size() == 0): return
+	
+	var finished = 0
+	for ws_chunk in workspace_chunks:
+		# FIXME: the async version of this method
+		# would probably be more ideal, but my initial 
+		# implementation caused a SIGABRT when
+		# too many chunks were selected.
+		var data = rd.texture_get_data(displayed_chunks[ws_chunk.index].texture_rd_rid, 0)
+		#print("update chunk at ", index)
+		var saved_chunk: Image = project.layers[0].chunks[ws_chunk.index]
+		
+		if (saved_chunk != null):
+			saved_chunk.set_data(
+				saved_chunk.get_width(),
+				saved_chunk.get_height(),
+				false,
+				Image.FORMAT_RGBA16,
+				data
+			)
+		else:
+			# TODO: use chunk size from config
+			var chunk_size = VincentProject.chunk_size
+			var width = chunk_size
+			var height = chunk_size
+			if (float(chunk_size * (ws_chunk.x + 1)) / project.size.x) > 1.0:
+				width = project.size.x % chunk_size
+			if (float(chunk_size * (ws_chunk.y + 1)) / project.size.y) > 1.0:
+				height = project.size.y % chunk_size
+			
+			var new_chunk_img = Image.create_from_data(
+				width, 
+				height, 
+				false, 
+				Image.FORMAT_RGBA16,
+				data
+			)
+			
+			project.layers[0].chunks[ws_chunk.index] = new_chunk_img
+		
+		rd.free_rid(ws_chunk.base_rid)
+		rd.free_rid(ws_chunk.rid)
+		
+		finished += 1
+		if (finished == workspace_chunks.size()):
+			canvas_update.emit()
+			workspace_chunks.clear()
 
 func bake_chunks(coord_array: Array[Vector2i]) -> void:
 	var project = StateManager.get_active_project()
@@ -73,13 +373,14 @@ func bake_chunks(coord_array: Array[Vector2i]) -> void:
 	
 	var finished = 0
 	for coord in coord_array:
-		var index = (project.chunks.x * coord.y) + coord.x
+		var index = Utils.grid_coord_to_index(coord.x, coord.y, project.chunks)
+		if (index < 0): continue
 		
 		# FIXME: the async version of this method
 		# would be more ideal, but my initial 
 		# implementation caused a SIGABRT when
 		# too many chunks were selected.
-		var data = rd.texture_get_data(chunks[index].texture_rd_rid, 0)
+		var data = rd.texture_get_data(displayed_chunks[index].texture_rd_rid, 0)
 		#print("update chunk at ", index)
 		var saved_chunk: Image = project.layers[0].chunks[index]
 		saved_chunk.set_data(
@@ -94,120 +395,120 @@ func bake_chunks(coord_array: Array[Vector2i]) -> void:
 		if (finished == coord_array.size()):
 			canvas_update.emit()
 	
-func _compile_image() -> void:
-	var project = StateManager.get_active_project()
-	_compiling = true
-	var compiler_shader := rd.shader_create_from_spirv(compiler_shader_file.get_spirv())
-	var compiler_pipeline := rd.compute_pipeline_create(compiler_shader)
-	var wg_size := Vector2i(
-		ceili(float(project.size.x) / compiler_wg_size),
-		ceili(float(project.size.y) / compiler_wg_size)
-	)
-	
-	var compiled_image := Image.create_empty(
-		project.size.x, 
-		project.size.y, 
-		false, 
-		Image.FORMAT_RGBA16
-	)
-	
-	var init_buffer = PackedFloat32Array()
-	init_buffer.resize(5)
-	init_buffer.fill(0.0)
-	init_buffer = init_buffer.to_byte_array()
-	
-	var rd_data_buffer := rd.storage_buffer_create(init_buffer.size(), init_buffer)
-	
-	var output_texture_view := RDTextureView.new()
-	var output_texture_format := RDTextureFormat.new()
-	output_texture_format.width = project.size.x
-	output_texture_format.height = project.size.y
-	output_texture_format.format = RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM
-	output_texture_format.usage_bits = (
-		RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
-		RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
-		RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
-		RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
-	)
-	
-	var output_texture = rd.texture_create(
-		output_texture_format,
-		output_texture_view,
-		[compiled_image.get_data()]
-	)
-	
-	for y in range(project.chunks.y):
-		for x in range(project.chunks.x):
-			var chunk_tex := chunks[(project.chunks.x * y) + x].texture_rd_rid
-			
-			var chunk_data := PackedFloat32Array([
-				x,
-				y,
-				VincentProject.chunk_size,
-				project.size.x,
-				project.size.y
-			]).to_byte_array()
-			
-			rd.buffer_update(rd_data_buffer, 0, chunk_data.size(), chunk_data)
-			
-			var data_uniform := RDUniform.new()
-			data_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
-			data_uniform.binding = 0
-			data_uniform.add_id(rd_data_buffer)
-			
-			var chunk_uniform := RDUniform.new()
-			chunk_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
-			chunk_uniform.binding = 1
-			chunk_uniform.add_id(chunk_tex)
-			
-			var output_uniform := RDUniform.new()
-			output_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
-			output_uniform.binding = 2
-			output_uniform.add_id(output_texture)
-			
-			var uniform_set := rd.uniform_set_create([
-				data_uniform,
-				chunk_uniform,
-				output_uniform
-			], compiler_shader, 0)
-			
-			var compute_list := rd.compute_list_begin()
-			rd.compute_list_bind_compute_pipeline(compute_list, compiler_pipeline)
-			rd.compute_list_bind_uniform_set(compute_list, uniform_set, 0)
-			rd.compute_list_dispatch(compute_list, wg_size.x, wg_size.y, 1)
-			rd.compute_list_end()
-			
-	var callback = func(data):
-		compiled_image.set_data(
-			project.size.x,
-			project.size.y,
-			false,
-			Image.FORMAT_RGBA16,
-			data
-		)
-		
-		rd.free_rid(compiler_shader)
-		rd.free_rid(rd_data_buffer)
-		rd.free_rid(output_texture)
-		
-		_compilation_finish.emit.call_deferred(compiled_image)
-		_compiling = false
-	
-	rd.texture_get_data_async(output_texture, 0, callback)
-	
-	#var final_texture := rd.texture_get_data(output_texture, 0)
-
-func get_image() -> Image:
+#func _compile_image() -> void:
 	#var project = StateManager.get_active_project()
-	#if (project.id == 0):
-		#return
-	
-	if (_compiling == false):
-		_compile_image()
-		
-	# TODO: cache the result of this
-	var result = await _compilation_finish
-	return result
+	#_compiling = true
+	#var compiler_shader := rd.shader_create_from_spirv(compiler_shader_file.get_spirv())
+	#var compiler_pipeline := rd.compute_pipeline_create(compiler_shader)
+	#var wg_size := Vector2i(
+		#ceili(float(project.size.x) / compiler_wg_size),
+		#ceili(float(project.size.y) / compiler_wg_size)
+	#)
+	#
+	#var compiled_image := Image.create_empty(
+		#project.size.x, 
+		#project.size.y, 
+		#false, 
+		#Image.FORMAT_RGBA16
+	#)
+	#
+	#var init_buffer = PackedFloat32Array()
+	#init_buffer.resize(5)
+	#init_buffer.fill(0.0)
+	#init_buffer = init_buffer.to_byte_array()
+	#
+	#var rd_data_buffer := rd.storage_buffer_create(init_buffer.size(), init_buffer)
+	#
+	#var output_texture_view := RDTextureView.new()
+	#var output_texture_format := RDTextureFormat.new()
+	#output_texture_format.width = project.size.x
+	#output_texture_format.height = project.size.y
+	#output_texture_format.format = RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM
+	#output_texture_format.usage_bits = (
+		#RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
+		#RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
+		#RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
+		#RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+	#)
+	#
+	#var output_texture = rd.texture_create(
+		#output_texture_format,
+		#output_texture_view,
+		#[compiled_image.get_data()]
+	#)
+	#
+	#for y in range(project.chunks.y):
+		#for x in range(project.chunks.x):
+			#var chunk_tex := displayed_chunks[(project.chunks.x * y) + x].texture_rd_rid
+			#
+			#var chunk_data := PackedFloat32Array([
+				#x,
+				#y,
+				#VincentProject.chunk_size,
+				#project.size.x,
+				#project.size.y
+			#]).to_byte_array()
+			#
+			#rd.buffer_update(rd_data_buffer, 0, chunk_data.size(), chunk_data)
+			#
+			#var data_uniform := RDUniform.new()
+			#data_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
+			#data_uniform.binding = 0
+			#data_uniform.add_id(rd_data_buffer)
+			#
+			#var chunk_uniform := RDUniform.new()
+			#chunk_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+			#chunk_uniform.binding = 1
+			#chunk_uniform.add_id(chunk_tex)
+			#
+			#var output_uniform := RDUniform.new()
+			#output_uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+			#output_uniform.binding = 2
+			#output_uniform.add_id(output_texture)
+			#
+			#var uniform_set := rd.uniform_set_create([
+				#data_uniform,
+				#chunk_uniform,
+				#output_uniform
+			#], compiler_shader, 0)
+			#
+			#var compute_list := rd.compute_list_begin()
+			#rd.compute_list_bind_compute_pipeline(compute_list, compiler_pipeline)
+			#rd.compute_list_bind_uniform_set(compute_list, uniform_set, 0)
+			#rd.compute_list_dispatch(compute_list, wg_size.x, wg_size.y, 1)
+			#rd.compute_list_end()
+			#
+	#var callback = func(data):
+		#compiled_image.set_data(
+			#project.size.x,
+			#project.size.y,
+			#false,
+			#Image.FORMAT_RGBA16,
+			#data
+		#)
+		#
+		#rd.free_rid(compiler_shader)
+		#rd.free_rid(rd_data_buffer)
+		#rd.free_rid(output_texture)
+		#
+		#_compilation_finish.emit.call_deferred(compiled_image)
+		#_compiling = false
+	#
+	#rd.texture_get_data_async(output_texture, 0, callback)
+	#
+	##var final_texture := rd.texture_get_data(output_texture, 0)
+#
+#func get_image() -> Image:
+	##var project = StateManager.get_active_project()
+	##if (project.id == 0):
+		##return
+	#
+	#if (_compiling == false):
+		#_compile_image()
+		#
+	## TODO: cache the result of this
+	#var result = await _compilation_finish
+	#return result
 
 func get_alpha_checkerboard() -> ImageTexture:
 	return checkerboard
@@ -225,6 +526,32 @@ func build_alpha_checkerboard() -> void:
 	
 	checkerboard = ImageTexture.create_from_image(img)
 
+func build_oob_chunk() -> void:
+	# TODO: use chunk size from config
+	var chunk_size = VincentProject.chunk_size
+	var width = chunk_size
+	var height = chunk_size
+	
+	var blank_data = PackedByteArray([])
+	blank_data.resize(width * height * 8)
+	blank_data.fill(0)
+	
+	var texture_view := RDTextureView.new()
+	var texture_format := RDTextureFormat.new()
+	texture_format.width = width
+	texture_format.height = height
+	texture_format.format = RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM
+	texture_format.usage_bits = (
+		RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT +
+		RenderingDevice.TEXTURE_USAGE_STORAGE_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT +
+		RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT +
+		RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+	)
+	
+	oob_chunk = rd.texture_create(texture_format, texture_view, [blank_data])
+
 func _ready() -> void:
 	build_alpha_checkerboard()
+	build_oob_chunk()
 	StateManager.active_project_changed.connect(rebuild_chunks)
