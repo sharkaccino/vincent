@@ -54,11 +54,11 @@ class Layer:
 			
 		for y in range(_chunk_count.y):
 			for x in range(_chunk_count.x):
-				var chunk_width = VincentProject.chunk_size
-				var chunk_height = VincentProject.chunk_size
-				if (x + 1 == _chunk_count.x):
+				var chunk_width = min(_size.x, VincentProject.chunk_size)
+				var chunk_height = min(_size.y, VincentProject.chunk_size)
+				if (x + 1 == _chunk_count.x && _size.x > chunk_width):
 					chunk_width = _size.x % VincentProject.chunk_size
-				if (y + 1 == _chunk_count.y):
+				if (y + 1 == _chunk_count.y && _size.x > chunk_height):
 					chunk_height = _size.y % VincentProject.chunk_size
 				
 				var chunk_data = data.get_region(Rect2i(
