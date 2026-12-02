@@ -100,8 +100,8 @@ metadata/prepend_app_name = false
 
 [node name="HomepageButton" type="LinkButton" parent="MarginContainer/ContentWrapper/Control/AboutContainer/VBoxContainer" unique_id=142857388]
 layout_mode = 2
-text = "https://github.com/sharkaccino/vincent"
-uri = "https://github.com/sharkaccino/vincent"
+text = "https://codeberg.org/sharkaccino/vincent"
+uri = "https://codeberg.org/sharkaccino/vincent"
 
 [node name="LicenseContainer" type="PanelContainer" parent="MarginContainer/ContentWrapper/Control" unique_id=683990680]
 unique_name_in_owner = true

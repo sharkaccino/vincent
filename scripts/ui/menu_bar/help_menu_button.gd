@@ -3,7 +3,7 @@ extends MenuButton
 var about_window
 
 func _on_id_pressed(id) -> void:
-	if (id == 0): OS.shell_open("https://github.com/sharkaccino/vincent/issues")
+	if (id == 0): OS.shell_open("https://codeberg.org/sharkaccino/vincent/issues")
 	if (id == 1): about_window.popup()
 
 func _ready() -> void:
