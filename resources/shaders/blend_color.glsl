@@ -116,7 +116,7 @@ vec3 setLightness(vec3 C, float light) {
   g += light - getLightness(C);
   b += light - getLightness(C);
 
-  return applyToneMap(vec3(r,g,b));
+  return max(applyToneMap(vec3(r,g,b)), vec3(0));
 }
 
 // color blend (based on krita's HSY implementation)
