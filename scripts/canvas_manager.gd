@@ -35,29 +35,6 @@ class WorkspaceChunk extends RefCounted:
 	var rid: RID
 	var base_rid: RID
 
-enum BlendMode {
-	NORMAL,
-	ADD,
-	SUBTRACT,
-	MULTIPLY,
-	DIVIDE,
-	REPLACE,
-	#SCREEN,
-	#OVERLAY,
-	#DARKEN,
-	#LIGHTEN,
-	#COLOR_DODGE,
-	#COLOR_BURN,
-	#HARD_LIGHT
-	#SOFT_LIGHT
-	#DIFFERENCE,
-	#EXCLUSION
-	#HUE,
-	#SATURATION,
-	#LUMINOSITY
-	#COLOR
-}
-
 var workspace_chunks: Array[WorkspaceChunk] = []
 
 var oob_chunk: RID
@@ -246,7 +223,7 @@ func get_workspace_chunk(x: int, y: int) -> RID:
 	workspace_chunks.append(ws_chunk)
 	return ws_chunk.rid
 
-func draw_ws_chunk(x: int, y: int, blend: BlendMode) -> void:
+func draw_ws_chunk(x: int, y: int, blend: Enums.BlendMode) -> void:
 	var ws_chunk: WorkspaceChunk = null
 	for find_chunk in workspace_chunks:
 		if (find_chunk.x == x && find_chunk.y == y):
@@ -284,15 +261,15 @@ func draw_ws_chunk(x: int, y: int, blend: BlendMode) -> void:
 	var target_shader: RID
 	var target_shader_pipeline: RID
 	
-	if (blend == BlendMode.NORMAL):
+	if (blend == Enums.BlendMode.NORMAL):
 		target_shader = shader_normal
 		target_shader_pipeline = pipeline_shader_normal
 	
-	if (blend == BlendMode.ADD):
+	if (blend == Enums.BlendMode.ADD):
 		target_shader = shader_add
 		target_shader_pipeline = pipeline_shader_add
 	
-	if (blend == BlendMode.SUBTRACT):
+	if (blend == Enums.BlendMode.SUBTRACT):
 		target_shader = shader_subtract
 		target_shader_pipeline = pipeline_shader_subtract
 	

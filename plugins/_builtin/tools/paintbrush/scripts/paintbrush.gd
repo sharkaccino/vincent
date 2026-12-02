@@ -158,7 +158,7 @@ func update_canvas(target_pos: Vector2, target_size: float) -> void:
 			CanvasManager.draw_ws_chunk(
 				target_chunk.x, 
 				target_chunk.y,
-				CanvasManager.BlendMode.NORMAL
+				Enums.BlendMode.NORMAL
 			)
 			
 			rd.free_rid(uniform_set)
