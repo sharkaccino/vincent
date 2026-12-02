@@ -38,7 +38,6 @@ enum BlendMode {
 	SUBTRACT,
 	MULTIPLY,
 	DIVIDE,
-	REPLACE,
 	SCREEN,
 	OVERLAY,
 	DARKEN,
@@ -52,5 +51,6 @@ enum BlendMode {
 	HUE,
 	SATURATION,
 	LUMINOSITY,
-	COLOR
+	COLOR,
+	NO_BLEND
 }
