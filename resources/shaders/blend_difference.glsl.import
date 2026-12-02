@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://d1fxrglsh84wv"
+path="res://.godot/imported/blend_difference.glsl-8e8a6d591d46bb95087e7e3fdc554570.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_difference.glsl"
+dest_files=["res://.godot/imported/blend_difference.glsl-8e8a6d591d46bb95087e7e3fdc554570.res"]
+
+[params]
+

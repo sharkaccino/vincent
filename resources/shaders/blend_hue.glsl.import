@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://ctu4anyrwe38p"
+path="res://.godot/imported/blend_hue.glsl-7534c86b1de1f2450562f3d50a57bade.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_hue.glsl"
+dest_files=["res://.godot/imported/blend_hue.glsl-7534c86b1de1f2450562f3d50a57bade.res"]
+
+[params]
+

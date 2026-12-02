@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b7l1072u167ph"
+path="res://.godot/imported/blend_darken.glsl-9f13b0318a2572fca69649588327161c.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_darken.glsl"
+dest_files=["res://.godot/imported/blend_darken.glsl-9f13b0318a2572fca69649588327161c.res"]
+
+[params]
+

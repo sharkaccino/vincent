@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bgay6uhieuye4"
+path="res://.godot/imported/blend_luminosity.glsl-f50c02056fa1106491f3af2e6d6972bc.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_luminosity.glsl"
+dest_files=["res://.godot/imported/blend_luminosity.glsl-f50c02056fa1106491f3af2e6d6972bc.res"]
+
+[params]
+

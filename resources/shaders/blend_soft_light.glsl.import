@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cpyoxxlg5ls7v"
+path="res://.godot/imported/blend_soft_light.glsl-1a6b1965f1701c677227ccb44569d411.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_soft_light.glsl"
+dest_files=["res://.godot/imported/blend_soft_light.glsl-1a6b1965f1701c677227ccb44569d411.res"]
+
+[params]
+

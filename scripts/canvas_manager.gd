@@ -26,6 +26,106 @@ const shader_file_blend_subtract: RDShaderFile = preload("res://resources/shader
 var shader_subtract := rd.shader_create_from_spirv(shader_file_blend_subtract.get_spirv())
 var pipeline_shader_subtract := rd.compute_pipeline_create(shader_subtract)
 
+# blend multiply shader
+const shader_file_blend_multiply: RDShaderFile = preload("res://resources/shaders/blend_multiply.glsl")
+var shader_multiply := rd.shader_create_from_spirv(shader_file_blend_multiply.get_spirv())
+var pipeline_shader_multiply := rd.compute_pipeline_create(shader_multiply)
+
+# blend divide shader
+const shader_file_blend_divide: RDShaderFile = preload("res://resources/shaders/blend_divide.glsl")
+var shader_divide := rd.shader_create_from_spirv(shader_file_blend_divide.get_spirv())
+var pipeline_shader_divide := rd.compute_pipeline_create(shader_divide)
+
+# blend screen shader
+const shader_file_blend_screen: RDShaderFile = preload("res://resources/shaders/blend_screen.glsl")
+var shader_screen := rd.shader_create_from_spirv(shader_file_blend_screen.get_spirv())
+var pipeline_shader_screen := rd.compute_pipeline_create(shader_screen)
+
+# blend overlay shader
+const shader_file_blend_overlay: RDShaderFile = preload("res://resources/shaders/blend_overlay.glsl")
+var shader_overlay := rd.shader_create_from_spirv(shader_file_blend_overlay.get_spirv())
+var pipeline_shader_overlay := rd.compute_pipeline_create(shader_overlay)
+
+# blend darken shader
+const shader_file_blend_darken: RDShaderFile = preload("res://resources/shaders/blend_darken.glsl")
+var shader_darken := rd.shader_create_from_spirv(shader_file_blend_darken.get_spirv())
+var pipeline_shader_darken := rd.compute_pipeline_create(shader_darken)
+
+# blend lighten shader
+const shader_file_blend_lighten: RDShaderFile = preload("res://resources/shaders/blend_lighten.glsl")
+var shader_lighten := rd.shader_create_from_spirv(shader_file_blend_lighten.get_spirv())
+var pipeline_shader_lighten := rd.compute_pipeline_create(shader_lighten)
+
+# blend color dodge shader
+const shader_file_blend_color_dodge: RDShaderFile = preload("res://resources/shaders/blend_color_dodge.glsl")
+var shader_color_dodge := rd.shader_create_from_spirv(shader_file_blend_color_dodge.get_spirv())
+var pipeline_shader_color_dodge := rd.compute_pipeline_create(shader_color_dodge)
+
+# blend color burn shader
+const shader_file_blend_color_burn: RDShaderFile = preload("res://resources/shaders/blend_color_burn.glsl")
+var shader_color_burn := rd.shader_create_from_spirv(shader_file_blend_color_burn.get_spirv())
+var pipeline_shader_color_burn := rd.compute_pipeline_create(shader_color_burn)
+
+# blend hard light shader
+const shader_file_blend_hard_light: RDShaderFile = preload("res://resources/shaders/blend_hard_light.glsl")
+var shader_hard_light := rd.shader_create_from_spirv(shader_file_blend_hard_light.get_spirv())
+var pipeline_shader_hard_light := rd.compute_pipeline_create(shader_hard_light)
+
+# blend soft light shader
+const shader_file_blend_soft_light: RDShaderFile = preload("res://resources/shaders/blend_soft_light.glsl")
+var shader_soft_light := rd.shader_create_from_spirv(shader_file_blend_soft_light.get_spirv())
+var pipeline_shader_soft_light := rd.compute_pipeline_create(shader_soft_light)
+
+# blend difference shader
+const shader_file_blend_difference: RDShaderFile = preload("res://resources/shaders/blend_difference.glsl")
+var shader_difference := rd.shader_create_from_spirv(shader_file_blend_difference.get_spirv())
+var pipeline_shader_difference := rd.compute_pipeline_create(shader_difference)
+
+# blend soft light shader
+const shader_file_blend_exclusion: RDShaderFile = preload("res://resources/shaders/blend_exclusion.glsl")
+var shader_exclusion := rd.shader_create_from_spirv(shader_file_blend_exclusion.get_spirv())
+var pipeline_shader_exclusion := rd.compute_pipeline_create(shader_exclusion)
+
+# blend hue shader
+const shader_file_blend_hue: RDShaderFile = preload("res://resources/shaders/blend_hue.glsl")
+var shader_hue := rd.shader_create_from_spirv(shader_file_blend_hue.get_spirv())
+var pipeline_shader_hue := rd.compute_pipeline_create(shader_hue)
+
+# blend saturation shader
+const shader_file_blend_saturation: RDShaderFile = preload("res://resources/shaders/blend_saturation.glsl")
+var shader_saturation := rd.shader_create_from_spirv(shader_file_blend_saturation.get_spirv())
+var pipeline_shader_saturation := rd.compute_pipeline_create(shader_saturation)
+
+# blend color shader
+const shader_file_blend_color: RDShaderFile = preload("res://resources/shaders/blend_color.glsl")
+var shader_color := rd.shader_create_from_spirv(shader_file_blend_color.get_spirv())
+var pipeline_shader_color := rd.compute_pipeline_create(shader_color)
+
+# blend luminosity shader
+const shader_file_blend_luminosity: RDShaderFile = preload("res://resources/shaders/blend_luminosity.glsl")
+var shader_luminosity := rd.shader_create_from_spirv(shader_file_blend_luminosity.get_spirv())
+var pipeline_shader_luminosity := rd.compute_pipeline_create(shader_luminosity)
+
+# blend hsv hue shader
+const shader_file_blend_hsv_hue: RDShaderFile = preload("res://resources/shaders/blend_hsv_hue.glsl")
+var shader_hsv_hue := rd.shader_create_from_spirv(shader_file_blend_hsv_hue.get_spirv())
+var pipeline_shader_hsv_hue := rd.compute_pipeline_create(shader_hsv_hue)
+
+# blend hsv saturation shader
+const shader_file_blend_hsv_saturation: RDShaderFile = preload("res://resources/shaders/blend_hsv_saturation.glsl")
+var shader_hsv_saturation := rd.shader_create_from_spirv(shader_file_blend_hsv_saturation.get_spirv())
+var pipeline_shader_hsv_saturation := rd.compute_pipeline_create(shader_hsv_saturation)
+
+# blend hsv color shader
+const shader_file_blend_hsv_color: RDShaderFile = preload("res://resources/shaders/blend_hsv_color.glsl")
+var shader_hsv_color := rd.shader_create_from_spirv(shader_file_blend_hsv_color.get_spirv())
+var pipeline_shader_hsv_color := rd.compute_pipeline_create(shader_hsv_color)
+
+# blend value shader
+const shader_file_blend_value: RDShaderFile = preload("res://resources/shaders/blend_value.glsl")
+var shader_value := rd.shader_create_from_spirv(shader_file_blend_value.get_spirv())
+var pipeline_shader_value := rd.compute_pipeline_create(shader_value)
+
 class WorkspaceChunk extends RefCounted:
 	var x := 0
 	var y := 0
@@ -272,6 +372,86 @@ func draw_ws_chunk(x: int, y: int, blend: Enums.BlendMode) -> void:
 	if (blend == Enums.BlendMode.SUBTRACT):
 		target_shader = shader_subtract
 		target_shader_pipeline = pipeline_shader_subtract
+	
+	if (blend == Enums.BlendMode.MULTIPLY):
+		target_shader = shader_multiply
+		target_shader_pipeline = pipeline_shader_multiply
+	
+	if (blend == Enums.BlendMode.DIVIDE):
+		target_shader = shader_divide
+		target_shader_pipeline = pipeline_shader_divide
+	
+	if (blend == Enums.BlendMode.SCREEN):
+		target_shader = shader_screen
+		target_shader_pipeline = pipeline_shader_screen
+	
+	if (blend == Enums.BlendMode.OVERLAY):
+		target_shader = shader_overlay
+		target_shader_pipeline = pipeline_shader_overlay
+	
+	if (blend == Enums.BlendMode.DARKEN):
+		target_shader = shader_darken
+		target_shader_pipeline = pipeline_shader_darken
+	
+	if (blend == Enums.BlendMode.LIGHTEN):
+		target_shader = shader_lighten
+		target_shader_pipeline = pipeline_shader_lighten
+	
+	if (blend == Enums.BlendMode.COLOR_DODGE):
+		target_shader = shader_color_dodge
+		target_shader_pipeline = pipeline_shader_color_dodge
+	
+	if (blend == Enums.BlendMode.COLOR_BURN):
+		target_shader = shader_color_burn
+		target_shader_pipeline = pipeline_shader_color_burn
+	
+	if (blend == Enums.BlendMode.HARD_LIGHT):
+		target_shader = shader_hard_light
+		target_shader_pipeline = pipeline_shader_hard_light
+	
+	if (blend == Enums.BlendMode.SOFT_LIGHT):
+		target_shader = shader_soft_light
+		target_shader_pipeline = pipeline_shader_soft_light
+	
+	if (blend == Enums.BlendMode.DIFFERENCE):
+		target_shader = shader_difference
+		target_shader_pipeline = pipeline_shader_difference
+	
+	if (blend == Enums.BlendMode.EXCLUSION):
+		target_shader = shader_exclusion
+		target_shader_pipeline = pipeline_shader_exclusion
+	
+	if (blend == Enums.BlendMode.HUE):
+		target_shader = shader_hue
+		target_shader_pipeline = pipeline_shader_hue
+		
+	if (blend == Enums.BlendMode.SATURATION):
+		target_shader = shader_saturation
+		target_shader_pipeline = pipeline_shader_saturation
+	
+	if (blend == Enums.BlendMode.COLOR):
+		target_shader = shader_color
+		target_shader_pipeline = pipeline_shader_color
+	
+	if (blend == Enums.BlendMode.LUMINOSITY):
+		target_shader = shader_luminosity
+		target_shader_pipeline = pipeline_shader_luminosity
+	
+	if (blend == Enums.BlendMode.HSV_HUE):
+		target_shader = shader_hsv_hue
+		target_shader_pipeline = pipeline_shader_hsv_hue
+	
+	if (blend == Enums.BlendMode.HSV_SATURATION):
+		target_shader = shader_hsv_saturation
+		target_shader_pipeline = pipeline_shader_hsv_saturation
+	
+	if (blend == Enums.BlendMode.HSV_COLOR):
+		target_shader = shader_hsv_color
+		target_shader_pipeline = pipeline_shader_hsv_color
+	
+	if (blend == Enums.BlendMode.VALUE):
+		target_shader = shader_value
+		target_shader_pipeline = pipeline_shader_value
 	
 	if (target_shader == RID()):
 		rd.texture_copy(

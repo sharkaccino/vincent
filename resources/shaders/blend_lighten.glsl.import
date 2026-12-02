@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dx3je2sjnvmw5"
+path="res://.godot/imported/blend_lighten.glsl-55a4e5bca9c54679a6323e7f785ae827.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_lighten.glsl"
+dest_files=["res://.godot/imported/blend_lighten.glsl-55a4e5bca9c54679a6323e7f785ae827.res"]
+
+[params]
+

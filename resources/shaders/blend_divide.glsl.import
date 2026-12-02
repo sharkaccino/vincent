@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cmm2x5ujuiae6"
+path="res://.godot/imported/blend_divide.glsl-50dc5952b8087381ff9d9fdc27e106c0.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_divide.glsl"
+dest_files=["res://.godot/imported/blend_divide.glsl-50dc5952b8087381ff9d9fdc27e106c0.res"]
+
+[params]
+

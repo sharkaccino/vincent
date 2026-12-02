@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b2kbqx2eb5f6s"
+path="res://.godot/imported/blend_saturation.glsl-e64b2a67b1eea419180de3fdf852e4c3.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_saturation.glsl"
+dest_files=["res://.godot/imported/blend_saturation.glsl-e64b2a67b1eea419180de3fdf852e4c3.res"]
+
+[params]
+

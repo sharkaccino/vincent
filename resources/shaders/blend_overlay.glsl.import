@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bap64g22o5la3"
+path="res://.godot/imported/blend_overlay.glsl-a310a59f710dd1b4e277807ffdf7232e.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_overlay.glsl"
+dest_files=["res://.godot/imported/blend_overlay.glsl-a310a59f710dd1b4e277807ffdf7232e.res"]
+
+[params]
+

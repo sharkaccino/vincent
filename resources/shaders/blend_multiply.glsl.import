@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bpay475jd78e"
+path="res://.godot/imported/blend_multiply.glsl-632a0b9d3ba214c1dfc3fac1ecf2f7b4.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_multiply.glsl"
+dest_files=["res://.godot/imported/blend_multiply.glsl-632a0b9d3ba214c1dfc3fac1ecf2f7b4.res"]
+
+[params]
+

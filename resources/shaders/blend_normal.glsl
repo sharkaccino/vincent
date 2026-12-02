@@ -7,7 +7,7 @@ layout(set = 0, binding = 0, rgba16f) readonly restrict uniform image2D base_ima
 layout(set = 0, binding = 1, rgba16f) readonly restrict uniform image2D ws_image;
 layout(set = 0, binding = 2, rgba16f) writeonly restrict uniform image2D output_image;
 
-// mix blend
+// normal blend
 vec3 blend(vec3 Cb, vec3 Cs) {
   return Cs;
 }
@@ -27,10 +27,10 @@ void main() {
   float Fb = 1 - as;
 
   // apply blend
-  Cs = (1 - ab) * Cs + ab * blend(Cb, Cs);
+  Cs = (1 - ab) * Cs + ab * clamp(blend(Cb, Cs), vec3(0), vec3(1));
 
   // apply composite
-  vec3 Co = clamp(as * Fa * Cs + ab * Fb * Cb, vec3(0,0,0), vec3(1,1,1));
+  vec3 Co = clamp(as * Fa * Cs + ab * Fb * Cb, vec3(0), vec3(1));
   float ao = clamp(as * 1 + ab * (1 - as), 0, 1);
   Co /= ao;
 

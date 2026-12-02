@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cq0vumylbmu7v"
+path="res://.godot/imported/blend_color_burn.glsl-6a5734f0927898fb00b5c060506bf8ab.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_color_burn.glsl"
+dest_files=["res://.godot/imported/blend_color_burn.glsl-6a5734f0927898fb00b5c060506bf8ab.res"]
+
+[params]
+

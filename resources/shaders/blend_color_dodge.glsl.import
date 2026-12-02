@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b5i22i816r5gu"
+path="res://.godot/imported/blend_color_dodge.glsl-92c978abd0b462a4422f8d2cb198767d.res"
+
+[deps]
+
+source_file="res://resources/shaders/blend_color_dodge.glsl"
+dest_files=["res://.godot/imported/blend_color_dodge.glsl-92c978abd0b462a4422f8d2cb198767d.res"]
+
+[params]
+
