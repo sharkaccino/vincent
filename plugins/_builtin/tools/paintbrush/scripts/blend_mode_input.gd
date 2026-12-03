@@ -23,6 +23,9 @@ var items = [
 		id = Enums.BlendMode.DIVIDE
 	},
 	{
+		title = "---"
+	},
+	{
 		title = "Screen",
 		id = Enums.BlendMode.SCREEN
 	},
@@ -37,6 +40,9 @@ var items = [
 	{
 		title = "Lighten",
 		id = Enums.BlendMode.LIGHTEN
+	},
+	{
+		title = "---"
 	},
 	{
 		title = "Color Dodge",
@@ -55,12 +61,18 @@ var items = [
 		id = Enums.BlendMode.SOFT_LIGHT
 	},
 	{
+		title = "---"
+	},
+	{
 		title = "Difference",
 		id = Enums.BlendMode.DIFFERENCE
 	},
 	{
 		title = "Exclusion",
 		id = Enums.BlendMode.EXCLUSION
+	},
+	{
+		title = "---"
 	},
 	{
 		title = "Hue",
@@ -98,4 +110,7 @@ var items = [
 
 func _ready() -> void:
 	for item in items:
-		add_item(item.title, item.id)
+		if (item.title == "---"):
+			add_separator()
+		else:
+			add_item(item.title, item.id)
