@@ -57,14 +57,14 @@ vec3 applyToneMap(vec3 C) {
   float b = C.b;
 
   float l = getLightness(C);
-  float n = min(r, max(g, b));
+  float n = min(r, min(g, b));
   float x = max(r, max(g, b));
 
   if (n < 0) {
     if (l < 0) {
-      r = 1;
-      g = 1;
-      b = 1;
+      r = 0;
+      g = 0;
+      b = 0;
     } else {
       float stretch = l - n;
 
@@ -111,10 +111,11 @@ vec3 setLightness(vec3 C, float light) {
   float r = C.r;
   float g = C.g;
   float b = C.b;
+  float current_lum = getLightness(C);
 
-  r += light - getLightness(C);
-  g += light - getLightness(C);
-  b += light - getLightness(C);
+  r += (light - current_lum);
+  g += (light - current_lum);
+  b += (light - current_lum);
 
   return max(applyToneMap(vec3(r,g,b)), vec3(0));
 }
