@@ -61,6 +61,10 @@ func _ready() -> void:
 	ToolManager.basic_brush_container = self
 	visible = false
 	
+	get_window().mouse_exited.connect(func (): 
+		check_cursor_visibility(Vector2(-1000,0))
+	)
+	
 	ToolManager.active_tool_changed.connect(on_tool_change)
 	StateManager.active_project_changed.connect(update_cursor_size)
 	StateManager.zoom_level_changed.connect(update_cursor_size)
