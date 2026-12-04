@@ -149,26 +149,27 @@ metadata/target_scene = ""
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=117725678]
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer" unique_id=1183369622]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="MainToolBar" type="VBoxContainer" parent="VBoxContainer/TopBar" unique_id=327562134]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/MainToolBar" unique_id=117725678]
+layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="TopBar" type="HBoxContainer" parent="VBoxContainer/MarginContainer2" unique_id=1183369622]
-layout_mode = 2
-
-[node name="MainToolBar" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar" unique_id=327562134]
-layout_mode = 2
-
-[node name="MenuBar" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar" unique_id=1069587639]
+[node name="MenuBar" type="HBoxContainer" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer" unique_id=1069587639]
 layout_mode = 2
 theme_override_constants/separation = 0
 script = ExtResource("4_vxglm")
 
-[node name="FileMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=171255164]
+[node name="FileMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=171255164]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_FILE"
@@ -194,7 +195,7 @@ popup/item_5/icon = ExtResource("7_y6deb")
 popup/item_5/id = 5
 script = ExtResource("2_0wfyh")
 
-[node name="OpenFileDialog" type="FileDialog" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar/FileMenuButton" unique_id=80314602]
+[node name="OpenFileDialog" type="FileDialog" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar/FileMenuButton" unique_id=80314602]
 title = "Open File(s)"
 ok_button_text = "GENERIC_OPEN"
 cancel_button_text = "GENERIC_CANCEL"
@@ -204,7 +205,7 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
 use_native_dialog = true
 script = ExtResource("4_tipki")
 
-[node name="SaveFileDialog" type="FileDialog" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar/FileMenuButton" unique_id=1350971158]
+[node name="SaveFileDialog" type="FileDialog" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar/FileMenuButton" unique_id=1350971158]
 auto_translate_mode = 1
 title = "WINDOW_SAVE_FILE"
 ok_button_text = "GENERIC_SAVE"
@@ -214,7 +215,7 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
 use_native_dialog = true
 script = ExtResource("11_ih3m7")
 
-[node name="EditMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=275077302]
+[node name="EditMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=275077302]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_EDIT"
@@ -248,7 +249,7 @@ popup/item_8/icon = ExtResource("12_2f3dj")
 popup/item_8/id = 2
 script = ExtResource("6_0ld40")
 
-[node name="ViewMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=354989137]
+[node name="ViewMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=354989137]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_VIEW"
@@ -259,7 +260,7 @@ popup/item_0/text = "Panels"
 popup/item_0/id = 0
 script = ExtResource("15_qkpxi")
 
-[node name="ImageMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=507217571]
+[node name="ImageMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=507217571]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_IMAGE"
@@ -271,7 +272,7 @@ popup/item_0/icon = ExtResource("17_5q0nq")
 popup/item_0/id = 0
 script = ExtResource("16_j8jky")
 
-[node name="LayersMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=335655525]
+[node name="LayersMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=335655525]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_LAYERS"
@@ -279,7 +280,7 @@ flat = false
 switch_on_hover = true
 script = ExtResource("17_kmb1v")
 
-[node name="EffectsMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=13082924]
+[node name="EffectsMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=13082924]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_EFFECTS"
@@ -287,7 +288,7 @@ flat = false
 switch_on_hover = true
 script = ExtResource("18_fuf3a")
 
-[node name="HelpMenuButton" type="MenuButton" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar/MenuBar" unique_id=951641146]
+[node name="HelpMenuButton" type="MenuButton" parent="VBoxContainer/TopBar/MainToolBar/MarginContainer/MenuBar" unique_id=951641146]
 layout_mode = 2
 button_mask = 3
 text = "TOOLBAR_MENU_HELP"
@@ -302,36 +303,47 @@ popup/item_1/icon = ExtResource("17_5q0nq")
 popup/item_1/id = 1
 script = ExtResource("4_tefeu")
 
-[node name="FavoritesBar" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar/MainToolBar" unique_id=1341943452]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/TopBar/MainToolBar" unique_id=1673116548]
+layout_mode = 2
+
+[node name="FavoritesBar" type="HBoxContainer" parent="VBoxContainer/TopBar/MainToolBar" unique_id=1341943452]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ProjectTabScrollContainer" type="ScrollContainer" parent="VBoxContainer/MarginContainer2/TopBar" unique_id=1725363369]
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/TopBar" unique_id=1697183111]
+layout_mode = 2
+
+[node name="ProjectTabScrollContainer" type="ScrollContainer" parent="VBoxContainer/TopBar" unique_id=1725363369]
+custom_minimum_size = Vector2(0, 67)
 layout_mode = 2
 size_flags_horizontal = 3
 vertical_scroll_mode = 0
 script = ExtResource("22_kmb1v")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer" unique_id=519196207]
-custom_minimum_size = Vector2(0, 72)
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer" unique_id=519196207]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 4
 
-[node name="ProjectTabCarousel" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer" unique_id=261257384]
+[node name="ProjectTabCarousel" type="HBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer" unique_id=261257384]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 2
 script = ExtResource("6_85g3d")
 
-[node name="ProjectTabTemplate" type="Button" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1312062016]
+[node name="ProjectTabTemplate" type="Button" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1312062016]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 72)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
 script = ExtResource("7_trceg")
 metadata/project_id = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate" unique_id=575647821]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate" unique_id=575647821]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -343,14 +355,15 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer" unique_id=2109594067]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer" unique_id=2109594067]
 layout_mode = 2
+alignment = 1
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1632235908]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1632235908]
 layout_mode = 2
 stretch_mode = 1
 
-[node name="ProjectTabThumbnail" type="TextureRect" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=1704086170]
+[node name="ProjectTabThumbnail" type="TextureRect" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=1704086170]
 texture_filter = 1
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_augu2")
@@ -358,13 +371,14 @@ expand_mode = 2
 stretch_mode = 5
 script = ExtResource("8_jbj1t")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1162052111]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1162052111]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+alignment = 1
 
-[node name="ProjectTabName" type="Label" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2018707817]
+[node name="ProjectTabName" type="Label" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2018707817]
 layout_mode = 2
 mouse_filter = 1
 text = "DEFAULT_PROJECT_NAME"
@@ -372,7 +386,7 @@ clip_text = true
 text_overrun_behavior = 3
 script = ExtResource("9_muem4")
 
-[node name="ProjectTabResolution" type="Label" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1121033130]
+[node name="ProjectTabResolution" type="Label" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1121033130]
 auto_translate_mode = 2
 layout_mode = 2
 mouse_filter = 1
@@ -381,17 +395,17 @@ clip_text = true
 text_overrun_behavior = 3
 script = ExtResource("10_dp3eg")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=811326688]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=811326688]
 layout_mode = 2
 theme_override_constants/margin_right = 6
 
-[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer" unique_id=1288943452]
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer" unique_id=1288943452]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 stretch_mode = 0
 
-[node name="CloseProjectButton" type="Button" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer2" unique_id=972533889]
+[node name="CloseProjectButton" type="Button" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer2" unique_id=972533889]
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_dnhof")
@@ -400,19 +414,21 @@ icon = ExtResource("22_yq6so")
 icon_alignment = 1
 script = ExtResource("7_eb6dy")
 
-[node name="ProjectTabSpacerTemplate" type="Panel" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1921074875]
+[node name="ProjectTabSpacerTemplate" type="Panel" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1921074875]
 z_index = 4096
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vxglm")
 script = ExtResource("24_fv21b")
 
-[node name="ProjectTabSpacerHitBox" type="Panel" parent="VBoxContainer/MarginContainer2/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabSpacerTemplate" unique_id=1388306909]
+[node name="ProjectTabSpacerHitBox" type="Panel" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabSpacerTemplate" unique_id=1388306909]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = -130.0
+offset_top = -4.0
 offset_right = 130.0
-offset_bottom = 72.0
+offset_bottom = 4.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vxglm")
 script = ExtResource("23_2f3dj")
@@ -425,13 +441,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 split_offsets = PackedInt32Array(200, -200)
-drag_area_highlight_in_editor = true
 split_offset = 200
 
 [node name="LeftSidebar" type="VBoxContainer" parent="VBoxContainer/MainContainer" unique_id=1858592438]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_type_variation = &"ToolColumn"
+theme_override_constants/separation = 0
 script = ExtResource("36_t5ykj")
 
 [node name="PanelTemplate" type="PanelContainer" parent="VBoxContainer/MainContainer/LeftSidebar" unique_id=821589406]
@@ -445,6 +461,7 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MainContainer/LeftSidebar/PanelTemplate/VBoxContainer" unique_id=1880970393]
+custom_minimum_size = Vector2(0, 33)
 layout_mode = 2
 theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 6
@@ -464,6 +481,7 @@ layout_mode = 2
 [node name="SidebarPanelContents" type="ScrollContainer" parent="VBoxContainer/MainContainer/LeftSidebar/PanelTemplate/VBoxContainer" unique_id=1513630947]
 layout_mode = 2
 size_flags_vertical = 3
+scroll_hint_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer" unique_id=795558414]
 layout_mode = 2
@@ -482,8 +500,8 @@ layout_mode = 2
 offset_transform_visual_only = false
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
-horizontal_scroll_mode = 2
-vertical_scroll_mode = 2
+horizontal_scroll_mode = 4
+vertical_scroll_mode = 4
 scroll_deadzone = 4
 script = ExtResource("5_o6xl0")
 
@@ -781,6 +799,9 @@ mouse_filter = 2
 texture = ExtResource("50_152kg")
 expand_mode = 1
 stretch_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MainContainer/VBoxContainer" unique_id=396099662]
+layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MainContainer/VBoxContainer" unique_id=1016688040]
 layout_mode = 2

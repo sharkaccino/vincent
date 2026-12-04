@@ -119,7 +119,7 @@ border_color = Color(0.8, 0.8, 0.8, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkt2a"]
 content_margin_top = 8.0
-bg_color = Color(0, 0, 0, 0.196078)
+bg_color = Color(0.2, 0.2, 0.2, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a25yw"]
@@ -127,11 +127,11 @@ corner_detail = 1
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_lx1ce"]
 color = Color(0.2, 0.2, 0.2, 1)
 
-[sub_resource type="Texture2DRD" id="Texture2DRD_4l3u0"]
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_f7gwj"]
-color = Color(0.2, 0.2, 0.2, 1)
-vertical = true
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xmwa"]
+draw_center = false
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1r6i"]
 bg_color = Color(0.138, 0.25410002, 0.3, 1)
@@ -269,15 +269,20 @@ border_color = Color(0.8, 0.8, 0.8, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p3sy"]
 content_margin_left = 8.0
-bg_color = Color(0, 0, 0, 0.196078)
+bg_color = Color(0.2, 0.2, 0.2, 1)
 corner_detail = 1
 
-[sub_resource type="Texture2DRD" id="Texture2DRD_f7gwj"]
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_li6b7"]
+color = Color(0.2, 0.2, 0.2, 1)
+vertical = true
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_686jy"]
-color = Color(0.501961, 0.501961, 0.501961, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y57op"]
+draw_center = false
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.2, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xmwa"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugqvr"]
 bg_color = Color(0.38, 0.29133332, 0.114, 1)
 border_width_left = 2
 border_width_top = 2
@@ -329,10 +334,9 @@ HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_a25yw")
 HSeparator/constants/separation = 1
 HSeparator/styles/separator = SubResource("StyleBoxLine_lx1ce")
 HSplitContainer/constants/autohide = 0
-HSplitContainer/constants/minimum_grab_thickness = 9
-HSplitContainer/constants/separation = 1
-HSplitContainer/icons/grabber = SubResource("Texture2DRD_4l3u0")
-HSplitContainer/styles/split_bar_background = SubResource("StyleBoxLine_f7gwj")
+HSplitContainer/constants/minimum_grab_thickness = 4
+HSplitContainer/constants/separation = 8
+HSplitContainer/styles/split_bar_background = SubResource("StyleBoxFlat_4xmwa")
 HeaderLarge/font_sizes/font_size = 28
 HeaderMedium/font_sizes/font_size = 20
 InfoBox/base_type = &"PanelContainer"
@@ -406,10 +410,9 @@ Tree/styles/panel = SubResource("StyleBoxFlat_tbh5e")
 VScrollBar/styles/grabber = SubResource("StyleBoxFlat_rq7hr")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_3p3sy")
 VSeparator/constants/separation = 1
+VSeparator/styles/separator = SubResource("StyleBoxLine_li6b7")
 VSplitContainer/constants/autohide = 0
-VSplitContainer/constants/minimum_grab_thickness = 9
-VSplitContainer/constants/separation = 1
-VSplitContainer/icons/grabber = SubResource("Texture2DRD_f7gwj")
-VSplitContainer/styles/split_bar_background = SubResource("StyleBoxLine_686jy")
+VSplitContainer/constants/separation = 8
+VSplitContainer/styles/split_bar_background = SubResource("StyleBoxFlat_y57op")
 WarningBox/base_type = &"PanelContainer"
-WarningBox/styles/panel = SubResource("StyleBoxFlat_4xmwa")
+WarningBox/styles/panel = SubResource("StyleBoxFlat_ugqvr")

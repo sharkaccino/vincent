@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://d4fxpp74kqycc" path="res://plugins/_builtin/tools/paintbrush/scripts/blend_mode_input.gd" id="3_4cfkg"]
 
 [node name="PaintbrushSettings" type="PanelContainer" unique_id=443640056]
-custom_minimum_size = Vector2(200, 0)
 offset_right = 200.0
 offset_bottom = 202.0
 theme = ExtResource("1_iegue")

@@ -1,6 +1,5 @@
 extends ScrollContainer
 
-@onready var margin = $MarginContainer
 @onready var scrollbar = get_h_scroll_bar()
 @onready var viewport = get_viewport()
 
@@ -11,12 +10,6 @@ var left_drag_triggered = false
 var right_drag_triggered = false
 var do_scroll = false
 var scroll_speed = 0
-
-func scrollbar_visibility_change() -> void:
-	if scrollbar.visible:
-		margin.add_theme_constant_override("margin_bottom", 4)
-	else:
-		margin.remove_theme_constant_override("margin_bottom")
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_DRAG_END:
@@ -69,5 +62,4 @@ func on_scrolled() -> void:
 
 func _ready() -> void:
 	StateManager.drag_announced.connect(on_drag_announce)
-	scrollbar.visibility_changed.connect(scrollbar_visibility_change)
 	scrollbar.scrolling.connect(on_scrolled)
