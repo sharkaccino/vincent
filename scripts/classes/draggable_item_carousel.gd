@@ -45,14 +45,12 @@ func rebuild_spacers() -> void:
 	for child in _carousel.get_children():
 		if (child.has_meta(_spacer_id)):
 			child.queue_free()
-			
-	if (_carousel.get_child_count() == 0): return
 	
 	var template: Control = _spacer_template.instantiate()
 	template.propagate_call("set_meta", [_spacer_id, true])
 	template.set_meta("_box_container_spacing", _box_separation)
 	
-	var last_spacer: Control = null
+	var last_spacer: Control = template
 	var signal_sent = false
 	
 	for child in _carousel.get_children():
@@ -72,7 +70,6 @@ func rebuild_spacers() -> void:
 						continue
 					if (next_sibling.visible): break
 					
-					prints(next_sibling, StateManager.current_drag_data.node)
 					if (next_sibling == StateManager.current_drag_data.node):
 						send_signal = true
 						break
@@ -81,7 +78,6 @@ func rebuild_spacers() -> void:
 				
 		var spacer = template.duplicate()
 		if (send_signal):
-			print("saved expansion signal")
 			spacer.set_meta("_expand_immediate", true)
 			signal_sent = true
 		
@@ -89,25 +85,23 @@ func rebuild_spacers() -> void:
 		_spacers.append(spacer)
 		last_spacer = spacer
 	
-	if (_carousel.vertical):
-		last_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	else:
-		last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
 	if (_dragging and (not signal_sent)):
-		print("saved expansion signal")
 		template.set_meta("_expand_immediate", true)
 	
 	template.set_meta("_is_first", true)
 	_carousel.add_child(template)
 	_carousel.move_child(template, 0)
 	_spacers.append(template)
+	
+	if (_carousel.vertical):
+		last_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	else:
+		last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func on_child_visibility_change() -> void:
 	rebuild_spacers()
 
 func rebuild_filter_states() -> void:
-	print("rebuild carousel")
 	_mouse_filter_states.clear()
 	
 	for child in _carousel.get_children():
@@ -133,18 +127,31 @@ func rebuild_filter_states() -> void:
 	
 	rebuild_spacers()
 
+# we have to defer the function calls in
+# both of the following event handlers
+# because otherwise we create a race
+# condition that results in all of the
+# items in the carousel to be permanently
+# unselectable after moving a node. 
+# 
+# also godot throws a fit about nodes 
+# still being set up if you move one to 
+# a different carousel.
+
 func child_added(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
-	rebuild_filter_states()
+	rebuild_filter_states.call_deferred()
 
 func child_removed(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
-	rebuild_filter_states()
+	rebuild_filter_states.call_deferred()
 
 func drag_announced(type: String) -> void:
 	if (type != _target_drag_type): return
 	set_dragging(true)
-	rebuild_spacers()
+	
+	if (StateManager.current_drag_data.node.get_parent() == _carousel):
+		rebuild_spacers()
 
 func _init(carousel: Control, drag_type: String):
 	_carousel = carousel
@@ -152,7 +159,6 @@ func _init(carousel: Control, drag_type: String):
 	
 	if (_carousel is BoxContainer):
 		var sep = Utils.get_theme_constant(_carousel, "separation")
-		print("got separation value: ", sep)
 		_box_separation = sep
 		
 	rebuild_filter_states()

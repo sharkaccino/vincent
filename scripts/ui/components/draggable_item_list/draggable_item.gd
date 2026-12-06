@@ -1,4 +1,4 @@
-extends MarginContainer
+extends Control
 
 var target_drag_type: String
 

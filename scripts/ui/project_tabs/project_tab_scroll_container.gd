@@ -53,9 +53,9 @@ func _input(event: InputEvent) -> void:
 		else:
 			reset_triggers()
 
-func on_drag_announce(type: Enums.DragType) -> void:
+func on_drag_announce(type: String) -> void:
 	dragging = true
-	is_project_tab = type == Enums.DragType.PROJECT_TAB
+	is_project_tab = type == "project_tab"
 
 func on_scrolled() -> void:
 	viewport.update_mouse_cursor_state()

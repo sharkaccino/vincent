@@ -17,7 +17,6 @@ func _notification(type: int) -> void:
 	spacer.visible = false
 
 func tween_to_size(new_size: float, instant: bool) -> void:
-	prints("tween:", new_size, instant)
 	if current_tween != null:
 		current_tween.kill()
 	
@@ -26,7 +25,6 @@ func tween_to_size(new_size: float, instant: bool) -> void:
 	if (new_size == 0):
 		margin = base_spacer_size
 	
-	print("is first: ", spacer.has_meta("_is_first"))
 	if (spacer.has_meta("_is_first")):
 		margin -= base_spacer_size
 	
@@ -34,8 +32,6 @@ func tween_to_size(new_size: float, instant: bool) -> void:
 		target_size.y = new_size + margin
 	else:
 		target_size.x = new_size + margin
-		
-	prints("set size:", target_size)
 	
 	if (instant):
 		spacer.custom_minimum_size = target_size
@@ -68,6 +64,8 @@ func _can_drop_data(_a, data: Variant) -> bool:
 	return false
 
 func _drop_data(_a, data: Variant) -> void:
+	if (data.node.get_parent() != carousel):
+		data.node.reparent(carousel)
 	carousel.move_child(data.node, spacer.get_index())
 
 func on_prev_sibling_resized() -> void:
@@ -104,6 +102,11 @@ func on_drag_announced(type: String) -> void:
 	spacer.visible = true
 
 func get_siblings() -> void:
+	offset_left = 0.0
+	offset_top = 0.0
+	offset_right = 0.0
+	offset_bottom = 0.0
+	
 	# iterate over siblings to find the index 
 	# of the nearest *visible* node in the tree
 	var spacer_index = spacer.get_index()
@@ -178,13 +181,8 @@ func _ready() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_FILL
 	spacer.size_flags_vertical = Control.SIZE_FILL
 	
-	offset_left = 0.0
-	offset_top = 0.0
-	offset_right = 0.0
-	offset_bottom = 0.0
+	get_siblings.call_deferred()
 	
-	get_siblings()
-	
-	spacer.get_parent().child_order_changed.connect(get_siblings)
+	carousel.child_order_changed.connect(get_siblings)
 	mouse_exited.connect(on_mouse_leave)
 	StateManager.drag_announced.connect(on_drag_announced)
