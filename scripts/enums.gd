@@ -1,10 +1,5 @@
 extends Node
 
-enum DragType { 
-	PROJECT_TAB, 
-	TOOL_PANEL
-}
-
 enum ToolType {
 	CURSOR,
 	TRANSFORM,

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://w1na8msbesjx"]
+
+[ext_resource type="Script" uid="uid://cv85lxsr4kux5" path="res://scripts/ui/components/draggable_item_list/draggable_item.gd" id="1_aia8l"]
+
+[node name="DraggableItem" type="MarginContainer" unique_id=1063633224]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_aia8l")

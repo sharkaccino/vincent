@@ -1,11 +1,11 @@
 extends Node
 
-var projects = []
-var active_project_id = 0
+var projects: Array[VincentProject] = []
+var active_project_id := 0
 
-var dragging = false
-var current_drag_type
-var current_drag_data
+var dragging := false
+var current_drag_type := ""
+var current_drag_data: Variant
 
 var _viewport_overlay_container
 
@@ -134,7 +134,7 @@ func move_project(target_project_id: int, target_position: int) -> void:
 	
 	projects_changed.emit()
 
-func announce_drag(type: Enums.DragType, data: Variant) -> void:
+func announce_drag(type: String, data: Variant) -> void:
 	assert(not dragging, "drag announced while already dragging")
 	current_drag_data = data
 	current_drag_type = type

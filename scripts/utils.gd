@@ -78,3 +78,42 @@ func grid_coord_to_index(x: int, y: int, grid_size: Vector2i) -> int:
 	if grid_size.x < 1: return -1
 	if grid_size.y < 1: return -1
 	return (grid_size.x * y) + x
+
+func get_theme_constant(node: Control, constant: String) -> int:
+	# check overrides
+	print("check override")
+	if (node.has_theme_constant_override(constant)):
+		var con = node.get_theme_constant(constant)
+		print("got theme constant override: ", con)
+		return con
+	
+	# check custom theme
+	print("check custom theme")
+	var custom_global = ThemeDB.get_project_theme()
+	var theme_var = node.theme_type_variation
+	if custom_global.has_constant(name, theme_var):
+		var custom_constant = custom_global.get_constant(name, theme_var)
+		return custom_constant
+	
+	# settle for godot's default values for this node
+	print("defaulting to godot values for ", node.get_class())
+	var default_global = ThemeDB.get_default_theme()
+	print(default_global.get_constant_list(node.get_class()))
+	return default_global.get_constant(name, node.get_class())
+
+func get_theme_stylebox(node: Control, stylebox: String) -> StyleBox:
+	# check overrides
+	if (node.has_theme_stylebox_override(stylebox)):
+		var style = node.get_theme_stylebox(stylebox)
+		print("get theme stylebox override: ", style)
+		return style
+	
+	# check custom theme
+	var custom_global = ThemeDB.get_project_theme()
+	var theme_var = node.theme_type_variation
+	var custom_stylebox = custom_global.get_stylebox(name, theme_var)
+	if (custom_stylebox != null): return custom_stylebox
+	
+	# settle for godot's default values for this node
+	var default_global = ThemeDB.get_default_theme()
+	return default_global.get_stylebox(name, node.get_class())

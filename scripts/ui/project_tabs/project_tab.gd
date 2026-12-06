@@ -21,13 +21,12 @@ func _get_drag_data(_a) -> int:
 	
 	root_center.add_child(preview_node)
 	
-	preview_node.position.x = -(size.x / 2)
-	preview_node.position.y = -(size.y / 2)
+	preview_node.position = -(_a)
 	set_drag_preview(root_center)
 	
 	visible = false
 	
-	StateManager.announce_drag(Enums.DragType.PROJECT_TAB, { "index": get_index() })
+	StateManager.announce_drag("project_tab", { "index": get_index() })
 	
 	return project_id
 
