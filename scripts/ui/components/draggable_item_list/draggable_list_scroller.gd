@@ -23,14 +23,14 @@ func _process(delta: float) -> void:
 	
 	if (horizontal_scroll_mode != SCROLL_MODE_DISABLED):
 		if (left_drag_triggered):
-			h_scrollbar.value = h_scrollbar.value - ((1024 * h_scroll_speed) * delta)
-		if right_drag_triggered:
-			h_scrollbar.value = h_scrollbar.value + ((1024 * h_scroll_speed) * delta)
+			h_scrollbar.value = h_scrollbar.value - ((500 * h_scroll_speed) * delta)
+		if (right_drag_triggered):
+			h_scrollbar.value = h_scrollbar.value + ((500 * h_scroll_speed) * delta)
 	if (vertical_scroll_mode != SCROLL_MODE_DISABLED):
-		if top_drag_triggered:
-			v_scrollbar.value = v_scrollbar.value - ((1024 * v_scroll_speed) * delta)
-		if bottom_drag_triggered:
-			v_scrollbar.value = v_scrollbar.value + ((1024 * v_scroll_speed) * delta)
+		if (top_drag_triggered):
+			v_scrollbar.value = v_scrollbar.value - ((500 * v_scroll_speed) * delta)
+		if (bottom_drag_triggered):
+			v_scrollbar.value = v_scrollbar.value + ((500 * v_scroll_speed) * delta)
 	viewport.update_mouse_cursor_state()
 
 func reset_triggers() -> void:
@@ -46,12 +46,9 @@ func _input(event: InputEvent) -> void:
 	if (StateManager.current_drag_type != target_drag_type): return
 	
 	var rect = get_global_rect()
-	if (rect.has_point(event.position) == false):
-		reset_triggers()
-		return
 	
-	var h_trigger_size = min(128, rect.size.x / 4)
-	var v_trigger_size = min(128, rect.size.y / 4)
+	var h_trigger_size = min(128, rect.size.x / 6)
+	var v_trigger_size = min(128, rect.size.y / 6)
 	var left_trigger = event.position.x < (rect.position.x + h_trigger_size)
 	var right_trigger = event.position.x > (rect.end.x - h_trigger_size)
 	var top_trigger = event.position.y < (rect.position.y + v_trigger_size)
@@ -61,23 +58,43 @@ func _input(event: InputEvent) -> void:
 		reset_triggers()
 		return
 	
+	left_drag_triggered = false
+	right_drag_triggered = false
+	top_drag_triggered = false
+	bottom_drag_triggered = false
 	do_scroll = true
 	
 	if (left_trigger):
 		left_drag_triggered = true
-		h_scroll_speed = 1 - ((event.position.x - rect.position.x) / h_trigger_size)
+		h_scroll_speed = clampf(
+			1 - ((event.position.x - rect.position.x) / h_trigger_size),
+			0,
+			2
+		)
 		
 	if (right_trigger):
 		right_drag_triggered = true
-		h_scroll_speed = 1 - ((rect.end.x - event.position.x) / h_trigger_size)
+		h_scroll_speed = clampf(
+			1 - ((rect.end.x - event.position.x) / h_trigger_size),
+			0,
+			2
+		)
 		
 	if (top_trigger):
 		top_drag_triggered = true
-		v_scroll_speed = 1 - ((event.position.y - rect.position.y) / v_trigger_size)
+		v_scroll_speed = clampf(
+			1 - ((event.position.y - rect.position.y) / v_trigger_size),
+			0,
+			2
+		)
 	
 	if (bottom_trigger):
 		bottom_drag_triggered = true
-		v_scroll_speed = 1 - ((rect.end.y - event.position.y) / v_trigger_size)
+		v_scroll_speed = clampf(
+			1 - ((rect.end.y - event.position.y) / v_trigger_size),
+			0,
+			2
+		)
 
 func on_scrolled() -> void:
 	viewport.update_mouse_cursor_state()
