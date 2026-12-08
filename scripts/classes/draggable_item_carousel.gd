@@ -8,9 +8,8 @@ var _target_drag_type: String
 var _dragging := false
 var _mouse_filter_states: Array[Dictionary] = []
 var _spacers: Array[Control] = []
-var _box_separation := 0
+var _separation := 0
 var _drop_pos: int = 0
-var _debounce_rebuild_spacer = false
 
 func relay_notification(what: int) -> void:
 	if (what != Node.NOTIFICATION_DRAG_END): return
@@ -115,11 +114,12 @@ func set_dragging(dragging: bool) -> void:
 			_carousel.collapsed = false
 			_carousel.dragger_visibility = SplitContainer.DRAGGER_VISIBLE
 			
+			# TODO: calculate split container offsets
 			for child: Control in _carousel.get_children():
 				if (child.has_meta(_spacer_id)): continue
 				child.custom_minimum_size = Vector2(0, 0)
 		elif (_carousel is BoxContainer):
-			_carousel.add_theme_constant_override("separation", _box_separation)
+			_carousel.add_theme_constant_override("separation", _separation)
 
 func rebuild_spacers() -> void:
 	_spacers.clear()
@@ -130,7 +130,7 @@ func rebuild_spacers() -> void:
 	
 	var template: Control = _spacer_template.instantiate()
 	template.propagate_call("set_meta", [_spacer_id, true])
-	template.set_meta("_box_container_spacing", _box_separation)
+	template.set_meta("_separation", _separation)
 	
 	var last_spacer: Control = template
 	var signal_sent = false
@@ -181,9 +181,6 @@ func rebuild_spacers() -> void:
 		last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func on_child_visibility_change() -> void:
-	if (_debounce_rebuild_spacer): 
-		_debounce_rebuild_spacer = false
-		return
 	rebuild_spacers()
 
 func rebuild_filter_states() -> void:
@@ -236,10 +233,6 @@ func child_removed(child: Node) -> void:
 func drag_announced(type: String) -> void:
 	if (type != _target_drag_type): return
 	set_dragging(true)
-	_debounce_rebuild_spacer = true
-	
-	if (StateManager.current_drag_data.node.get_parent() == _carousel):
-		rebuild_spacers()
 
 func _init(carousel: Control, drag_type: String):
 	_carousel = carousel
@@ -249,9 +242,15 @@ func _init(carousel: Control, drag_type: String):
 	var v_scrollbar = scroller.get_v_scroll_bar()
 	var h_scrollbar = scroller.get_h_scroll_bar()
 	
+	if (carousel is SplitContainer):
+		if (carousel.vertical):
+			_separation = Utils.get_theme_constant(_carousel, "separation")
+		else:
+			_separation = Utils.get_theme_constant(_carousel, "separation")
+	
 	if (_carousel is BoxContainer):
 		var sep = Utils.get_theme_constant(_carousel, "separation")
-		_box_separation = sep
+		_separation = sep
 		
 	rebuild_filter_states()
 	

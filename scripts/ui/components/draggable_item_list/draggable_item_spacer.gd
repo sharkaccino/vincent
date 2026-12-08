@@ -3,7 +3,6 @@ extends Control
 @onready var carousel = get_parent()
 
 var target_drag_type: String
-var is_vertical = false
 var base_spacer_size = 0.0
 var current_tween: Tween
 var tween_target := 0.0
@@ -38,7 +37,7 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 	if (index == 0 || is_end_cap):
 		margin -= base_spacer_size
 	
-	if (is_vertical):
+	if (carousel.vertical):
 		target_size.y = new_size + margin
 	else:
 		target_size.x = new_size + margin
@@ -70,28 +69,17 @@ func _ready() -> void:
 	
 	if (carousel is SplitContainer):
 		if (carousel.vertical):
-			is_vertical = true
-			
 			var stylebox = Utils.get_theme_stylebox(carousel, "split_bar_background")
 			add_theme_stylebox_override("panel", stylebox)
-			
-			var grabber_size = Utils.get_theme_constant(carousel, "separation")
-			base_spacer_size = grabber_size
 		else:
 			var stylebox = Utils.get_theme_stylebox(carousel, "split_bar_background")
 			add_theme_stylebox_override("panel", stylebox)
-			
-			var grabber_size = Utils.get_theme_constant(carousel, "separation")
-			base_spacer_size = grabber_size
 	
-	elif (carousel is BoxContainer):
-		is_vertical = carousel.vertical
-		
-		base_spacer_size = get_meta("_box_container_spacing")
+	base_spacer_size = get_meta("_separation")
 	
 	# set starting size of spacer
 	if (has_meta("_expand_immediate")):
-		if (is_vertical):
+		if (carousel.vertical):
 			tween_to_size.call_deferred(StateManager.current_drag_data.size.y, true)
 		else:
 			tween_to_size.call_deferred(StateManager.current_drag_data.size.x, true)

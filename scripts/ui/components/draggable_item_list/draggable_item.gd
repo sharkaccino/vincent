@@ -33,6 +33,11 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 		
 		iterate += 1
 	
+	# set this node (the one in the carousel) to be invisible
+	# otherwise there'd be two of them on screen at the same time
+	# and that'd probably be really confusing
+	visible = false
+	
 	var drag_data = {
 		node = self,
 		index = counted,
@@ -41,11 +46,6 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	}
 	
 	StateManager.announce_drag(target_drag_type, drag_data)
-	
-	# set this node (the one in the carousel) to be invisible
-	# otherwise there'd be two of them on screen at the same time
-	# and that'd probably be really confusing
-	visible = false
 
 	return drag_data
 
