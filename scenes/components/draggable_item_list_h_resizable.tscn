@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://6ipitsx88l7a"]
+
+[ext_resource type="Script" uid="uid://dwybnymbw4si1" path="res://scripts/ui/components/draggable_item_list/draggable_list_scroller.gd" id="1_udmb8"]
+[ext_resource type="Script" uid="uid://bmtkl1jq7tphx" path="res://scripts/ui/components/draggable_item_list/draggable_item_carousel.gd" id="2_w66lk"]
+
+[node name="DraggableItemList" type="ScrollContainer" unique_id=487122813]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+script = ExtResource("1_udmb8")
+metadata/drag_type = ""
+
+[node name="ItemCarousel" type="HSplitContainer" parent="." unique_id=511920943]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_w66lk")

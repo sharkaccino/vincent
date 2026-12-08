@@ -19,11 +19,6 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	preview_node.position = (at_position - first_child.position) * -1
 	root_center.add_child(preview_node)
 	set_drag_preview(root_center)
-
-	# set this node (the one in the carousel) to be invisible
-	# otherwise there'd be two of them on screen at the same time
-	# and that'd probably be really confusing
-	visible = false
 	
 	var iterate = 0
 	var counted = 0
@@ -46,6 +41,11 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	}
 	
 	StateManager.announce_drag(target_drag_type, drag_data)
+	
+	# set this node (the one in the carousel) to be invisible
+	# otherwise there'd be two of them on screen at the same time
+	# and that'd probably be really confusing
+	visible = false
 
 	return drag_data
 

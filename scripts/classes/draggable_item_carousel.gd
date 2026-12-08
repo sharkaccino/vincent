@@ -10,6 +10,7 @@ var _mouse_filter_states: Array[Dictionary] = []
 var _spacers: Array[Control] = []
 var _box_separation := 0
 var _drop_pos: int = 0
+var _debounce_rebuild_spacer = false
 
 func relay_notification(what: int) -> void:
 	if (what != Node.NOTIFICATION_DRAG_END): return
@@ -102,12 +103,21 @@ func set_dragging(dragging: bool) -> void:
 		if (_carousel is SplitContainer):
 			_carousel.collapsed = true
 			_carousel.dragger_visibility = SplitContainer.DRAGGER_HIDDEN_COLLAPSED
+			
+			for child: Control in _carousel.get_children():
+				if (child.has_meta(_spacer_id)): continue
+				if (child.visible == false): continue
+				child.custom_minimum_size = child.size
 		elif (_carousel is BoxContainer):
 			_carousel.add_theme_constant_override("separation", 0)
 	else:
 		if (_carousel is SplitContainer):
 			_carousel.collapsed = false
 			_carousel.dragger_visibility = SplitContainer.DRAGGER_VISIBLE
+			
+			for child: Control in _carousel.get_children():
+				if (child.has_meta(_spacer_id)): continue
+				child.custom_minimum_size = Vector2(0, 0)
 		elif (_carousel is BoxContainer):
 			_carousel.add_theme_constant_override("separation", _box_separation)
 
@@ -171,12 +181,15 @@ func rebuild_spacers() -> void:
 		last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func on_child_visibility_change() -> void:
+	if (_debounce_rebuild_spacer): 
+		_debounce_rebuild_spacer = false
+		return
 	rebuild_spacers()
 
 func rebuild_filter_states() -> void:
 	_mouse_filter_states.clear()
 	
-	for child in _carousel.get_children():
+	for child: Control in _carousel.get_children():
 		if (child.has_meta(_spacer_id)):
 			child.queue_free()
 			continue
@@ -212,15 +225,18 @@ func rebuild_filter_states() -> void:
 
 func child_added(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
+	if (child.owner == null): return
 	rebuild_filter_states.call_deferred()
 
 func child_removed(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
+	if (child.owner == null): return
 	rebuild_filter_states.call_deferred()
 
 func drag_announced(type: String) -> void:
 	if (type != _target_drag_type): return
 	set_dragging(true)
+	_debounce_rebuild_spacer = true
 	
 	if (StateManager.current_drag_data.node.get_parent() == _carousel):
 		rebuild_spacers()
