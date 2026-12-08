@@ -41,7 +41,8 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	var drag_data = {
 		node = self,
 		index = counted,
-		size = size
+		size = size,
+		pos = preview_node.position
 	}
 	
 	StateManager.announce_drag(target_drag_type, drag_data)

@@ -963,6 +963,7 @@ layout_mode = 2
 [node name="DraggableItemList" parent="VBoxContainer/MainContainer/RightSidebar" unique_id=487122813 instance=ExtResource("36_r4e17")]
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
+vertical_scroll_mode = 0
 scroll_hint_mode = 1
 metadata/drag_type = "test"
 
@@ -1005,12 +1006,32 @@ layout_mode = 2
 text = "draggable4a"
 horizontal_alignment = 1
 
+[node name="DraggableItem5" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel" index="4" unique_id=71916732 instance=ExtResource("37_y57op")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem5" unique_id=179768908]
+layout_mode = 2
+text = "wide draggable object"
+horizontal_alignment = 1
+
+[node name="DraggableItem6" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel" index="5" unique_id=135175916 instance=ExtResource("37_y57op")]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem6" unique_id=1083933398]
+layout_mode = 2
+text = "even wider draggable object"
+horizontal_alignment = 1
+
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer/MainContainer/RightSidebar" unique_id=1449246111]
+visible = false
 layout_mode = 2
 
 [node name="DraggableItemList2" parent="VBoxContainer/MainContainer/RightSidebar" unique_id=661914408 instance=ExtResource("36_r4e17")]
 custom_minimum_size = Vector2(400, 48)
 layout_mode = 2
+vertical_scroll_mode = 0
 scroll_hint_mode = 1
 metadata/drag_type = "test"
 
@@ -1054,12 +1075,14 @@ text = "draggable4b"
 horizontal_alignment = 1
 
 [node name="HSeparator3" type="HSeparator" parent="VBoxContainer/MainContainer/RightSidebar" unique_id=1367146481]
+visible = false
 layout_mode = 2
 
 [node name="DraggableItemList3" parent="VBoxContainer/MainContainer/RightSidebar" unique_id=1054906842 instance=ExtResource("36_r4e17")]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 scroll_hint_mode = 1
 metadata/drag_type = "verticaltest"
 
@@ -1071,37 +1094,111 @@ vertical = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem" unique_id=276959431]
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem" unique_id=1825855665]
 layout_mode = 2
+mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem/ReferenceRect" unique_id=276959431]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "vertical item 1"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DraggableItem2" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel" index="1" unique_id=1827174451 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem2" unique_id=1738452697]
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem2" unique_id=403780299]
 layout_mode = 2
+mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem2/ReferenceRect" unique_id=1738452697]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "vertical item 2"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DraggableItem3" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel" index="2" unique_id=1689598826 instance=ExtResource("37_y57op")]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem3" unique_id=660429530]
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem3" unique_id=891699371]
 layout_mode = 2
-text = "vertical item 3"
+mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem3/ReferenceRect" unique_id=660429530]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "vertical big item 3"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DraggableItem4" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel" index="3" unique_id=1086453496 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem4" unique_id=86982138]
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem4" unique_id=1812982098]
 layout_mode = 2
+mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem4/ReferenceRect" unique_id=86982138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "vertical item 4"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DraggableItem5" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel" index="4" unique_id=1243224244 instance=ExtResource("37_y57op")]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem5" unique_id=354679229]
+layout_mode = 2
+mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList3/ItemCarousel/DraggableItem5/ReferenceRect" unique_id=421890511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "vertical item 4"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=606369672]
 layout_mode = 2

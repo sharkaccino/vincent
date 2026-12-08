@@ -9,12 +9,84 @@ var _dragging := false
 var _mouse_filter_states: Array[Dictionary] = []
 var _spacers: Array[Control] = []
 var _box_separation := 0
+var _drop_pos: int = 0
 
 func relay_notification(what: int) -> void:
 	if (what != Node.NOTIFICATION_DRAG_END): return
 	if (StateManager.current_drag_type != _target_drag_type): return
 	
 	set_dragging(false)
+
+func relay_can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
+	return (_dragging && StateManager.current_drag_type == _target_drag_type)
+
+func relay_drop_data(_at_position: Vector2, data: Variant) -> void:
+	if (data.node.get_parent() != _carousel):
+		data.node.reparent(_carousel)
+	_carousel.move_child(data.node, _drop_pos)
+
+func recalc_drop_pos() -> void:
+	if (_dragging == false): return
+	if (StateManager.current_drag_type != _target_drag_type): return
+	
+	var mouse_pos = _carousel.get_local_mouse_position()
+	var drag_offset: Vector2 = StateManager.current_drag_data.pos
+	var item_start: Vector2 = (mouse_pos + drag_offset)
+	#var item_start: Vector2 = mouse_pos
+	var item_size: Vector2 = StateManager.current_drag_data.size
+	
+	var carousel_rect = _carousel.get_rect()
+	carousel_rect.position = Vector2(0,0)
+	
+	var vis_sibling_offset: float = 0
+	var last_spacer = _spacers[0]
+	
+	for spacer in _spacers:
+		spacer.tween_to_size(0)
+	
+	if (carousel_rect.has_point(mouse_pos) == false):
+		return
+	
+	_drop_pos = 0
+	var position_found = false
+	
+	for child: Control in _carousel.get_children():
+		if (not child.visible): continue
+		
+		if (child.has_meta(_spacer_id)):
+			last_spacer = child
+			_drop_pos = last_spacer.get_index()
+			vis_sibling_offset += child.base_spacer_size
+			continue
+		
+		if (_carousel.vertical):
+			if ((vis_sibling_offset + (child.size.y / 2)) >= item_start.y):
+				last_spacer.tween_to_size(item_size.y)
+				position_found = true
+				break
+			
+			vis_sibling_offset += child.size.y
+		else:
+			if ((vis_sibling_offset + (child.size.x / 2)) >= item_start.x):
+				last_spacer.tween_to_size(item_size.x)
+				position_found = true
+				break
+				
+			vis_sibling_offset += child.size.x
+	
+	
+	if (position_found == true): return
+	
+	# if we've reached this point, the cursor
+	# should be at the end of the item list
+	if (_carousel.vertical):
+		last_spacer.tween_to_size(item_size.y)
+	else:
+		last_spacer.tween_to_size(item_size.x)
+
+func relay_input(event: InputEvent) -> void:
+	if (event is not InputEventMouseMotion): return
+	recalc_drop_pos()
 
 func set_dragging(dragging: bool) -> void:
 	# enable (or disable) mouse inputs for all non-spacer nodes in the carousel
@@ -57,12 +129,13 @@ func rebuild_spacers() -> void:
 		if (not child.visible): continue
 		if (child.has_meta(_spacer_id)): continue
 		
+		var index = child.get_index()
 		var send_signal = false
 		
 		if (_dragging):
 			var same_drag_type = StateManager.current_drag_type == _target_drag_type
 			if (same_drag_type):
-				var iterate = child.get_index() + 1
+				var iterate = index + 1
 				while (iterate < _carousel.get_child_count()):
 					var next_sibling = _carousel.get_child(iterate)
 					if (next_sibling.is_queued_for_deletion()): 
@@ -88,7 +161,6 @@ func rebuild_spacers() -> void:
 	if (_dragging and (not signal_sent)):
 		template.set_meta("_expand_immediate", true)
 	
-	template.set_meta("_is_first", true)
 	_carousel.add_child(template)
 	_carousel.move_child(template, 0)
 	_spacers.append(template)
@@ -157,6 +229,10 @@ func _init(carousel: Control, drag_type: String):
 	_carousel = carousel
 	_target_drag_type = drag_type
 	
+	var scroller = _carousel.get_parent()
+	var v_scrollbar = scroller.get_v_scroll_bar()
+	var h_scrollbar = scroller.get_h_scroll_bar()
+	
 	if (_carousel is BoxContainer):
 		var sep = Utils.get_theme_constant(_carousel, "separation")
 		_box_separation = sep
@@ -165,4 +241,10 @@ func _init(carousel: Control, drag_type: String):
 	
 	_carousel.child_entered_tree.connect(child_added)
 	_carousel.child_exiting_tree.connect(child_removed)
+	v_scrollbar.value_changed.connect(func(_v):
+		recalc_drop_pos()
+	)
+	h_scrollbar.value_changed.connect(func(_v):
+		recalc_drop_pos()
+	)
 	StateManager.drag_announced.connect(drag_announced)

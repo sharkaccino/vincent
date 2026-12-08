@@ -11,15 +11,4 @@ anchor_bottom = 1.0
 offset_bottom = 2.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_li6b7")
-
-[node name="SpacerHitbox" type="ReferenceRect" parent="." unique_id=1879344261]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-editor_only = false
 script = ExtResource("1_bxnra")
