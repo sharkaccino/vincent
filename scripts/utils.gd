@@ -86,28 +86,34 @@ func get_theme_constant(node: Control, constant: String) -> int:
 		return con
 	
 	# check custom theme
+	var type = node.theme_type_variation
+	if (type == ""):
+		type = node.get_class()
+	
 	var custom_global = ThemeDB.get_project_theme()
-	var theme_var = node.theme_type_variation
-	if custom_global.has_constant(name, theme_var):
-		var custom_constant = custom_global.get_constant(name, theme_var)
+	if (custom_global.has_constant(constant, type)):
+		var custom_constant = custom_global.get_constant(constant, type)
 		return custom_constant
 	
 	# settle for godot's default values for this node
 	var default_global = ThemeDB.get_default_theme()
-	return default_global.get_constant(name, node.get_class())
+	return default_global.get_constant(constant, node.get_class())
 
-func get_theme_stylebox(node: Control, stylebox: String) -> StyleBox:
+func get_theme_stylebox(node: Control, sb_name: String) -> StyleBox:
 	# check overrides
-	if (node.has_theme_stylebox_override(stylebox)):
-		var style = node.get_theme_stylebox(stylebox)
+	if (node.has_theme_stylebox_override(sb_name)):
+		var style = node.get_theme_stylebox(sb_name)
 		return style
 	
 	# check custom theme
+	var type = node.theme_type_variation
+	if (type == ""):
+		type = node.get_class()
+		
 	var custom_global = ThemeDB.get_project_theme()
-	var theme_var = node.theme_type_variation
-	var custom_stylebox = custom_global.get_stylebox(name, theme_var)
-	if (custom_stylebox != null): return custom_stylebox
+	if (custom_global.has_stylebox(sb_name, type)): 
+		return custom_global.get_stylebox(sb_name, type)
 	
 	# settle for godot's default values for this node
 	var default_global = ThemeDB.get_default_theme()
-	return default_global.get_stylebox(name, node.get_class())
+	return default_global.get_stylebox(sb_name, node.get_class())
