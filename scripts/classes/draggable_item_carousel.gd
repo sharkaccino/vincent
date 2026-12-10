@@ -15,6 +15,10 @@ func relay_notification(what: int) -> void:
 	if (what != Node.NOTIFICATION_DRAG_END): return
 	if (StateManager.current_drag_type != _target_drag_type): return
 	
+	var dragged_node = StateManager.current_drag_data.node
+	if (dragged_node.get_parent() == _carousel):
+		dragged_node.visible = true
+	
 	set_dragging(false)
 
 func relay_can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
@@ -24,6 +28,11 @@ func relay_drop_data(_at_position: Vector2, data: Variant) -> void:
 	if (data.node.get_parent() != _carousel):
 		data.node.reparent(_carousel)
 	_carousel.move_child(data.node, _drop_pos)
+	
+	data.node.visible = true
+	
+	if (_carousel is SplitContainer):
+		_carousel.split_offsets = calc_split_offsets(_carousel.get_children())
 
 func recalc_drop_pos() -> void:
 	if (_dragging == false): return
@@ -88,6 +97,24 @@ func relay_input(event: InputEvent) -> void:
 	if (event is not InputEventMouseMotion): return
 	recalc_drop_pos()
 
+func calc_split_offsets(nodes: Array[Node]) -> Array[int]:
+	if (_carousel is not SplitContainer): return []
+	
+	var offsets: Array[int] = []
+	var current_offset: int = 0
+	for child in nodes:
+		if (not child.visible): continue
+		if (child.has_meta(_spacer_id)): continue
+		if (_carousel.vertical):
+			current_offset += child.size.y
+		else:
+			current_offset += child.size.x
+		
+		offsets.append(current_offset)
+		current_offset += _separation
+		
+	return offsets
+
 func set_dragging(dragging: bool) -> void:
 	# enable (or disable) mouse inputs for all non-spacer nodes in the carousel
 	# this ensures the contents of the node do not interfere with drop targets
@@ -111,13 +138,16 @@ func set_dragging(dragging: bool) -> void:
 			_carousel.add_theme_constant_override("separation", 0)
 	else:
 		if (_carousel is SplitContainer):
+			var offsets = calc_split_offsets(_carousel.get_children())
+			
 			_carousel.collapsed = false
 			_carousel.dragger_visibility = SplitContainer.DRAGGER_VISIBLE
 			
-			# TODO: calculate split container offsets
 			for child: Control in _carousel.get_children():
 				if (child.has_meta(_spacer_id)): continue
 				child.custom_minimum_size = Vector2(0, 0)
+			
+			_carousel.split_offsets = offsets
 		elif (_carousel is BoxContainer):
 			_carousel.add_theme_constant_override("separation", _separation)
 
@@ -148,16 +178,13 @@ func rebuild_spacers() -> void:
 				var iterate = index + 1
 				while (iterate < _carousel.get_child_count()):
 					var next_sibling = _carousel.get_child(iterate)
-					if (next_sibling.is_queued_for_deletion()): 
-						iterate += 1
-						continue
-					if (next_sibling.visible): break
+					iterate += 1
 					
+					if (next_sibling.is_queued_for_deletion()): continue
+					if (next_sibling.visible): break
 					if (next_sibling == StateManager.current_drag_data.node):
 						send_signal = true
 						break
-						
-					iterate += 1
 				
 		var spacer = template.duplicate()
 		if (send_signal):
@@ -199,6 +226,7 @@ func rebuild_filter_states() -> void:
 		if (not connected):
 			child.visibility_changed.connect(on_child_visibility_change)
 			
+			
 	if (_carousel.get_child_count() == 0): return
 	
 	for child: Control in _carousel.find_children("*", "", true):
@@ -233,6 +261,11 @@ func child_removed(child: Node) -> void:
 func drag_announced(type: String) -> void:
 	if (type != _target_drag_type): return
 	set_dragging(true)
+	
+	# set this node (the one in the carousel) to be invisible
+	# otherwise there'd be two of them on screen at the same time
+	# and that'd probably be really confusing
+	StateManager.current_drag_data.node.visible = false
 
 func _init(carousel: Control, drag_type: String):
 	_carousel = carousel
