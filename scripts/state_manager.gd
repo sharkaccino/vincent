@@ -14,6 +14,9 @@ var secondary_color := Color(1,1,1,1)
 
 var canvas_visible_rect := Rect2(0,0,1,1)
 
+var _preview_tween_target: Vector2 = Vector2(0,0)
+var _preview_tween: Tween = null
+
 signal projects_changed
 signal project_added
 signal project_removed
@@ -142,7 +145,7 @@ func announce_drag(type: String, data: Variant) -> void:
 	drag_announced.emit(type)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_DRAG_END:
+	if (what == NOTIFICATION_DRAG_END):
 		dragging = false
 
 func set_viewport_position(new_pos: Vector2) -> void:
@@ -213,3 +216,23 @@ func set_primary_color(new_color: Color) -> void:
 func set_secondary_color(new_color: Color) -> void:
 	secondary_color = new_color
 	secondary_color_changed.emit()
+
+func tween_drag_preview_size(new_size: Vector2, instant: bool = false) -> void:
+	if (current_drag_data == null): return
+	if (current_drag_data.preview == null): return
+	if (_preview_tween_target == new_size && instant == false): return
+	_preview_tween_target = new_size
+	
+	if (_preview_tween != null):
+		_preview_tween.kill()
+	
+	var tree = get_tree()
+	_preview_tween = tree.create_tween()
+	_preview_tween.set_trans(Tween.TRANS_EXPO)
+	_preview_tween.set_ease(Tween.EASE_OUT)
+	_preview_tween.tween_property(
+		current_drag_data.preview, 
+		"size", 
+		new_size, 
+		0.2
+	)

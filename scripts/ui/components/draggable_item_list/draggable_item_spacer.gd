@@ -7,9 +7,6 @@ var base_spacer_size = 0.0
 var current_tween: Tween
 var tween_target := 0.0
 
-var prev_sibling: Control = null
-var next_sibling: Control = null
-
 func _notification(type: int) -> void:
 	if (type != NOTIFICATION_DRAG_END): return
 	visible = false
