@@ -18,22 +18,18 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	preview_node.position = (at_position) * -1
 	preview_node.set_deferred("size", size)
 	
-	var iterate = 0
-	var counted = 0
+	var last_spacer = 0
 	var carousel = get_parent()
-	while (iterate < carousel.get_child_count()):
-		var child = carousel.get_child(iterate)
-		
-		if (not child.has_meta(DraggableItemCarousel._spacer_id)):
-			counted += 1
-		if (child == self):
+	for child in carousel.get_children():
+		if (child.has_meta(DraggableItemCarousel._spacer_id)):
+			last_spacer = child.get_index()
+		elif (child == self):
 			break
-		
-		iterate += 1
 	
 	var drag_data = {
 		node = self,
-		index = counted,
+		carousel = carousel,
+		index = last_spacer,
 		preview = preview_node,
 		size = size,
 		pos = preview_node.position

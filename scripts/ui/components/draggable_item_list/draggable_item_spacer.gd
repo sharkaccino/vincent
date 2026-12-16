@@ -75,13 +75,13 @@ func _ready() -> void:
 	base_spacer_size = get_meta("_separation")
 	
 	# set starting size of spacer
-	if (has_meta("_expand_immediate")):
-		if (carousel.vertical):
-			tween_to_size.call_deferred(StateManager.current_drag_data.size.y, true)
-		else:
-			tween_to_size.call_deferred(StateManager.current_drag_data.size.x, true)
-	else:
-		tween_to_size.call_deferred(0, true)
+	#if (has_meta("_expand_immediate")):
+		#if (carousel.vertical):
+			#tween_to_size.call_deferred(StateManager.current_drag_data.size.y, true)
+		#else:
+			#tween_to_size.call_deferred(StateManager.current_drag_data.size.x, true)
+	#else:
+	tween_to_size(0, true)
 	
 	size_flags_horizontal = Control.SIZE_FILL
 	size_flags_vertical = Control.SIZE_FILL
