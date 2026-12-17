@@ -10,7 +10,6 @@ var _mouse_filter_states: Array[Dictionary] = []
 var _spacers: Array[Control] = []
 var _separation := 0
 var _drop_pos: int = 0
-var _drop_size: float = 0
 var _drag_sibling: Control = null
 var _starting_pos: int = 0
 var _keep_original_drag_pos := false
@@ -33,21 +32,19 @@ func relay_drop_data(_at_position: Vector2, data: Variant) -> void:
 		data.node.reparent(_carousel)
 	_carousel.move_child(data.node, _drop_pos)
 	
-	prints("drop size", _drop_size)
-	
 	data.node.visible = true
 	rebuild_filter_states.call_deferred()
 	
 	if (_carousel is SplitContainer):
 		if (_carousel.vertical):
-			data.node.custom_minimum_size.y = _drop_size
-			data.node.size.y = _drop_size
+			data.node.custom_minimum_size.y = data.preview.size.y
+			data.node.size.y = data.preview.size.y
 		else:
-			data.node.custom_minimum_size.x = _drop_size
-			data.node.size.x = _drop_size
+			data.node.custom_minimum_size.x = data.preview.size.x
+			data.node.size.x = data.preview.size.x
 		_carousel.split_offsets = calc_split_offsets(_carousel.get_children())
 
-func recalc_drop_pos_split_container(instant: bool = false) -> void:
+func recalc_drop_pos_split_container(instant: bool) -> void:
 	var mouse_pos = _carousel.get_local_mouse_position()
 	var drag_data: Dictionary = StateManager.current_drag_data
 	var drag_size = drag_data.size
@@ -62,7 +59,11 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 	var carousel_rect = _carousel.get_rect()
 	carousel_rect.position = Vector2(0,0)
 	
+	# set all items to their default sizes
+	
 	for child: Control in _carousel.get_children():
+		if (child.is_queued_for_deletion()): 
+			continue
 		if (not child.visible): continue
 		if (child.has_meta(_spacer_id)):
 			child.tween_to_size(0, instant)
@@ -74,13 +75,13 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 				continue
 		child.tween_to_size(child.get_meta("_pre_drag_size"), instant)
 	
-	#if (drag_data.carousel == _carousel):
-		#StateManager.tween_drag_preview_size(drag_preview_size)
+	# stop here if mouse position is not within carousel bounds
 	
 	if (carousel_rect.has_point(mouse_pos) == false):
 		if (_keep_original_drag_pos && drag_data.carousel == _carousel):
+			# since we're out of bounds, discard 
+			# the initial drag position
 			_keep_original_drag_pos = false
-			print("pointer left carousel bounds")
 		return
 	
 	_drop_pos = 0
@@ -95,6 +96,7 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 		var last_item: Control = null
 		var next_item: Control = null
 		var drag_item_found := false
+		
 		for child: Control in _carousel.get_children():
 			if (child.is_queued_for_deletion()): 
 				continue
@@ -117,7 +119,7 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 				last_item = child
 		
 		if (last_item != null):
-			var last_item_rect = last_item.get_rect()
+			var last_item_rect = last_item
 			var last_item_half_mark = 0
 			#var last_item_size = last_item.get_meta("_pre_drag_size")
 			#
@@ -130,17 +132,11 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 				last_item_half_mark = last_item_rect.position.x + (last_item_rect.size.x / 2)
 			
 			if (item_start < last_item_half_mark):
-				print("item left top/left boundary")
-				prints(item_start, last_item_half_mark)
 				_keep_original_drag_pos = false
 		
 		if (next_item != null):
-			var next_item_rect = next_item.get_rect()
+			var next_item_rect = next_item
 			var next_item_half_mark = 0
-			#var next_item_size = next_item.get_meta("_pre_drag_size")
-			#
-			#if (next_item.has_meta("_before_resize")):
-				#next_item_size = next_item.get_meta("_before_resize")
 			
 			if (_carousel.vertical):
 				next_item_half_mark = next_item_rect.position.y + next_item_rect.size.y - (next_item_rect.size.y / 2)
@@ -148,13 +144,14 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 				next_item_half_mark = next_item_rect.position.x + next_item_rect.size.x - (next_item_rect.size.y / 2)
 			
 			if (item_start > next_item_half_mark):
-				prints(item_start, next_item_half_mark)
-				print("item left bottom/right boundary")
 				_keep_original_drag_pos = false
 		
 		if (_keep_original_drag_pos):
-			return	
+			return
 
+	# calculate drag position
+	# also find nearest item and spacer
+	# to the dragged item position
 	for child: Control in _carousel.get_children():
 		if (child.is_queued_for_deletion()): 
 			drop_pos_offset += 1
@@ -190,22 +187,125 @@ func recalc_drop_pos_split_container(instant: bool = false) -> void:
 		else:
 			total_offset = full_add_offset
 
-	if (nearest_item == null || nearest_spacer == null): return
+	if (nearest_item == null): 
+		if (last_spacer != null):
+			# if we reach this point, there are 
+			# no items in the carousel. so we
+			# need to set the preview size to 
+			# take up the entire carousel.
+			StateManager.tween_drag_preview_size.call_deferred(
+				last_spacer.size, 
+				instant
+			)
 		
+		return
+	
+	# the following sets up the nearest item 
+	# and spacer to resize and make room for
+	# the dragged item.
+	
 	var near_item_size = (nearest_item.get_meta("_pre_drag_size") / 2)
-	nearest_item.tween_to_size(near_item_size - _separation, instant)
-	nearest_spacer.tween_to_size(near_item_size, instant)
+	var min_item_size = 0
+	var size_minus_sep = near_item_size - _separation
+	
+	if (nearest_item.has_meta("_pre_drag_min_size")):
+		var min_item_size_full = nearest_item.get_meta("_pre_drag_min_size")
+		
+		if (_carousel.vertical):
+			min_item_size = min_item_size_full.y
+		else:
+			min_item_size = min_item_size_full.x
+			
+		near_item_size = max(near_item_size, min_item_size)
+		
+		var sep = float(_separation)
+		if (nearest_spacer.is_end_cap):
+			size_minus_sep = max(near_item_size, min_item_size)
+		else:
+			size_minus_sep = max(near_item_size - (sep / 2), min_item_size)
+	
+	nearest_item.tween_to_size(size_minus_sep, instant)
+	nearest_spacer.tween_to_size(size_minus_sep, instant)
 	
 	if (_carousel.vertical):
-		drag_size.y = near_item_size
+		drag_size.y = size_minus_sep
 	else:
-		drag_size.x = near_item_size
+		drag_size.x = size_minus_sep
 	
-	_drop_size = near_item_size
-	
+	# resize the dragged item in-place to 
+	# visually fit within the new space
 	StateManager.tween_drag_preview_size.call_deferred(drag_size, instant)
+	
+	# check for container overflow
+	var remaining_reduction = 0
+	if (_carousel.vertical):
+		remaining_reduction = _carousel.get_parent().size.y
+	else:
+		remaining_reduction = _carousel.get_parent().size.x
+	
+	for child in _carousel.get_children():
+		if (child.is_queued_for_deletion()): continue
+		if (not child.visible): continue
+		# real_target is the items full, intended size 
+		# after the tween function finishes. so we use
+		# this instead of the actual size property
+		# since the tween could still be in transition.
+		remaining_reduction -= child.real_target
+	
+	# the following iterates over the closest 
+	# neighbors, resizing them as needed to 
+	# ensure every item fits within the entire 
+	# carousel container space, starting with 
+	# the bottom/right sibling.
+	
+	if (remaining_reduction < 0):
+		remaining_reduction = abs(remaining_reduction)
+		
+		# shared resizing logic
+		var try_resize := func(child) -> float:
+			if (child.is_queued_for_deletion()): 
+				return remaining_reduction
+			if (not child.visible): 
+				return remaining_reduction
+			if (child.has_meta(_spacer_id)): 
+				return remaining_reduction
+			
+			var child_min_size = Vector2(0,0)
+			if (child.has_meta("_pre_drag_min_size")):
+				child_min_size = child.get_meta("_pre_drag_min_size")
+			
+			var min_value = 0
+			if (_carousel.vertical):
+				min_value = child_min_size.y
+			else:
+				min_value = child_min_size.x
+			
+			if (child.real_target <= min_value):
+				return remaining_reduction
+			
+			var target_reduction = (child.real_target - remaining_reduction)
+			var clamped_reduction = max(target_reduction, min_value)
+			var clamped_difference = abs(target_reduction - clamped_reduction)
+			
+			child.tween_to_size(clamped_reduction, instant)
+			return clamped_difference
+		
+		# iterate over bottom/right siblings
+		for i in range(nearest_item.get_index(), _carousel.get_child_count()):
+			var child = _carousel.get_child(i)
+			remaining_reduction = try_resize.call(child)
+			if (remaining_reduction <= 0): break
+		
+		# if we still need to make room,
+		# iterate over top/left siblings
+		if (remaining_reduction <= 0): return
+		
+		for i in range(nearest_item.get_index(), 0, -1):
+			var child = _carousel.get_child(i)
+			remaining_reduction = try_resize.call(child)
+			if (remaining_reduction <= 0): break
 
-func recalc_drop_pos_box_container(instant: bool = false) -> void:
+func recalc_drop_pos_box_container(instant: bool) -> void:
 	var mouse_pos = _carousel.get_local_mouse_position()
 	var drag_data: Dictionary = StateManager.current_drag_data
 	var drag_offset: Vector2 = drag_data.pos
@@ -273,7 +373,7 @@ func recalc_drop_pos(instant: bool = false) -> void:
 
 func relay_input(event: InputEvent) -> void:
 	if (event is not InputEventMouseMotion): return
-	recalc_drop_pos()
+	recalc_drop_pos.call_deferred()
 
 func calc_split_offsets(nodes: Array[Node]) -> Array[int]:
 	if (_carousel is not SplitContainer): return []
@@ -333,10 +433,14 @@ func set_dragging(dragging: bool) -> void:
 			
 			for child: Control in _carousel.get_children():
 				if (child.has_meta(_spacer_id)): continue
-				if (child._current_tween != null):
-					child._current_tween.kill() 
-				child.custom_minimum_size = Vector2(0, 0)
-				prints("set minimum size of", child.name, "from", _carousel.get_parent().name)
+				if (child.current_tween != null):
+					child.current_tween.kill() 
+				
+				var min_size_target = Vector2(0,0)
+				if (child.has_meta("_pre_drag_min_size")):
+					min_size_target = child.get_meta("_pre_drag_min_size")	
+				
+				child.custom_minimum_size = min_size_target
 			
 			_carousel.split_offsets = offsets
 		elif (_carousel is BoxContainer):
@@ -345,7 +449,7 @@ func set_dragging(dragging: bool) -> void:
 	_dragging = dragging
 
 func rebuild_spacers() -> void:
-	prints(_carousel.get_parent().name, "rebuild spacers")
+	#prints(_carousel.get_parent().name, "rebuild spacers")
 	_spacers.clear()
 	
 	for child in _carousel.get_children():
@@ -385,7 +489,7 @@ func on_child_visibility_change() -> void:
 	rebuild_spacers()
 
 func rebuild_filter_states() -> void:
-	prints(_carousel.get_parent().name, "rebuild filter states")
+	#prints(_carousel.get_parent().name, "rebuild filter states")
 	_mouse_filter_states.clear()
 	
 	for child: Control in _carousel.get_children():
@@ -426,13 +530,13 @@ func rebuild_filter_states() -> void:
 func child_added(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
 	if (child.owner == null): return
-	prints(_carousel.get_parent().name, "child node added")
+	#prints(_carousel.get_parent().name, "child node added")
 	rebuild_filter_states.call_deferred()
 
 func child_removed(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
 	if (child.owner == null): return
-	prints(_carousel.get_parent().name, "child node removed")
+	#prints(_carousel.get_parent().name, "child node removed")
 	rebuild_filter_states.call_deferred()
 
 func drag_announced(type: String) -> void:
@@ -445,11 +549,6 @@ func drag_announced(type: String) -> void:
 	if (drag_data.node.get_parent() == _carousel):
 		_keep_original_drag_pos = true
 		_starting_pos = drag_data.index
-		
-		if (_carousel.vertical):
-			_drop_size = drag_data.size.y
-		else:
-			_drop_size = drag_data.size.x
 	
 	if (_carousel is SplitContainer):	
 		# record all original item sizes in metadata.
@@ -462,6 +561,8 @@ func drag_announced(type: String) -> void:
 			
 			if (child.has_meta("_before_resize")):
 				child.remove_meta("_before_resize")
+			
+			child.set_meta("_pre_drag_min_size", child.custom_minimum_size)
 			
 			if (_carousel.vertical):
 				child.set_meta("_pre_drag_size", child.size.y)

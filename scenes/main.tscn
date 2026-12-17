@@ -1216,7 +1216,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="ItemCarousel" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3" index="0" unique_id=1487621448]
-split_offsets = PackedInt32Array(30, 68)
+split_offsets = PackedInt32Array(30, 68, 0, 0)
 split_offset = 30
 
 [node name="DraggableItem" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="0" unique_id=1664911785 instance=ExtResource("37_y57op")]
@@ -1264,7 +1264,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DraggableItem3" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="2" unique_id=842472413 instance=ExtResource("37_y57op")]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem3" unique_id=2092811738]
@@ -1286,7 +1286,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DraggableItem4" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="3" unique_id=1703694345 instance=ExtResource("37_y57op")]
-visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
@@ -1309,7 +1308,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DraggableItem5" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="4" unique_id=181562308 instance=ExtResource("37_y57op")]
-visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 

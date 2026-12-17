@@ -6,6 +6,8 @@ var target_drag_type: String
 var base_spacer_size = 0.0
 var current_tween: Tween
 var tween_target := 0.0
+var real_target := 0.0
+var is_end_cap := false
 
 func _notification(type: int) -> void:
 	if (type != NOTIFICATION_DRAG_END): return
@@ -24,7 +26,7 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 		margin = base_spacer_size
 	
 	var index = get_index()
-	var is_end_cap = true
+	is_end_cap = true
 	for i: int in range(index + 1, carousel.get_child_count()):
 		var sibling_ahead = carousel.get_child(i)
 		if (sibling_ahead.is_queued_for_deletion()): continue
@@ -34,10 +36,15 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 	if (index == 0 || is_end_cap):
 		margin -= base_spacer_size
 	
+	#var result = roundi(new_size + margin)
+	var result = new_size + margin
+	
 	if (carousel.vertical):
-		target_size.y = new_size + margin
+		target_size.y = result
 	else:
-		target_size.x = new_size + margin
+		target_size.x = result
+	
+	real_target = result
 	
 	if (instant):
 		custom_minimum_size = target_size

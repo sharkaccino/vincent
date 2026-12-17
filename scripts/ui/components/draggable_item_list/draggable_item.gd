@@ -1,8 +1,9 @@
 extends Control
 
 var _target_drag_type: String
-var _current_tween: Tween
-var _tween_target := 0.0
+var current_tween: Tween
+var tween_target := 0.0
+var real_target := 0.0
 
 func _get_drag_data(at_position: Vector2) -> Variant:
 	if (_target_drag_type == null): return
@@ -40,28 +41,33 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	return drag_data
 
 func tween_to_size(new_size: float, instant: bool = false) -> void:
-	if (_tween_target == new_size && instant == false): return
-	_tween_target = new_size
+	if (tween_target == new_size && instant == false): return
+	tween_target = new_size
 	
-	if _current_tween != null:
-		_current_tween.kill()
+	if current_tween != null:
+		current_tween.kill()
 	
 	var target_size = Vector2(0,0)
 	
+	#var result = roundi(new_size)
+	var result = new_size
+	
 	var carousel = get_parent()
 	if (carousel.vertical):
-		target_size.y = new_size
+		target_size.y = result
 	else:
-		target_size.x = new_size
+		target_size.x = result
+	
+	real_target = result
 	
 	if (instant):
 		custom_minimum_size = target_size
 	else:
 		var tree = get_tree()
-		_current_tween = tree.create_tween()
-		_current_tween.set_trans(Tween.TRANS_EXPO)
-		_current_tween.set_ease(Tween.EASE_OUT)
-		_current_tween.tween_property(
+		current_tween = tree.create_tween()
+		current_tween.set_trans(Tween.TRANS_EXPO)
+		current_tween.set_ease(Tween.EASE_OUT)
+		current_tween.tween_property(
 			self, 
 			"custom_minimum_size", 
 			target_size, 
