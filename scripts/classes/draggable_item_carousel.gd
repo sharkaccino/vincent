@@ -121,10 +121,6 @@ func recalc_drop_pos_split_container(instant: bool) -> void:
 		if (last_item != null):
 			var last_item_rect = last_item
 			var last_item_half_mark = 0
-			#var last_item_size = last_item.get_meta("_pre_drag_size")
-			#
-			#if (last_item.has_meta("_before_resize")):
-				#last_item_size = last_item.get_meta("_before_resize")
 			
 			if (_carousel.vertical):
 				last_item_half_mark = last_item_rect.position.y + (last_item_rect.size.y / 2)
@@ -149,7 +145,7 @@ func recalc_drop_pos_split_container(instant: bool) -> void:
 		if (_keep_original_drag_pos):
 			return
 
-	# calculate drag position
+	# calculate drop position
 	# also find nearest item and spacer
 	# to the dragged item position
 	for child: Control in _carousel.get_children():
@@ -257,6 +253,9 @@ func recalc_drop_pos_split_container(instant: bool) -> void:
 	# ensure every item fits within the entire 
 	# carousel container space, starting with 
 	# the bottom/right sibling.
+	
+	# FIXME: need to figure out why this is 
+	# occasionally massively over-correcting
 	
 	if (remaining_reduction < 0):
 		remaining_reduction = abs(remaining_reduction)
@@ -461,14 +460,16 @@ func rebuild_spacers() -> void:
 	template.set_meta("_separation", _separation)
 	
 	var last_spacer: Control = template
+	var last_item: Control = null
 	
 	for child in _carousel.get_children():
 		if (not child.visible): continue
 		if (child.has_meta(_spacer_id)): continue
 		if (child.owner == null): continue
+		
+		last_item = child
 
 		var spacer = template.duplicate()
-		
 		child.add_sibling(spacer)
 		_spacers.append(spacer)
 		last_spacer = spacer
@@ -477,10 +478,17 @@ func rebuild_spacers() -> void:
 	_carousel.move_child(template, 0)
 	_spacers.append(template)
 	
-	if (_carousel.vertical):
-		last_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	else:
-		last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if (_carousel is SplitContainer && last_item != null):
+		if (_carousel.vertical):
+			last_item.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		else:
+			last_item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	
+	if (_carousel is BoxContainer):
+		if (_carousel.vertical):
+			last_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		else:
+			last_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	
 	if (_dragging): 
 		recalc_drop_pos.call_deferred(true)
