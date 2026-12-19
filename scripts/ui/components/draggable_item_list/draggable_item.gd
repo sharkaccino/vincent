@@ -5,13 +5,17 @@ var current_tween: Tween
 var tween_target := 0.0
 var real_target := 0.0
 
-func _get_drag_data(at_position: Vector2) -> Variant:
-	if (_target_drag_type == null): return
+# this function is separate from _get_drag_data to 
+# make it easier for other scripts to manually 
+# activate dragging on this node if needed.
+func start_drag() -> Dictionary:
+	if (_target_drag_type == null): return {}
+	
+	var at_position = get_local_mouse_position()
 	
 	# set up preview drag item
 	var root_center = Control.new()
-	var preview_node = duplicate()
-	preview_node.propagate_call("set_script", [null])
+	var preview_node = duplicate(DUPLICATE_DEFAULT - DUPLICATE_SCRIPTS)
 	root_center.add_child(preview_node)
 	set_drag_preview(root_center)
 	
@@ -38,6 +42,11 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	
 	StateManager.announce_drag(_target_drag_type, drag_data)
 	
+	return drag_data
+
+func _get_drag_data(_at_position: Vector2) -> Variant:
+	var drag_data = start_drag()
+	if (drag_data == {}): return null
 	return drag_data
 
 func tween_to_size(new_size: float, instant: bool = false) -> void:

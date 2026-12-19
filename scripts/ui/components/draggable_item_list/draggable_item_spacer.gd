@@ -7,7 +7,6 @@ var base_spacer_size = 0.0
 var current_tween: Tween
 var tween_target := 0.0
 var real_target := 0.0
-var is_end_cap := false
 
 func _notification(type: int) -> void:
 	if (type != NOTIFICATION_DRAG_END): return
@@ -26,7 +25,7 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 		margin = base_spacer_size
 	
 	var index = get_index()
-	is_end_cap = true
+	var is_end_cap = true
 	for i: int in range(index + 1, carousel.get_child_count()):
 		var sibling_ahead = carousel.get_child(i)
 		if (sibling_ahead.is_queued_for_deletion()): continue
@@ -59,17 +58,9 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 			target_size, 
 			0.2
 		)
-
-func on_drag_announced(type: String) -> void:
-	if (type != target_drag_type): return
-	visible = true
 	
 func _ready() -> void:
 	target_drag_type = carousel.get_parent().get_meta("drag_type")
-	var currently_dragging = StateManager.dragging
-	var same_type = StateManager.current_drag_type == target_drag_type
-	if (not currently_dragging || not same_type):
-		visible = false
 	
 	if (carousel is SplitContainer):
 		if (carousel.vertical):
@@ -80,17 +71,7 @@ func _ready() -> void:
 			add_theme_stylebox_override("panel", stylebox)
 	
 	base_spacer_size = get_meta("_separation")
-	
-	# set starting size of spacer
-	#if (has_meta("_expand_immediate")):
-		#if (carousel.vertical):
-			#tween_to_size.call_deferred(StateManager.current_drag_data.size.y, true)
-		#else:
-			#tween_to_size.call_deferred(StateManager.current_drag_data.size.x, true)
-	#else:
 	tween_to_size(0, true)
 	
 	size_flags_horizontal = Control.SIZE_FILL
 	size_flags_vertical = Control.SIZE_FILL
-
-	StateManager.drag_announced.connect(on_drag_announced)

@@ -14,7 +14,7 @@ var secondary_color := Color(1,1,1,1)
 
 var canvas_visible_rect := Rect2(0,0,1,1)
 
-var _preview_tween_target: Vector2 = Vector2(0,0)
+var preview_tween_target: Vector2 = Vector2(0,0)
 var _preview_tween: Tween = null
 
 signal projects_changed
@@ -220,8 +220,8 @@ func set_secondary_color(new_color: Color) -> void:
 func tween_drag_preview_size(new_size: Vector2, instant: bool = false) -> void:
 	if (current_drag_data == null): return
 	if (current_drag_data.preview == null): return
-	if (_preview_tween_target == new_size && instant == false): return
-	_preview_tween_target = new_size
+	if (preview_tween_target == new_size && instant == false): return
+	preview_tween_target = new_size
 	
 	if (_preview_tween != null):
 		_preview_tween.kill()
