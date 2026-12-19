@@ -61,6 +61,7 @@
 [ext_resource type="PackedScene" uid="uid://ybama3cxpxni" path="res://scenes/components/draggable_item_list_v_resizable.tscn" id="69_mlv25"]
 [ext_resource type="Script" uid="uid://cy0v0yuwv0do4" path="res://scripts/ui/viewport/canvas_background.gd" id="70_155or"]
 [ext_resource type="Texture2D" uid="uid://b2fcoghfakqr6" path="res://resources/icons/rotate-2.svg" id="70_a82wo"]
+[ext_resource type="Script" uid="uid://422e8f4ev6cf" path="res://scripts/_temp_draggable_hitbox_test.gd" id="70_gdvew"]
 [ext_resource type="Script" uid="uid://tksro1ugiv0v" path="res://scripts/ui/viewport/channel_mode.gd" id="70_j4bwh"]
 [ext_resource type="Script" uid="uid://m2m3x631urmq" path="res://scripts/ui/debug/debug_viewport_scrollbars.gd" id="70_ksmap"]
 [ext_resource type="Script" uid="uid://biuxas7jktyqj" path="res://scripts/ui/viewport/zoom_input.gd" id="71_gdvew"]
@@ -982,6 +983,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem" unique_id=2081213591]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -997,6 +999,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem2" unique_id=1383160716]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -1012,6 +1015,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem3" unique_id=84580119]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -1027,6 +1031,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem4" unique_id=2042532788]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -1043,6 +1048,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem5" unique_id=986849721]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -1059,6 +1065,7 @@ horizontal_alignment = 1
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/DraggableItemList/ItemCarousel/DraggableItem6" unique_id=545735825]
 layout_mode = 2
 mouse_filter = 2
+border_color = Color(0, 0, 1, 1)
 border_width = 2.0
 editor_only = false
 
@@ -1258,12 +1265,13 @@ split_offset = 30
 [node name="DraggableItem" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="0" unique_id=1664911785 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem" unique_id=621557078]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem/ReferenceRect" unique_id=750719136]
 layout_mode = 1
@@ -1276,15 +1284,25 @@ text = "resizable 1A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem/ReferenceRect" unique_id=464318542]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem2" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="1" unique_id=1861926664 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem2" unique_id=157942728]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem2/ReferenceRect" unique_id=1334247462]
 layout_mode = 1
@@ -1297,15 +1315,25 @@ text = "resizable 2A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem2/ReferenceRect" unique_id=1357384307]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem3" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="2" unique_id=842472413 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem3" unique_id=2092811738]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem3/ReferenceRect" unique_id=223901365]
 layout_mode = 1
@@ -1318,15 +1346,25 @@ text = "resizable 3A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem3/ReferenceRect" unique_id=815685208]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem4" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="3" unique_id=1703694345 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem4" unique_id=1604432289]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem4/ReferenceRect" unique_id=1853492294]
 layout_mode = 1
@@ -1339,15 +1377,25 @@ text = "resizable 4A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem4/ReferenceRect" unique_id=1263331632]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem5" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="4" unique_id=181562308 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem5" unique_id=999558461]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem5/ReferenceRect" unique_id=423803973]
 layout_mode = 1
@@ -1360,16 +1408,26 @@ text = "resizable 5A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem5/ReferenceRect" unique_id=1757216578]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem6" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="5" unique_id=1655147840 instance=ExtResource("37_y57op")]
 visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem6" unique_id=765747259]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem6/ReferenceRect" unique_id=525251178]
 layout_mode = 1
@@ -1382,16 +1440,26 @@ text = "resizable 6A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem6/ReferenceRect" unique_id=625569391]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem7" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel" index="6" unique_id=1953722082 instance=ExtResource("37_y57op")]
 visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem7" unique_id=1865645962]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0.75, 0, 0.012499809, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem7/ReferenceRect" unique_id=364300409]
 layout_mode = 1
@@ -1403,6 +1471,15 @@ grow_vertical = 2
 text = "resizable 7A"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3/ItemCarousel/DraggableItem7/ReferenceRect" unique_id=1502278232]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer" unique_id=1791004460]
 layout_mode = 2
@@ -1419,12 +1496,14 @@ split_offset = 30
 [node name="DraggableItem" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel" index="0" unique_id=1136129037 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem" unique_id=633081]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0, 0.75, 0, 1)
+border_color = Color(0, 1, 0, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem/ReferenceRect" unique_id=1860015606]
 layout_mode = 1
@@ -1437,15 +1516,26 @@ text = "resizable 1B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem/ReferenceRect" unique_id=3368295]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem2" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel" index="1" unique_id=107056647 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem2" unique_id=1416116776]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0, 0.75, 0, 1)
+border_color = Color(0, 1, 0, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem2/ReferenceRect" unique_id=1927644021]
 layout_mode = 1
@@ -1458,15 +1548,26 @@ text = "resizable 2B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem2/ReferenceRect" unique_id=858083062]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem3" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel" index="2" unique_id=2079725518 instance=ExtResource("37_y57op")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem3" unique_id=909371175]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0, 0.75, 0, 1)
+border_color = Color(0, 1, 0, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem3/ReferenceRect" unique_id=856855831]
 layout_mode = 1
@@ -1480,16 +1581,27 @@ text = "resizable 3B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem3/ReferenceRect" unique_id=287812435]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem4" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel" index="3" unique_id=2001902441 instance=ExtResource("37_y57op")]
 visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem4" unique_id=1464697768]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0, 0.75, 0, 1)
+border_color = Color(0, 1, 0, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem4/ReferenceRect" unique_id=2086019512]
 layout_mode = 1
@@ -1502,16 +1614,27 @@ text = "resizable 4B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem4/ReferenceRect" unique_id=343808679]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
+
 [node name="DraggableItem5" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel" index="4" unique_id=1335971593 instance=ExtResource("37_y57op")]
 visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem5" unique_id=1536505064]
 layout_mode = 2
 mouse_filter = 2
-border_color = Color(0, 0.75, 0, 1)
+border_color = Color(0, 1, 0, 1)
 border_width = 2.0
+editor_only = false
 
 [node name="Label" type="Label" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem5/ReferenceRect" unique_id=1724501037]
 layout_mode = 1
@@ -1523,6 +1646,15 @@ grow_vertical = 2
 text = "resizable 5B"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList4/ItemCarousel/DraggableItem5/ReferenceRect" unique_id=1611829658]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 25.0
+offset_bottom = 25.0
+text = "drag"
+script = ExtResource("70_gdvew")
 
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=606369672]
 layout_mode = 2

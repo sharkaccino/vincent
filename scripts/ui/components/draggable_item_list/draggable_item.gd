@@ -8,8 +8,8 @@ var real_target := 0.0
 # this function is separate from _get_drag_data to 
 # make it easier for other scripts to manually 
 # activate dragging on this node if needed.
-func start_drag() -> Dictionary:
-	if (_target_drag_type == null): return {}
+func start_drag() -> Variant:
+	if (_target_drag_type == null): return null
 	
 	var at_position = get_local_mouse_position()
 	
@@ -45,9 +45,7 @@ func start_drag() -> Dictionary:
 	return drag_data
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	var drag_data = start_drag()
-	if (drag_data == {}): return null
-	return drag_data
+	return start_drag()
 
 func tween_to_size(new_size: float, instant: bool = false) -> void:
 	if (tween_target == new_size && instant == false): return
