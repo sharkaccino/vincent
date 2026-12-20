@@ -737,9 +737,9 @@ min_value = -360.0
 max_value = 360.0
 allow_greater = true
 allow_lesser = true
-suffix = "°"
 custom_arrow_step = 15.0
 select_all_on_focus = true
+format = "%s°"
 script = ExtResource("72_xljpf")
 
 [node name="ZoomControl" type="HBoxContainer" parent="VBoxContainer/MainContainer/VBoxContainer/ScrollContainer/ViewportToolbar/HBoxContainer" unique_id=1437014385]
@@ -762,8 +762,8 @@ max_value = 3200.0
 step = 5.0
 value = 100.0
 rounded = true
-suffix = "%"
 select_all_on_focus = true
+format = "%s%%"
 script = ExtResource("71_gdvew")
 
 [node name="RightSidebarOLD" type="VBoxContainer" parent="VBoxContainer/MainContainer" unique_id=1188547749]
@@ -785,7 +785,6 @@ theme_type_variation = &"ToolPanelMargin"
 layout_mode = 2
 
 [node name="DraggableItemList" parent="VBoxContainer/MainContainer/RightSidebarOLD" unique_id=1822846709 instance=ExtResource("36_r4e17")]
-visible = false
 custom_minimum_size = Vector2(300, 48)
 layout_mode = 2
 vertical_scroll_mode = 0
@@ -916,7 +915,6 @@ visible = false
 layout_mode = 2
 
 [node name="DraggableItemListVBox" parent="VBoxContainer/MainContainer/RightSidebarOLD" unique_id=1054906842 instance=ExtResource("36_r4e17")]
-visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -1049,7 +1047,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MainContainer/RightSidebarOLD" unique_id=1529226680]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0

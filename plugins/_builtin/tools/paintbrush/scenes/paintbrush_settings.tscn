@@ -56,8 +56,8 @@ value = 15.0
 rounded = true
 allow_greater = true
 update_on_text_changed = true
-suffix = "px"
 select_all_on_focus = true
+format = "%s px"
 
 [node name="SoftnessControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=351176900]
 layout_mode = 2
@@ -76,8 +76,8 @@ max_value = 500.0
 value = 50.0
 rounded = true
 update_on_text_changed = true
-suffix = "%"
 select_all_on_focus = true
+format = "%s%%"
 
 [node name="OpacityControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=604657039]
 modulate = Color(1, 1, 1, 0.5019608)
@@ -96,8 +96,8 @@ size_flags_horizontal = 3
 value = 100.0
 rounded = true
 update_on_text_changed = true
-suffix = "%"
 select_all_on_focus = true
+format = "%s%%"
 
 [node name="AccumulateControl" type="CheckButton" parent="MarginContainer/VBoxContainer" unique_id=1750864988]
 modulate = Color(1, 1, 1, 0.5019608)
@@ -122,8 +122,8 @@ min_value = 1.0
 max_value = 1000.0
 value = 10.0
 update_on_text_changed = true
-suffix = "%"
 select_all_on_focus = true
+format = "%s%%"
 
 [node name="JitterControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1377276510]
 modulate = Color(1, 1, 1, 0.5019608)
@@ -141,5 +141,5 @@ layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1000.0
 update_on_text_changed = true
-suffix = "%"
 select_all_on_focus = true
+format = "%s%%"
