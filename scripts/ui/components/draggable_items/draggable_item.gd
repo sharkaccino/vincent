@@ -23,6 +23,7 @@ func start_drag() -> Variant:
 	root_center.add_child(preview_node)
 	set_drag_preview(root_center)
 	
+	preview_node.clip_contents = false
 	preview_node.modulate.a = 0.75
 	preview_node.position = (at_position) * -1
 	preview_node.set_deferred("size", size)
