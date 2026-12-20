@@ -33,10 +33,7 @@ metadata/resizeable = false
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=816558429]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+theme_type_variation = &"SubWindowMargin"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=946454088]
 layout_mode = 2
@@ -161,10 +158,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/BackgroundColorButton/Button/MarginContainer" unique_id=1408243859]
 texture_filter = 4
@@ -228,6 +221,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_426vg")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1316848301]
 layout_mode = 2
+theme_type_variation = &"SubWindowButtonGroup"
 alignment = 1
 
 [node name="ConfirmButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1145468573]

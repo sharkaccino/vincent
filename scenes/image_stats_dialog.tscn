@@ -14,10 +14,7 @@ metadata/resizeable = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1809594729]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+theme_type_variation = &"SubWindowMargin"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=108363250]
 layout_mode = 2
@@ -42,6 +39,7 @@ vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=803321020]
 layout_mode = 2
+theme_type_variation = &"SubWindowButtonGroup"
 alignment = 1
 
 [node name="CopyButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2001889275]
