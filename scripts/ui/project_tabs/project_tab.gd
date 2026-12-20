@@ -1,40 +1,27 @@
-extends Button
+extends "res://scripts/ui/draggable_item.gd"
 
 @onready var project_id = get_meta("project_id")
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_DRAG_END:
-		if get_viewport().gui_is_drag_successful() == false:
-			if name.containsn("template"):
-				return
-			visible = true
-
-func _get_drag_data(_a) -> int:
-	# set up preview node
-	# root_center lets the node to appear to be dragged 
-	# by its center rather than the top-left
-	var root_center = Control.new()
-	var preview_node = duplicate()
-	preview_node.modulate.a = 0.5
-	preview_node.size.x = size.x
-	preview_node.size.y = size.y
-	
-	root_center.add_child(preview_node)
-	
-	preview_node.position = -(_a)
-	set_drag_preview(root_center)
-	
-	visible = false
-	
-	StateManager.announce_drag("project_tab", { "index": get_index() })
-	
-	return project_id
+func on_project_removed(removed_id: int) -> void:
+	if (removed_id == project_id):
+		queue_free() 
 
 func on_pressed() -> void:
-	if StateManager.active_project_id != project_id:
+	if (StateManager.active_project_id != project_id):
 		StateManager.set_active_project(project_id)
+	else:
+		self.button_pressed = true
+
+func on_active_project_changed() -> void:
+	self.button_pressed = (StateManager.active_project_id == project_id)
 
 func _ready() -> void:
+	super()
+	on_active_project_changed()
+	
 	var this_project = StateManager.get_project_data(project_id)
 	tooltip_text = this_project.name
-	pressed.connect(on_pressed)
+	
+	StateManager.project_removed.connect(on_project_removed)
+	StateManager.active_project_changed.connect(on_active_project_changed)
+	self.pressed.connect(on_pressed)

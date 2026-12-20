@@ -409,7 +409,7 @@ func calc_split_offsets(nodes: Array[Node]) -> Array[int]:
 			continue
 		if (child.has_meta(_spacer_id)): 
 			continue
-		if (child.owner == null): 
+		if (child.get_class() == "SplitContainerDragger"): 
 			continue
 		
 		current_offset += child.real_target
@@ -495,7 +495,7 @@ func rebuild_spacers() -> void:
 	for child in _carousel.get_children():
 		if (not child.visible): continue
 		if (child.has_meta(_spacer_id)): continue
-		if (child.owner == null): continue
+		if (child.get_class() == "SplitContainerDragger"): continue
 		
 		last_item = child
 		
@@ -571,12 +571,12 @@ func rebuild_filter_states() -> void:
 
 func child_added(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
-	if (child.owner == null): return
+	if (child.get_class() == "SplitContainerDragger"): return
 	rebuild_filter_states.call_deferred()
 
 func child_removed(child: Node) -> void:
 	if (child.has_meta(_spacer_id)): return
-	if (child.owner == null): return
+	if (child.get_class() == "SplitContainerDragger"): return
 	rebuild_filter_states.call_deferred()
 
 func drag_announced(type: String) -> void:
@@ -596,7 +596,7 @@ func drag_announced(type: String) -> void:
 		# calculation done for SplitContainers.
 		for child: Control in _carousel.get_children():
 			if (not child.visible): continue
-			if (child.owner == null): continue
+			if (child.get_class() == "SplitContainerDragger"): continue
 			if (child.has_meta(_spacer_id)): continue
 			
 			if (child.has_meta("_before_resize")):
@@ -618,7 +618,7 @@ func drag_announced(type: String) -> void:
 			var nearest_visible: Control = null
 			for child in _carousel.get_children():
 				if (not child.visible): continue
-				if (child.owner == null): continue
+				if (child.get_class() == "SplitContainerDragger"): continue
 				if (child.has_meta(_spacer_id)): continue
 				
 				if (child == drag_data.node):

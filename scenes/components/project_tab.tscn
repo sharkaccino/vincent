@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://id2fwspxvsgv"]
+
+[ext_resource type="Script" uid="uid://7nuyswdmfbq7" path="res://scripts/ui/project_tabs/project_tab_thumbnail.gd" id="1_wj32d"]
+[ext_resource type="Script" uid="uid://cqmibv8frytnv" path="res://scripts/ui/project_tabs/project_tab.gd" id="1_xtjq6"]
+[ext_resource type="Script" uid="uid://c05pkvbgupg1s" path="res://scripts/ui/project_tabs/project_tab_name.gd" id="2_xtjq6"]
+[ext_resource type="Script" uid="uid://dcxiqumwjdw47" path="res://scripts/ui/project_tabs/project_tab_resolution.gd" id="3_juhjp"]
+[ext_resource type="Texture2D" uid="uid://cuycjjniheskb" path="res://resources/icons/x.svg" id="4_alqg6"]
+[ext_resource type="Script" uid="uid://r06vianbeycy" path="res://scripts/ui/project_tabs/close_project_button.gd" id="5_icycq"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fjppr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsy1c"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01w5d"]
+bg_color = Color(0.77, 0.1386, 0.1386, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="ProjectTab" type="Button" unique_id=317116580]
+custom_minimum_size = Vector2(200, 0)
+offset_right = 200.0
+offset_bottom = 64.0
+toggle_mode = true
+script = ExtResource("1_xtjq6")
+metadata/project_id = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1640914335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=582964382]
+layout_mode = 2
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="MarginContainer/HBoxContainer" unique_id=59604089]
+layout_mode = 2
+stretch_mode = 1
+
+[node name="ProjectTabThumbnail" type="TextureRect" parent="MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=241243839]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_fjppr")
+expand_mode = 2
+stretch_mode = 5
+script = ExtResource("1_wj32d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=125775687]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="ProjectTabName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=246165361]
+layout_mode = 2
+mouse_filter = 1
+text = "DEFAULT_PROJECT_NAME"
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("2_xtjq6")
+
+[node name="ProjectTabResolution" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=517333327]
+auto_translate_mode = 2
+layout_mode = 2
+mouse_filter = 1
+text = "800 x 600"
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3_juhjp")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1582545937]
+layout_mode = 2
+theme_override_constants/margin_right = 6
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1978185530]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+stretch_mode = 0
+
+[node name="CloseProjectButton" type="Button" parent="MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer2" unique_id=1093901843]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsy1c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_01w5d")
+icon = ExtResource("4_alqg6")
+icon_alignment = 1
+script = ExtResource("5_icycq")

@@ -10,15 +10,9 @@
 [ext_resource type="Script" uid="uid://ctbulxiamq28j" path="res://scripts/ui/viewport/viewport.gd" id="5_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://be2icase8uahf" path="res://resources/icons/photo-plus.svg" id="5_yq6so"]
 [ext_resource type="Script" uid="uid://c1gncuc1yrjt3" path="res://scripts/ui/menu_bar/edit_menu_button.gd" id="6_0ld40"]
-[ext_resource type="Script" uid="uid://cnhq77r5nch7u" path="res://scripts/ui/project_tabs/project_tab_carousel.gd" id="6_85g3d"]
 [ext_resource type="Texture2D" uid="uid://dum37plg5ilr5" path="res://resources/icons/device-floppy.svg" id="6_pm3ni"]
-[ext_resource type="Script" uid="uid://r06vianbeycy" path="res://scripts/ui/project_tabs/close_project_button.gd" id="7_eb6dy"]
-[ext_resource type="Script" uid="uid://dubijqfe7lnyn" path="res://scripts/ui/project_tabs/project_tab.gd" id="7_trceg"]
 [ext_resource type="Texture2D" uid="uid://oha7la45n617" path="res://resources/icons/power.svg" id="7_y6deb"]
-[ext_resource type="Script" uid="uid://7nuyswdmfbq7" path="res://scripts/ui/project_tabs/project_tab_thumbnail.gd" id="8_jbj1t"]
-[ext_resource type="Script" uid="uid://c05pkvbgupg1s" path="res://scripts/ui/project_tabs/project_tab_name.gd" id="9_muem4"]
 [ext_resource type="Texture2D" uid="uid://cgyo7g5hgjfml" path="res://resources/icons/arrow-back-up.svg" id="10_2wyq8"]
-[ext_resource type="Script" uid="uid://dcxiqumwjdw47" path="res://scripts/ui/project_tabs/project_tab_resolution.gd" id="10_dp3eg"]
 [ext_resource type="Script" uid="uid://cwidby13yuxlq" path="res://scripts/ui/menu_bar/save_file_dialog.gd" id="11_ih3m7"]
 [ext_resource type="Texture2D" uid="uid://bp605ja0em8rq" path="res://resources/icons/arrow-forward-up.svg" id="11_vxglm"]
 [ext_resource type="Texture2D" uid="uid://cgxwn4uajhyh7" path="res://resources/icons/settings.svg" id="12_2f3dj"]
@@ -33,13 +27,10 @@
 [ext_resource type="Script" uid="uid://cedug1wxab3eo" path="res://scripts/ui/menu_bar/layers_menu_button.gd" id="17_kmb1v"]
 [ext_resource type="Script" uid="uid://bjdnq1ehhso5p" path="res://scripts/ui/menu_bar/effects_menu_button.gd" id="18_fuf3a"]
 [ext_resource type="Texture2D" uid="uid://c0t444vblofhy" path="res://resources/icons/bug.svg" id="20_bu4jf"]
-[ext_resource type="Texture2D" uid="uid://cuycjjniheskb" path="res://resources/icons/x.svg" id="22_yq6so"]
-[ext_resource type="Script" uid="uid://cgsc4gfrqivqu" path="res://scripts/ui/project_tabs/project_tab_spacer_hit_box.gd" id="23_2f3dj"]
-[ext_resource type="Script" uid="uid://bryq8yorteqgj" path="res://scripts/ui/project_tabs/project_tab_spacer.gd" id="24_fv21b"]
-[ext_resource type="Script" uid="uid://dwybnymbw4si1" path="res://scripts/ui/components/draggable_item_list/draggable_list_scroller.gd" id="26_152kg"]
 [ext_resource type="PackedScene" uid="uid://be1p1q81g8xfv" path="res://scenes/components/draggable_item_list.tscn" id="36_r4e17"]
 [ext_resource type="Script" uid="uid://clns7xp5pku77" path="res://scripts/ui/sidebar_panels/left_sidebar.gd" id="36_t5ykj"]
 [ext_resource type="Script" uid="uid://ctsicakeb7oem" path="res://scripts/ui/sidebar_panels/panel_template.gd" id="37_augu2"]
+[ext_resource type="Script" uid="uid://dfrnp13hi35h8" path="res://scripts/ui/project_tabs/project_tab_carousel.gd" id="37_gdvew"]
 [ext_resource type="Script" uid="uid://cu0pdhgwovgyu" path="res://scripts/ui/viewport/canvas_chunk_grid.gd" id="43_152kg"]
 [ext_resource type="Script" uid="uid://b85bbnwxpi2qy" path="res://scripts/ui/viewport/canvas_content_container.gd" id="43_tm6hj"]
 [ext_resource type="Texture2D" uid="uid://b4o436yvgbe47" path="res://resources/icons/panel_tools/zoom.svg" id="45_0loja"]
@@ -71,20 +62,6 @@
 [ext_resource type="Script" uid="uid://digqkvosaqbxp" path="res://scripts/ui/viewport/canvas_grid.gd" id="73_155or"]
 [ext_resource type="Script" uid="uid://yp3g5wn7uexo" path="res://scripts/ui/viewport/zoom_reset.gd" id="73_j4bwh"]
 [ext_resource type="Script" uid="uid://c0ter083lybka" path="res://scripts/ui/viewport/grid_toggle.gd" id="80_vtx2l"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_augu2"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dnhof"]
-draw_center = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1v6qk"]
-bg_color = Color(0.77, 0.1386, 0.1386, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vxglm"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kf5aa"]
 
@@ -312,127 +289,14 @@ size_flags_vertical = 3
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/TopBar" unique_id=1697183111]
 layout_mode = 2
 
-[node name="ProjectTabScrollContainer" type="ScrollContainer" parent="VBoxContainer/TopBar" unique_id=1725363369]
+[node name="ProjectTabCarousel" parent="VBoxContainer/TopBar" unique_id=487122813 instance=ExtResource("36_r4e17")]
 custom_minimum_size = Vector2(0, 67)
 layout_mode = 2
 size_flags_horizontal = 3
-vertical_scroll_mode = 0
-scroll_hint_mode = 1
-script = ExtResource("26_152kg")
 metadata/drag_type = "project_tab"
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer" unique_id=519196207]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_left = 2
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 4
-
-[node name="ProjectTabCarousel" type="HBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer" unique_id=201439485]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 2
-script = ExtResource("6_85g3d")
-
-[node name="ProjectTabTemplate" type="Button" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1312062016]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-focus_mode = 0
-script = ExtResource("7_trceg")
-metadata/project_id = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate" unique_id=575647821]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer" unique_id=2109594067]
-layout_mode = 2
-alignment = 1
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1632235908]
-layout_mode = 2
-stretch_mode = 1
-
-[node name="ProjectTabThumbnail" type="TextureRect" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=1704086170]
-texture_filter = 1
-layout_mode = 2
-texture = SubResource("PlaceholderTexture2D_augu2")
-expand_mode = 2
-stretch_mode = 5
-script = ExtResource("8_jbj1t")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=1162052111]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-alignment = 1
-
-[node name="ProjectTabName" type="Label" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2018707817]
-layout_mode = 2
-mouse_filter = 1
-text = "DEFAULT_PROJECT_NAME"
-clip_text = true
-text_overrun_behavior = 3
-script = ExtResource("9_muem4")
-
-[node name="ProjectTabResolution" type="Label" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1121033130]
-auto_translate_mode = 2
-layout_mode = 2
-mouse_filter = 1
-text = "800 x 600"
-clip_text = true
-text_overrun_behavior = 3
-script = ExtResource("10_dp3eg")
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer" unique_id=811326688]
-layout_mode = 2
-theme_override_constants/margin_right = 6
-
-[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer" unique_id=1288943452]
-custom_minimum_size = Vector2(24, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-stretch_mode = 0
-
-[node name="CloseProjectButton" type="Button" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabTemplate/MarginContainer/HBoxContainer/MarginContainer/AspectRatioContainer2" unique_id=972533889]
-layout_mode = 2
-focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_dnhof")
-theme_override_styles/hover = SubResource("StyleBoxFlat_1v6qk")
-icon = ExtResource("22_yq6so")
-icon_alignment = 1
-script = ExtResource("7_eb6dy")
-
-[node name="ProjectTabSpacerTemplate" type="Panel" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel" unique_id=1921074875]
-z_index = 4096
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_vxglm")
-script = ExtResource("24_fv21b")
-
-[node name="ProjectTabSpacerHitBox" type="Panel" parent="VBoxContainer/TopBar/ProjectTabScrollContainer/MarginContainer/ProjectTabCarousel/ProjectTabSpacerTemplate" unique_id=1388306909]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -130.0
-offset_top = -4.0
-offset_right = 130.0
-offset_bottom = 4.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_vxglm")
-script = ExtResource("23_2f3dj")
+[node name="ItemCarousel" parent="VBoxContainer/TopBar/ProjectTabCarousel/MarginContainer" parent_id_path=PackedInt32Array(487122813, 1040979207) index="0" unique_id=581143837]
+script = ExtResource("37_gdvew")
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=847856514]
 layout_mode = 2
@@ -1653,6 +1517,7 @@ text = "app_version_text"
 script = ExtResource("16_jbj1t")
 metadata/prepend_app_name = true
 
+[editable path="VBoxContainer/TopBar/ProjectTabCarousel"]
 [editable path="VBoxContainer/MainContainer/RightSidebar/DraggableItemList"]
 [editable path="VBoxContainer/MainContainer/RightSidebar/DraggableItemListVBox"]
 [editable path="VBoxContainer/MainContainer/RightSidebar/HBoxContainer/DraggableItemList3"]

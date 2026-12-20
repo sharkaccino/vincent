@@ -105,38 +105,6 @@ func load_project_file(path: String) -> void:
 func get_active_project() -> VincentProject:
 	return get_project_data(active_project_id)
 
-func move_project(target_project_id: int, target_position: int) -> void:
-	var old_pos
-	for i in projects.size():
-		var project = projects[i]
-		if project.id == target_project_id:
-			old_pos = i
-			break
-	
-	if old_pos == target_position:
-		print("no difference between target position and original position")
-		projects_changed.emit()
-		return
-			
-	if (old_pos == null):
-		printerr("invalid target project id: %s" % target_project_id)
-	else:
-		projects.insert(target_position, projects[old_pos])
-		
-		for i in projects.size():
-			if i == target_position:
-				continue
-			if projects[i].id == target_project_id:
-				projects.remove_at(i)
-				break
-		
-		#if old_pos > target_position:
-			#projects.remove_at(old_pos + 1)
-		#else:
-			#projects.remove_at(maxi(0, old_pos - 1))
-	
-	projects_changed.emit()
-
 func announce_drag(type: String, data: Variant) -> void:
 	assert(not dragging, "drag announced while already dragging")
 	current_drag_data = data
