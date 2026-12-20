@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dynolmsc0qg5i"]
+
+[node name="NotesPanel" type="MarginContainer" unique_id=2011253129]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=1678223880]
+layout_mode = 2
+text = "dev notes:
+zoom in/out with scroll wheel, pan with middle mouse
+
+WARNING: there may be a memory leak issue on Windows systems, see codeberg issue #13 for details."
+wrap_mode = 1
+caret_blink = true
