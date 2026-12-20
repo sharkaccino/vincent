@@ -60,7 +60,7 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 		)
 	
 func _ready() -> void:
-	target_drag_type = carousel.get_parent().get_meta("drag_type")
+	target_drag_type = carousel.get_parent().get_parent().get_meta("drag_type")
 	
 	if (carousel is SplitContainer):
 		if (carousel.vertical):

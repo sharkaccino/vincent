@@ -21,5 +21,5 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	carousel_instance = DraggableItemCarousel.new(
 		self, 
-		get_parent().get_meta("drag_type")
+		get_parent().get_parent().get_meta("drag_type")
 	)

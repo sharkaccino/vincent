@@ -13,7 +13,12 @@ follow_focus = true
 script = ExtResource("1_u77um")
 metadata/drag_type = ""
 
-[node name="ItemCarousel" type="BoxContainer" parent="." unique_id=581143837]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1040979207]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ItemCarousel" type="BoxContainer" parent="MarginContainer" unique_id=581143837]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

@@ -259,9 +259,9 @@ func recalc_drop_pos_split_container(instant: bool) -> void:
 	# check for container overflow
 	var remaining_reduction = 0
 	if (_carousel.vertical):
-		remaining_reduction = _carousel.get_parent().size.y
+		remaining_reduction = _carousel.get_parent().get_parent().size.y
 	else:
-		remaining_reduction = _carousel.get_parent().size.x
+		remaining_reduction = _carousel.get_parent().get_parent().size.x
 	
 	for child in _carousel.get_children():
 		if (child.is_queued_for_deletion()): continue
@@ -667,7 +667,7 @@ func _init(carousel: Control, drag_type: String):
 	_carousel = carousel
 	_target_drag_type = drag_type
 	
-	var scroller = _carousel.get_parent()
+	var scroller = _carousel.get_parent().get_parent()
 	var v_scrollbar = scroller.get_v_scroll_bar()
 	var h_scrollbar = scroller.get_h_scroll_bar()
 	

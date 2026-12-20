@@ -82,7 +82,7 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 		)
 
 func _ready() -> void:
-	var scroller = get_parent().get_parent()
+	var scroller = get_parent().get_parent().get_parent()
 	if (scroller == null): return
 	if (scroller.has_meta("drag_type") == false): return
 	
