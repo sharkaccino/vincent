@@ -106,6 +106,7 @@ func get_active_project() -> VincentProject:
 	return get_project_data(active_project_id)
 
 func announce_drag(type: String, data: Variant) -> void:
+	prints("start drag of type", type)
 	assert(not dragging, "drag announced while already dragging")
 	current_drag_data = data
 	current_drag_type = type

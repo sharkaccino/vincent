@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://w7ktm0muasxw"]
 
-[ext_resource type="Script" uid="uid://ds3ei4qubyceq" path="res://scripts/ui/components/draggable_item_list/draggable_item_spacer.gd" id="1_bxnra"]
+[ext_resource type="Script" uid="uid://ds3ei4qubyceq" path="res://scripts/ui/components/draggable_items/draggable_item_spacer.gd" id="1_bxnra"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_li6b7"]
 

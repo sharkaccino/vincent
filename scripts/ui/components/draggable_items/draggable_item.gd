@@ -1,6 +1,5 @@
 extends Control
 
-var _target_drag_type: String
 var current_tween: Tween
 var tween_target := 0.0
 var real_target := 0.0
@@ -9,17 +8,22 @@ var real_target := 0.0
 # make it easier for other scripts to manually 
 # activate dragging on this node if needed.
 func start_drag() -> Variant:
-	if (_target_drag_type == null): return null
+	var scroller = get_parent().get_parent().get_parent()
+	if (scroller.has_meta("drag_type") == false): 
+		push_error("could not find drag type from draggable container")
+		return null
 	
+	var target_drag_type = scroller.get_meta("drag_type")
 	var at_position = get_local_mouse_position()
 	
 	# set up preview drag item
 	var root_center = Control.new()
-	var preview_node = duplicate(DUPLICATE_DEFAULT - DUPLICATE_SCRIPTS)
+	var preview_node = duplicate()
+	preview_node.propagate_call("set_script", [null])
 	root_center.add_child(preview_node)
 	set_drag_preview(root_center)
 	
-	preview_node.modulate.a = 0.5
+	preview_node.modulate.a = 0.75
 	preview_node.position = (at_position) * -1
 	preview_node.set_deferred("size", size)
 	
@@ -40,7 +44,7 @@ func start_drag() -> Variant:
 		pos = preview_node.position
 	}
 	
-	StateManager.announce_drag(_target_drag_type, drag_data)
+	StateManager.announce_drag(target_drag_type, drag_data)
 	
 	return drag_data
 
@@ -84,7 +88,3 @@ func tween_to_size(new_size: float, instant: bool = false) -> void:
 func _ready() -> void:
 	var scroller = get_parent().get_parent().get_parent()
 	if (scroller == null): return
-	if (scroller.has_meta("drag_type") == false): return
-	
-	var drag_type = scroller.get_meta("drag_type")
-	_target_drag_type = drag_type

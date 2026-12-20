@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b76stxtoa4wco"]
+
+[ext_resource type="Script" uid="uid://ctsicakeb7oem" path="res://scripts/ui/sidebar_panels/sidebar_panel_container.gd" id="1_sa7sj"]
+
+[node name="SidebarPanel" type="PanelContainer" unique_id=1682491482]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"SidebarPanelBackground"
+script = ExtResource("1_sa7sj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1345747953]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SidebarPanelTitleContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1450839291]
+layout_mode = 2
+mouse_filter = 1
+theme_type_variation = &"SidebarPanelTitleBackground"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/SidebarPanelTitleContainer" unique_id=1745635333]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/SidebarPanelTitleContainer/MarginContainer" unique_id=1816850115]
+layout_mode = 2
+
+[node name="SidebarPanelTitle" type="Label" parent="VBoxContainer/SidebarPanelTitleContainer/MarginContainer/HBoxContainer" unique_id=2107405408]
+unique_name_in_owner = true
+layout_mode = 2
+text = "panel_name"
+
+[node name="SidebarPanelContents" type="ScrollContainer" parent="VBoxContainer" unique_id=1238923798]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+scroll_hint_mode = 1

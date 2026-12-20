@@ -100,5 +100,11 @@ func on_scrolled() -> void:
 	viewport.update_mouse_cursor_state()
 
 func _ready() -> void:
+	if (not has_meta("drag_type")):
+		push_error("missing drag type metadata on node ", self)
+	
+	if (get_meta("drag_type") == ""):
+		push_warning("drag type is set to default value on node ", self)
+	
 	h_scrollbar.scrolling.connect(on_scrolled)
 	v_scrollbar.scrolling.connect(on_scrolled)

@@ -1,6 +1,6 @@
-extends "res://scripts/ui/components/draggable_item_list/draggable_item_carousel.gd"
+extends "res://scripts/ui/components/draggable_items/draggable_item_carousel.gd"
 
-var project_tab_template = preload("res://scenes/components/project_tab.tscn")
+var project_tab_template = preload("res://scenes/components/project_tabs/project_tab.tscn")
 
 func on_project_created(project_id: int) -> void:
 	var tab = project_tab_template.instantiate()

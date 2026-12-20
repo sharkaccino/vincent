@@ -1,4 +1,4 @@
-extends "res://scripts/ui/draggable_item.gd"
+extends "res://scripts/ui/components/draggable_items/draggable_item.gd"
 
 @onready var project_id = get_meta("project_id")
 

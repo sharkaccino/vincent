@@ -1,6 +1,6 @@
 class_name DraggableItemCarousel
 
-var _spacer_template: PackedScene = preload("res://scenes/components/draggable_item_spacer.tscn")
+var _spacer_template: PackedScene = preload("res://scenes/components/draggable_items/draggable_item_spacer.tscn")
 static var _spacer_id := "_list_spacer"
 
 var _carousel: Control

@@ -1,8 +1,8 @@
 extends Node
 
-var _left_column: Node
-var _right_column: Node
-var _panel_template: Node
+var _left_column: Control
+var _right_column: Control
+var _panel_template = preload("res://scenes/components/sidebar_panels/sidebar_panel.tscn")
 
 class PanelData:
 	var id: String
@@ -18,7 +18,7 @@ var panel_states = []
 signal panel_registered
 
 func register_panel(id: String, title: String, content: PackedScene) -> void:
-	var panel = _panel_template.duplicate()
+	var panel = _panel_template.instantiate()
 	panel.set_meta("panel_id", id)
 	
 	var data := PanelData.new()
