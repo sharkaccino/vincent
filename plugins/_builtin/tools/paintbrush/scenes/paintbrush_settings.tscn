@@ -1,34 +1,31 @@
 [gd_scene format=3 uid="uid://b5gpucm6uajws"]
 
-[ext_resource type="Theme" uid="uid://n486m4af3wkh" path="res://resources/themes/DarkTheme.tres" id="1_iegue"]
 [ext_resource type="Script" uid="uid://dgk1ocg26upn" path="res://plugins/_builtin/tools/paintbrush/scripts/paintbrush.gd" id="2_iegue"]
 [ext_resource type="Script" uid="uid://d4fxpp74kqycc" path="res://plugins/_builtin/tools/paintbrush/scripts/blend_mode_input.gd" id="3_4cfkg"]
 
-[node name="PaintbrushSettings" type="PanelContainer" unique_id=443640056]
-offset_right = 200.0
-offset_bottom = 202.0
-theme = ExtResource("1_iegue")
-script = ExtResource("2_iegue")
-metadata/tool_id = ""
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1263199386]
-layout_mode = 2
+[node name="PaintbrushSettings" type="MarginContainer" unique_id=1263199386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_type_variation = &"ToolPanelMargin"
+script = ExtResource("2_iegue")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1977507489]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1977507489]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BlendControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=987877348]
+[node name="BlendControl" type="HBoxContainer" parent="VBoxContainer" unique_id=987877348]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BlendControl" unique_id=280317854]
+[node name="Label" type="Label" parent="VBoxContainer/BlendControl" unique_id=280317854]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Blending"
 text_overrun_behavior = 5
 
-[node name="BlendModeInput" type="OptionButton" parent="MarginContainer/VBoxContainer/BlendControl" unique_id=1151765124]
+[node name="BlendModeInput" type="OptionButton" parent="VBoxContainer/BlendControl" unique_id=1151765124]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
@@ -37,15 +34,15 @@ size_flags_vertical = 4
 fit_to_longest_item = false
 script = ExtResource("3_4cfkg")
 
-[node name="SizeControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1440091302]
+[node name="SizeControl" type="HBoxContainer" parent="VBoxContainer" unique_id=1440091302]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SizeControl" unique_id=203760152]
+[node name="Label" type="Label" parent="VBoxContainer/SizeControl" unique_id=203760152]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Brush Size"
 
-[node name="BrushSizeInput" type="SpinBox" parent="MarginContainer/VBoxContainer/SizeControl" unique_id=976203545]
+[node name="BrushSizeInput" type="SpinBox" parent="VBoxContainer/SizeControl" unique_id=976203545]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
@@ -59,15 +56,15 @@ update_on_text_changed = true
 select_all_on_focus = true
 format = "%s px"
 
-[node name="SoftnessControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=351176900]
+[node name="SoftnessControl" type="HBoxContainer" parent="VBoxContainer" unique_id=351176900]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SoftnessControl" unique_id=893982807]
+[node name="Label" type="Label" parent="VBoxContainer/SoftnessControl" unique_id=893982807]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Softness"
 
-[node name="SoftnessInput" type="SpinBox" parent="MarginContainer/VBoxContainer/SoftnessControl" unique_id=797557204]
+[node name="SoftnessInput" type="SpinBox" parent="VBoxContainer/SoftnessControl" unique_id=797557204]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
@@ -79,16 +76,16 @@ update_on_text_changed = true
 select_all_on_focus = true
 format = "%s%%"
 
-[node name="OpacityControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=604657039]
+[node name="OpacityControl" type="HBoxContainer" parent="VBoxContainer" unique_id=604657039]
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OpacityControl" unique_id=1137364126]
+[node name="Label" type="Label" parent="VBoxContainer/OpacityControl" unique_id=1137364126]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Opacity"
 
-[node name="OpacityInput" type="SpinBox" parent="MarginContainer/VBoxContainer/OpacityControl" unique_id=1691175992]
+[node name="OpacityInput" type="SpinBox" parent="VBoxContainer/OpacityControl" unique_id=1691175992]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
@@ -99,21 +96,21 @@ update_on_text_changed = true
 select_all_on_focus = true
 format = "%s%%"
 
-[node name="AccumulateControl" type="CheckButton" parent="MarginContainer/VBoxContainer" unique_id=1750864988]
+[node name="AccumulateControl" type="CheckButton" parent="VBoxContainer" unique_id=1750864988]
 modulate = Color(1, 1, 1, 0.5019608)
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 text = "Accumulate"
 
-[node name="SpacingControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=690008352]
+[node name="SpacingControl" type="HBoxContainer" parent="VBoxContainer" unique_id=690008352]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SpacingControl" unique_id=214554967]
+[node name="Label" type="Label" parent="VBoxContainer/SpacingControl" unique_id=214554967]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Spacing"
 
-[node name="SpacingInput" type="SpinBox" parent="MarginContainer/VBoxContainer/SpacingControl" unique_id=898008303]
+[node name="SpacingInput" type="SpinBox" parent="VBoxContainer/SpacingControl" unique_id=898008303]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
@@ -125,16 +122,16 @@ update_on_text_changed = true
 select_all_on_focus = true
 format = "%s%%"
 
-[node name="JitterControl" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1377276510]
+[node name="JitterControl" type="HBoxContainer" parent="VBoxContainer" unique_id=1377276510]
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/JitterControl" unique_id=1755050258]
+[node name="Label" type="Label" parent="VBoxContainer/JitterControl" unique_id=1755050258]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Jitter"
 
-[node name="JitterInput" type="SpinBox" parent="MarginContainer/VBoxContainer/JitterControl" unique_id=873517569]
+[node name="JitterInput" type="SpinBox" parent="VBoxContainer/JitterControl" unique_id=873517569]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2

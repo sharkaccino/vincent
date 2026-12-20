@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Control
 
 @onready var brush_size_input: SpinBox = %BrushSizeInput
 @onready var softness_input = %SoftnessInput

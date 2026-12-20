@@ -1,4 +1,4 @@
-extends PanelContainer
+extends MarginContainer
 
 func _on_tool_registered(tool: Dictionary) -> void:
 	var panel: Control = tool.panel.instantiate()

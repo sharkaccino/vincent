@@ -1,4 +1,4 @@
-extends PanelContainer
+extends MarginContainer
 
 @onready var tool_button_container = %ToolButtonContainer
 @onready var tool_button_template = %ToolButtonTemplate

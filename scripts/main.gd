@@ -25,7 +25,7 @@ func _input(event: InputEvent):
 			current_focus = null
 
 func on_focus_change(node) -> void:
-	if (node is SpinBox || node is LineEdit):
+	if (node is SpinBox || node is LineEdit || node is TextEdit):
 		current_focus = node
 
 func _ready():
