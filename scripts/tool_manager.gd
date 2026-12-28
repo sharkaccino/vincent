@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 var tools = []
 var basic_brush_users: Array[String] = []
 var active_tool: String

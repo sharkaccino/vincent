@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 func get_bounding_box_size(initial_box_size: Vector2, angle_radians: float) -> Vector2:
 	var halfWidth = initial_box_size.x / 2
 	var halfHeight = initial_box_size.y / 2
@@ -69,14 +71,17 @@ func get_grid_lines(canvas_size: Vector2i, canvas_zoom: float, cell_size: int = 
 	return lines
 
 ## Converts 2D coordinates into a 1D index. 
-## Returns -1 if given coord is out-of-bounds, or grid size is <1 on either dimension.
+##
+## On a grid size of 16x16, a set of coordinates at [code](15, 1)[/code] would give you an index of [code]31[/code].
+##
+## Returns [code]-1[/code] if the given coordinates are out-of-bounds, or grid size is <1 on either dimension.
 func grid_coord_to_index(x: int, y: int, grid_size: Vector2i) -> int:
 	if x < 0: return -1
 	if y < 0: return -1
-	if x >= grid_size.x: return -1
-	if y >= grid_size.y: return -1
 	if grid_size.x < 1: return -1
 	if grid_size.y < 1: return -1
+	if x >= grid_size.x: return -1
+	if y >= grid_size.y: return -1
 	return (grid_size.x * y) + x
 
 func get_theme_constant(node: Control, constant: String) -> int:

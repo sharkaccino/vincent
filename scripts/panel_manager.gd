@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 var _left_column: Control
 var _right_column: Control
 var _panel_template = preload("res://scenes/components/sidebar_panels/sidebar_panel.tscn")

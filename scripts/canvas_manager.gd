@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 var displayed_chunks: Array[Texture2DRD] = []
 var rd = RenderingServer.get_rendering_device()
 var _overlay_container

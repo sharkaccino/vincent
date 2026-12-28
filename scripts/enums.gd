@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 enum ToolType {
 	CURSOR,
 	TRANSFORM,
@@ -16,6 +18,12 @@ enum ToolType {
 	ZOOM,
 	TEXT,
 	SHAPES
+}
+
+enum PopupType {
+	INFO,
+	WARN,
+	ERROR
 }
 
 enum ViewMode {

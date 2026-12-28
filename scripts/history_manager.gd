@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 var temp_dir: DirAccess
 
 func _ready() -> void:

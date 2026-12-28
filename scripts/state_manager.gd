@@ -1,5 +1,7 @@
 extends Node
 
+# TODO: docs
+
 var projects: Array[VincentProject] = []
 var active_project_id := 0
 
