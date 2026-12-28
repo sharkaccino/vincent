@@ -1,5 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://n486m4af3wkh"]
 
+[ext_resource type="Texture2D" uid="uid://pyuvmqel1t5c" path="res://resources/icons/panel_layers/caret-down.svg" id="1_n1r6i"]
+[ext_resource type="Texture2D" uid="uid://cjyo5jydpw7e7" path="res://resources/icons/panel_layers/caret-up.svg" id="2_ugqvr"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_686jy"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -139,7 +142,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0.7166667, 1, 1)
+border_color = Color(0.14999998, 0.7591667, 1, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -153,6 +156,10 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xifxs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 draw_center = false
 border_width_left = 1
 border_width_top = 1
@@ -169,6 +176,9 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3tkfh"]
 content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
@@ -176,7 +186,10 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6biw"]
-content_margin_left = 8.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
 bg_color = Color(0.2, 0.2, 0.2, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
@@ -271,7 +284,17 @@ border_width_bottom = 1
 border_color = Color(0.2, 0.2, 0.2, 1)
 expand_margin_bottom = 1.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugqvr"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxm6j"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1kjd"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
@@ -316,13 +339,13 @@ border_width_top = 1
 border_width_bottom = 1
 border_color = Color(0.2, 0.2, 0.2, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugqvr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4y67"]
 bg_color = Color(0.38, 0.29133332, 0.114, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 0.6666667, 0, 1)
+border_color = Color(1, 0.7166667, 0.14999998, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -362,6 +385,8 @@ ColorPicker/constants/sv_width = 200
 FlatToggle/base_type = &"Button"
 FlatToggle/styles/normal = SubResource("StyleBoxFlat_kmsta")
 FlatToggle/styles/pressed = SubResource("StyleBoxFlat_4jn10")
+HButtonGroup/base_type = &"HBoxContainer"
+HButtonGroup/constants/separation = 1
 HScrollBar/styles/grabber = SubResource("StyleBoxFlat_ljo17")
 HScrollBar/styles/scroll = SubResource("StyleBoxFlat_jkt2a")
 HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_a25yw")
@@ -417,21 +442,32 @@ PopupMenu/styles/panel = SubResource("StyleBoxFlat_4l3u0")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_4l3u0")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_w3ind")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_kwpnc")
-SettingsHeaderMargins/base_type = &"MarginContainer"
-SettingsHeaderMargins/constants/margin_bottom = 4
-SettingsHeaderMargins/constants/margin_left = 0
-SettingsHeaderMargins/constants/margin_right = 0
-SettingsHeaderMargins/constants/margin_top = 20
+SettingsHeader/base_type = &"MarginContainer"
+SettingsHeader/constants/margin_bottom = 4
+SettingsHeader/constants/margin_left = 0
+SettingsHeader/constants/margin_right = 0
+SettingsHeader/constants/margin_top = 0
 SettingsHeaderSeparatorLeft/base_type = &"HSeparator"
 SettingsHeaderSeparatorLeft/styles/separator = SubResource("StyleBoxLine_eh4ox")
 SettingsHeaderSeparatorRight/base_type = &"HSeparator"
 SettingsHeaderSeparatorRight/styles/separator = SubResource("StyleBoxLine_4xmwa")
+SettingsPage/base_type = &"VBoxContainer"
+SettingsPage/constants/separation = 24
 SettingsSeparatorContainer/base_type = &"HBoxContainer"
 SettingsSeparatorContainer/constants/separation = 10
 SidebarPanelBackground/base_type = &"PanelContainer"
 SidebarPanelBackground/styles/panel = SubResource("StyleBoxFlat_t5ykj")
 SidebarPanelTitleBackground/base_type = &"PanelContainer"
 SidebarPanelTitleBackground/styles/panel = SubResource("StyleBoxFlat_li6b7")
+SpinBox/constants/buttons_width = 24
+SpinBox/constants/field_and_buttons_separation = 4
+SpinBox/constants/icon_max_width = 14
+SpinBox/icons/down = ExtResource("1_n1r6i")
+SpinBox/icons/up = ExtResource("2_ugqvr")
+SpinBox/styles/down_background = SubResource("StyleBoxFlat_ugqvr")
+SpinBox/styles/down_background_disabled = SubResource("StyleBoxFlat_ugqvr")
+SpinBox/styles/up_background = SubResource("StyleBoxFlat_qxm6j")
+SpinBox/styles/up_background_disabled = SubResource("StyleBoxFlat_qxm6j")
 SplitContainer/constants/autohide = 0
 SplitContainer/constants/separation = 8
 SubWindowButtonGroup/base_type = &"HBoxContainer"
@@ -444,7 +480,7 @@ SubWindowMargin/constants/margin_top = 8
 TargetRatioLabel/base_type = &"Label"
 TargetRatioLabel/colors/font_color = Color(1, 1, 1, 0.392157)
 TextEdit/font_sizes/font_size = 14
-TextEdit/styles/normal = SubResource("StyleBoxFlat_qxm6j")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_a1kjd")
 ToolColumn/base_type = &"PanelContainer"
 ToolColumn/styles/panel = SubResource("StyleBoxFlat_r7iuv")
 ToolPanelMargin/base_type = &"MarginContainer"
@@ -462,6 +498,8 @@ Tree/constants/v_separation = 4
 Tree/font_sizes/font_size = 13
 Tree/styles/focus = SubResource("StyleBoxEmpty_jkt2a")
 Tree/styles/panel = SubResource("StyleBoxFlat_tbh5e")
+VButtonGroup/base_type = &"VBoxContainer"
+VButtonGroup/constants/separation = 1
 VScrollBar/styles/grabber = SubResource("StyleBoxFlat_rq7hr")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_3p3sy")
 VSeparator/constants/separation = 1
@@ -470,4 +508,4 @@ VSplitContainer/constants/autohide = 0
 VSplitContainer/constants/separation = 8
 VSplitContainer/styles/split_bar_background = SubResource("StyleBoxFlat_y57op")
 WarningBox/base_type = &"PanelContainer"
-WarningBox/styles/panel = SubResource("StyleBoxFlat_ugqvr")
+WarningBox/styles/panel = SubResource("StyleBoxFlat_j4y67")

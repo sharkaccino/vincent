@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://hj01gxjv8yb"]
 
+[ext_resource type="ButtonGroup" uid="uid://bqfr6iyulhpgt" path="res://resources/settings_category_button_group.tres" id="2_6dg6e"]
 [ext_resource type="Script" uid="uid://cuhwxkgcdyvv3" path="res://scripts/ui/settings_dialog/save_discard.gd" id="2_aisiw"]
+[ext_resource type="Script" uid="uid://crwecxmq17too" path="res://scripts/ui/settings_dialog/category_button.gd" id="3_6dg6e"]
 [ext_resource type="Script" uid="uid://vgltcyakjhn5" path="res://scripts/ui/settings_dialog/settings_container.gd" id="3_6wm04"]
-[ext_resource type="Script" uid="uid://dyqrrso1l586y" path="res://scripts/ui/settings_dialog/settings_tree.gd" id="3_f4mfi"]
 [ext_resource type="Texture2D" uid="uid://dfyxihcabtonk" path="res://resources/icons/info-circle.svg" id="4_f1e71"]
 [ext_resource type="Texture2D" uid="uid://cpgrmdh212y7g" path="res://resources/icons/alert-triangle.svg" id="4_f4mfi"]
 [ext_resource type="Script" uid="uid://04p64oihij7p" path="res://scripts/ui/settings_dialog/plugin_settings/plugin_list.gd" id="4_gjs24"]
@@ -41,10 +42,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/resizeable = true
 
-[node name="SettingsDialogRoot" type="HSplitContainer" parent="." unique_id=1829057320]
+[node name="SettingsDialogRoot" type="HBoxContainer" parent="." unique_id=355834159]
 unique_name_in_owner = true
 layout_mode = 2
-drag_area_highlight_in_editor = true
+theme_override_constants/separation = 0
 
 [node name="TreeContainer" type="MarginContainer" parent="SettingsDialogRoot" unique_id=1760206834]
 custom_minimum_size = Vector2(175, 0)
@@ -55,22 +56,103 @@ theme_type_variation = &"SubWindowMargin"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 script = ExtResource("2_aisiw")
 
-[node name="LineEdit" type="LineEdit" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1044126520]
+[node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1044126520]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 placeholder_text = "GENERIC_PLACEHOLDER_SEARCH"
 emoji_menu_enabled = false
+clear_button_enabled = true
 caret_blink = true
 caret_blink_interval = 0.5
 
-[node name="Tree" type="Tree" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=297622661]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=2093502699]
+layout_mode = 2
+theme_type_variation = &"VButtonGroup"
+
+[node name="CategoryGeneral" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=1142877430]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_GENERAL"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/GeneralSettings")
+
+[node name="CategoryDisplay" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=1157718088]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_DISPLAY"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/DisplaySettings")
+
+[node name="CategoryLanguage" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=115085801]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_LANGUAGE"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/LanguageSettings")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=904051599]
+layout_mode = 2
+theme_type_variation = &"VButtonGroup"
+
+[node name="CategoryTablet" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer2" unique_id=1495060384]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_TABLET"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/TabletSettings")
+
+[node name="CategoryKeyMapping" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer2" unique_id=68903962]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_KEYMAPPING"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/KeyMappingSettings")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=313589999]
+layout_mode = 2
+theme_type_variation = &"VButtonGroup"
+
+[node name="CategoryPlugins" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer3" unique_id=1053819983]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_PLUGINS"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/PluginSettings")
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1470757049]
+layout_mode = 2
+theme_type_variation = &"VButtonGroup"
+
+[node name="CategoryAdvanced" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer4" unique_id=562207808]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_ADVANCED"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/AdvancedSettings")
+
+[node name="CategoryDebug" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer4" unique_id=652274292]
+visible = false
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("2_6dg6e")
+text = "SETTINGS_CATEGORY_DEBUG"
+script = ExtResource("3_6dg6e")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/DebugSettings")
+
+[node name="Spacer" type="Control" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1908371625]
 layout_mode = 2
 size_flags_vertical = 3
-hide_root = true
-script = ExtResource("3_f4mfi")
 
 [node name="RestartBanner" type="PanelContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1292929645]
 visible = false
@@ -89,7 +171,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=368494920]
-modulate = Color(0, 0.7176471, 1, 1)
+modulate = Color(0.14999998, 0.7591667, 1, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("4_f1e71")
@@ -116,12 +198,15 @@ focus_mode = 0
 disabled = true
 text = "SETTINGS_DISCARD"
 
-[node name="SettingsContainer" type="ScrollContainer" parent="SettingsDialogRoot" unique_id=84366634]
-unique_name_in_owner = true
+[node name="VSeparator" type="VSeparator" parent="SettingsDialogRoot" unique_id=1278030507]
 layout_mode = 2
-script = ExtResource("3_6wm04")
 
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer" unique_id=1731077224]
+[node name="SettingsScroller" type="ScrollContainer" parent="SettingsDialogRoot" unique_id=84366634]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller" unique_id=1731077224]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -129,547 +214,224 @@ theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
+script = ExtResource("3_6wm04")
 
-[node name="BehaviorSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer" unique_id=1646229877]
+[node name="GeneralSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1646229877]
 visible = false
 layout_mode = 2
-metadata/category_index = 0
-metadata/page_index = 0
+theme_type_variation = &"SettingsPage"
 
-[node name="HeaderBehaviorSettings" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=1551676373]
+[node name="SectionGeneralSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=500479702]
 layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings" unique_id=1551676373]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
 theme_override_constants/margin_top = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderBehaviorSettings" unique_id=1832908667]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/Header" unique_id=1832908667]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderBehaviorSettings/HBoxContainer" unique_id=668978175]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/Header/HBoxContainer" unique_id=668978175]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_BEHAVIOR_PAGE_TITLE"
+text = "SETTINGS_GENERAL_PAGE_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderBehaviorSettings/HBoxContainer" unique_id=2126042916]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/Header/HBoxContainer" unique_id=2126042916]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="CheckBox" type="CheckBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=1432233002]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings" unique_id=1966263004]
+modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
-tooltip_text = "When enabled, Vincent will save a list of up to 8 of the most recently opened projects and images. These can then be quickly re-opened by navigating to File > Open Recent"
-disabled = true
-button_pressed = true
-text = "SETTINGS_BEHAVIOR_REMEMBER_OPEN_PROJECTS"
 
-[node name="CheckBox2" type="CheckBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=1920733195]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/HBoxContainer" unique_id=1699661378]
 layout_mode = 2
-disabled = true
-text = "SETTINGS_BEHAVIOR_AUTO_OPEN_PREVIOUS_PROJECTS"
+size_flags_horizontal = 3
+text = "SETTINGS_GENERAL_REMEMBER_OPEN_PROJECTS"
 
-[node name="HeaderNewImageDefaults" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=1171154728]
+[node name="OptionButton" type="OptionButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/HBoxContainer" unique_id=911783985]
 layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
+selected = 0
+item_count = 3
+popup/item_0/text = "Always"
+popup/item_0/id = 0
+popup/item_1/text = "Only for Current Session"
+popup/item_1/id = 1
+popup/item_2/text = "Never"
+popup/item_2/id = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderNewImageDefaults" unique_id=629375726]
+[node name="CheckBox2" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings" unique_id=1920733195]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+text = "SETTINGS_GENERAL_AUTO_OPEN_PREVIOUS_PROJECTS"
+
+[node name="SectionNewImageDefaults" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=1880630756]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults" unique_id=1171154728]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/Header" unique_id=629375726]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderNewImageDefaults/HBoxContainer" unique_id=1451079278]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/Header/HBoxContainer" unique_id=1451079278]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_BEHAVIOR_SECTION_NEW_IMAGE_DEFAULTS"
+text = "SETTINGS_GENERAL_SECTION_NEW_IMAGE_DEFAULTS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderNewImageDefaults/HBoxContainer" unique_id=1921625312]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/Header/HBoxContainer" unique_id=1921625312]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=729065878]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults" unique_id=729065878]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HBoxContainer" unique_id=376083882]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer" unique_id=376083882]
 layout_mode = 2
 text = "Width:"
 
-[node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HBoxContainer" unique_id=1008620319]
+[node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer" unique_id=1008620319]
 layout_mode = 2
 editable = false
 suffix = "px"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=937849645]
+[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults" unique_id=937849645]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HBoxContainer2" unique_id=864268462]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer2" unique_id=864268462]
 layout_mode = 2
 text = "Height:"
 
-[node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HBoxContainer2" unique_id=1873237926]
+[node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer2" unique_id=1873237926]
 layout_mode = 2
 editable = false
 suffix = "px"
 
-[node name="HeaderAutoSave" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=46313547]
+[node name="SectionAutoSave" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=1077564641]
 layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderAutoSave" unique_id=309824450]
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionAutoSave" unique_id=46313547]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionAutoSave/Header" unique_id=309824450]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderAutoSave/HBoxContainer" unique_id=884142108]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionAutoSave/Header/HBoxContainer" unique_id=884142108]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_BEHAVIOR_SECTION_AUTO_SAVE"
+text = "SETTINGS_GENERAL_SECTION_AUTO_SAVE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderAutoSave/HBoxContainer" unique_id=279219304]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionAutoSave/Header/HBoxContainer" unique_id=279219304]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="HeaderEditHistory" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings" unique_id=810125574]
+[node name="SectionEditHistory" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=1365490567]
 layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderEditHistory" unique_id=1701811642]
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionEditHistory" unique_id=810125574]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionEditHistory/Header" unique_id=1701811642]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderEditHistory/HBoxContainer" unique_id=273896321]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionEditHistory/Header/HBoxContainer" unique_id=273896321]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_BEHAVIOR_SECTION_EDIT_HISTORY"
+text = "SETTINGS_GENERAL_SECTION_EDIT_HISTORY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/BehaviorSettings/HeaderEditHistory/HBoxContainer" unique_id=1313279338]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionEditHistory/Header/HBoxContainer" unique_id=1313279338]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="LanguageSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer" unique_id=759890600]
+[node name="SectionBackupRestore" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=296805380]
 layout_mode = 2
-metadata/category_index = 0
-metadata/page_index = 1
 
-[node name="HeaderLanguageSettings" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings" unique_id=993513475]
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionBackupRestore" unique_id=363603902]
 layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
-theme_override_constants/margin_top = 0
+theme_type_variation = &"SettingsHeader"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/HeaderLanguageSettings" unique_id=2001630812]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionBackupRestore/Header" unique_id=2043515235]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/HeaderLanguageSettings/HBoxContainer" unique_id=1453544012]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionBackupRestore/Header/HBoxContainer" unique_id=1881987675]
 layout_mode = 2
-theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_LANGUAGE_PAGE_TITLE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/HeaderLanguageSettings/HBoxContainer" unique_id=260923426]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_type_variation = &"SettingsHeaderSeparatorRight"
-
-[node name="LocaleFilter" type="LineEdit" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings" unique_id=312545237]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-placeholder_text = "SETTINGS_LANGUAGE_FILTER"
-script = ExtResource("6_nilcw")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings" unique_id=1658298492]
-layout_mode = 2
-size_flags_vertical = 3
-follow_focus = true
-horizontal_scroll_mode = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer" unique_id=564598026]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-alignment = 1
-
-[node name="LocaleList" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer" unique_id=614295613]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-script = ExtResource("6_w3ind")
-
-[node name="LocaleItemTemplate" type="Button" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList" unique_id=2026292109]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_type_variation = &"InnerPanel"
-script = ExtResource("6_q4e06")
-metadata/Locale = ""
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate" unique_id=588849201]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer" unique_id=2128901277]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="CheckBox" type="CheckBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=958358054]
-layout_mode = 2
-offset_transform_position = Vector2(-34.365, 0)
-mouse_filter = 2
-button_group = ExtResource("6_3gwh8")
-
-[node name="LocaleNameLabel" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1394296336]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "locale_name"
-
-[node name="CoverageLabel" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=555030221]
-modulate = Color(1, 1, 1, 0.5019608)
-layout_mode = 2
-text = "SETTINGS_LANGUAGE_COVERAGE"
-
-[node name="CoverageBar" type="ProgressBar" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1285111742]
-modulate = Color(1, 1, 0.33999997, 1)
-custom_minimum_size = Vector2(6, 0)
-layout_mode = 2
-size_flags_vertical = 1
-mouse_filter = 2
-value = 50.0
-fill_mode = 3
-show_percentage = false
-
-[node name="NoMatchesLabel" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/LanguageSettings/ScrollContainer/HBoxContainer" unique_id=1375494886]
-unique_name_in_owner = true
-visible = false
-modulate = Color(1, 1, 1, 0.5019608)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_LANGUAGE_FILTER_NO_MATCHES"
-horizontal_alignment = 1
-
-[node name="PluginSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer" unique_id=67626226]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 8
-metadata/category_index = 0
-metadata/page_index = 2
-
-[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=478746454]
-layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
-theme_override_constants/margin_top = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/Header" unique_id=317954520]
-layout_mode = 2
-theme_type_variation = &"SettingsSeparatorContainer"
-alignment = 1
-
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/Header/HBoxContainer" unique_id=776134234]
-layout_mode = 2
-theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_PLUGINS_PAGE_TITLE"
+text = "SETTINGS_GENERAL_SECTION_BACKUP_RESTORE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/Header/HBoxContainer" unique_id=1436013527]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionBackupRestore/Header/HBoxContainer" unique_id=601311998]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="WarningBanner" type="PanelContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=2006035864]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"WarningBox"
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner" unique_id=1888234066]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner/MarginContainer" unique_id=1238108438]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer" unique_id=1158706430]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=728338135]
-modulate = Color(1, 0.6666667, 0, 1)
-layout_mode = 2
-texture = ExtResource("4_f4mfi")
-stretch_mode = 2
-
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1815182433]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "SETTINGS_PLUGINS_WARNING"
-autowrap_mode = 3
-
-[node name="DismissWarningButton" type="TextureButton" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=54398891]
-modulate = Color(1, 0.6666667, 0.003921569, 1)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-texture_normal = ExtResource("6_g5y2q")
-script = ExtResource("7_k00b3")
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=1049841568]
-layout_mode = 2
-
-[node name="PluginSupportToggle" type="CheckBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer2" unique_id=871768757]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "SETTINGS_PLUGINS_ENABLE"
-script = ExtResource("6_6dbjw")
-
-[node name="Spacer" type="Control" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer2" unique_id=1913701121]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="InstallButton" type="Button" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer2" unique_id=1630325369]
-unique_name_in_owner = true
-layout_mode = 2
-text = "SETTINGS_PLUGINS_INSTALL"
-script = ExtResource("5_gis3k")
-
-[node name="FileDialog" type="FileDialog" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer2/InstallButton" unique_id=438210165]
-oversampling_override = 1.0
-title = "Open File(s)"
-file_mode = 1
-access = 2
-filters = PackedStringArray("*.zip;ZIP Archive", "*.pck;Godot Resource Pack")
-use_native_dialog = true
-
-[node name="PluginDirectoryButton" type="Button" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer2" unique_id=1864306765]
-layout_mode = 2
-text = "SETTINGS_PLUGINS_OPEN_DIR"
-script = ExtResource("5_es4n0")
-
-[node name="TextEdit" type="LineEdit" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=512985128]
-visible = false
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-size_flags_horizontal = 3
-placeholder_text = "Search plug-ins..."
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=643841030]
+[node name="DisplaySettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1738970013]
 visible = false
 layout_mode = 2
 
-[node name="LeftSpacer" type="Control" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer" unique_id=1977387638]
-custom_minimum_size = Vector2(8, 0)
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings" unique_id=494372438]
 layout_mode = 2
-
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer" unique_id=2071633452]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="RightSpacer" type="Control" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/HBoxContainer" unique_id=1665315557]
-custom_minimum_size = Vector2(8, 0)
-layout_mode = 2
-
-[node name="PluginList" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=2071247505]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.5019608)
-layout_mode = 2
-script = ExtResource("4_gjs24")
-
-[node name="PluginItemTemplate" type="PanelContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList" unique_id=1171038761]
-layout_mode = 2
-theme_type_variation = &"InnerPanel"
-script = ExtResource("7_83j8s")
-metadata/id = ""
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate" unique_id=1100446209]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer" unique_id=1169708160]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer" unique_id=55247959]
-custom_minimum_size = Vector2(28, 25)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="PluginEnable" type="CheckBox" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/Control" unique_id=754389725]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_7kvyq")
-script = ExtResource("9_am25x")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer" unique_id=1399992364]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=381352649]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="PluginIconContainer" type="AspectRatioContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=122554886]
-layout_mode = 2
-stretch_mode = 0
-
-[node name="PluginIcon" type="TextureRect" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PluginIconContainer" unique_id=1588898504]
-texture_filter = 4
-custom_minimum_size = Vector2(40, 0)
-layout_mode = 2
-texture = ExtResource("10_ql1j0")
-expand_mode = 1
-script = ExtResource("10_4ppmf")
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1017603150]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PluginName" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=958647263]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 16
-text = "Plug-in Name"
-autowrap_mode = 3
-script = ExtResource("11_uhhto")
-
-[node name="PluginDescription" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=676614388]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-text = "Plugin Description"
-autowrap_mode = 3
-script = ExtResource("12_7kvyq")
-
-[node name="Spacer" type="Control" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1374469734]
-custom_minimum_size = Vector2(16, 0)
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1232450486]
-layout_mode = 2
-
-[node name="PluginVersion" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1895277052]
-visible = false
-layout_mode = 2
-text = "Plugin Version"
-script = ExtResource("13_ql1j0")
-
-[node name="PluginID" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=277696841]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "plugin:id"
-horizontal_alignment = 2
-vertical_alignment = 1
-script = ExtResource("14_6dbjw")
-
-[node name="PluginURL" type="LinkButton" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=532133730]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "https://example.com"
-uri = "https://example.com"
-script = ExtResource("15_g5y2q")
-
-[node name="PluginSettingsContainer" type="FoldableContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1551437446]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-folded = true
-title = "Plugin Settings"
-script = ExtResource("16_k00b3")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings" unique_id=1092496122]
-visible = false
-layout_mode = 2
-
-[node name="UnloadedPluginsLabel" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/PluginSettings/VBoxContainer" unique_id=937483693]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.5019608)
-layout_mode = 2
-text = "+[x] unloaded plug-ins"
-vertical_alignment = 1
-script = ExtResource("23_gcetw")
-
-[node name="InterfaceSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer" unique_id=1738970013]
-visible = false
-layout_mode = 2
-metadata/category_index = 1
-metadata/page_index = 0
-
-[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings" unique_id=494372438]
-layout_mode = 2
-theme_type_variation = &"SettingsHeaderMargins"
+theme_type_variation = &"SettingsHeader"
 theme_override_constants/margin_top = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings/Header" unique_id=937916155]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header" unique_id=937916155]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings/Header/HBoxContainer" unique_id=1338993943]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header/HBoxContainer" unique_id=1338993943]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_INTERFACE_PAGE_TITLE"
+text = "SETTINGS_DISPLAY_PAGE_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings/Header/HBoxContainer" unique_id=1773427327]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header/HBoxContainer" unique_id=1773427327]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings" unique_id=1121786764]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings" unique_id=1121786764]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings/HBoxContainer" unique_id=1920905105]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/HBoxContainer" unique_id=1920905105]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "SETTINGS_INTERFACE_FONT"
+text = "SETTINGS_DISPLAY_FONT"
 
-[node name="FontSelector" type="OptionButton" parent="SettingsDialogRoot/SettingsContainer/MarginContainer/InterfaceSettings/HBoxContainer" unique_id=366892120]
+[node name="FontSelector" type="OptionButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/HBoxContainer" unique_id=366892120]
 layout_mode = 2
 size_flags_horizontal = 3
 selected = 0
@@ -681,3 +443,491 @@ popup/item_1/id = 1
 popup/item_2/text = "Source Code Pro"
 popup/item_2/id = 2
 script = ExtResource("24_i24gk")
+
+[node name="LanguageSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=759890600]
+layout_mode = 2
+metadata/category_index = 0
+
+[node name="HeaderLanguageSettings" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings" unique_id=993513475]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/HeaderLanguageSettings" unique_id=2001630812]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/HeaderLanguageSettings/HBoxContainer" unique_id=1453544012]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_LANGUAGE_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/HeaderLanguageSettings/HBoxContainer" unique_id=260923426]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"
+
+[node name="LocaleFilter" type="LineEdit" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings" unique_id=312545237]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+placeholder_text = "SETTINGS_LANGUAGE_FILTER"
+script = ExtResource("6_nilcw")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings" unique_id=1658298492]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer" unique_id=564598026]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="LocaleList" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer" unique_id=614295613]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("6_w3ind")
+
+[node name="LocaleItemTemplate" type="Button" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList" unique_id=2026292109]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"InnerPanel"
+script = ExtResource("6_q4e06")
+metadata/Locale = ""
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate" unique_id=588849201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer" unique_id=2128901277]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CheckBox" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=958358054]
+layout_mode = 2
+offset_transform_position = Vector2(-34.365, 0)
+mouse_filter = 2
+button_group = ExtResource("6_3gwh8")
+
+[node name="LocaleNameLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1394296336]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "locale_name"
+
+[node name="CoverageLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=555030221]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+text = "SETTINGS_LANGUAGE_COVERAGE"
+
+[node name="CoverageBar" type="ProgressBar" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1285111742]
+modulate = Color(1, 1, 0.33999997, 1)
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+size_flags_vertical = 1
+mouse_filter = 2
+value = 50.0
+fill_mode = 3
+show_percentage = false
+
+[node name="NoMatchesLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer" unique_id=1375494886]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_type_variation = &"HeaderMedium"
+text = "SETTINGS_LANGUAGE_FILTER_NO_MATCHES"
+horizontal_alignment = 1
+
+[node name="TabletSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=674649177]
+visible = false
+layout_mode = 2
+
+[node name="SectionTabletSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings" unique_id=1250908800]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings/SectionTabletSettings" unique_id=1593538870]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings/SectionTabletSettings/Header" unique_id=408262386]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings/SectionTabletSettings/Header/HBoxContainer" unique_id=206214755]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_TABLET_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings/SectionTabletSettings/Header/HBoxContainer" unique_id=1142563253]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"
+
+[node name="KeyMappingSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1838364873]
+visible = false
+layout_mode = 2
+
+[node name="SectionKeyMappingSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings" unique_id=237843908]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings/SectionKeyMappingSettings" unique_id=982486114]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings/SectionKeyMappingSettings/Header" unique_id=601580523]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings/SectionKeyMappingSettings/Header/HBoxContainer" unique_id=978312563]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_KEYMAPPING_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings/SectionKeyMappingSettings/Header/HBoxContainer" unique_id=1646808598]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"
+
+[node name="PluginSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=67626226]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=478746454]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/Header" unique_id=317954520]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/Header/HBoxContainer" unique_id=776134234]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_PLUGINS_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/Header/HBoxContainer" unique_id=1436013527]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"
+
+[node name="WarningBanner" type="PanelContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=2006035864]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WarningBox"
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner" unique_id=1888234066]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer" unique_id=1238108438]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer" unique_id=1158706430]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=728338135]
+modulate = Color(1, 0.7166667, 0.14999998, 1)
+layout_mode = 2
+texture = ExtResource("4_f4mfi")
+stretch_mode = 2
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1815182433]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_PLUGINS_WARNING"
+autowrap_mode = 3
+
+[node name="DismissWarningButton" type="TextureButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=54398891]
+modulate = Color(1, 0.6666667, 0.003921569, 1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("6_g5y2q")
+script = ExtResource("7_k00b3")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=1049841568]
+layout_mode = 2
+
+[node name="PluginSupportToggle" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=871768757]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "SETTINGS_PLUGINS_ENABLE"
+script = ExtResource("6_6dbjw")
+
+[node name="Spacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1913701121]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InstallButton" type="Button" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1630325369]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SETTINGS_PLUGINS_INSTALL"
+script = ExtResource("5_gis3k")
+
+[node name="FileDialog" type="FileDialog" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2/InstallButton" unique_id=438210165]
+oversampling_override = 1.0
+title = "Open File(s)"
+file_mode = 1
+access = 2
+filters = PackedStringArray("*.zip;ZIP Archive", "*.pck;Godot Resource Pack")
+use_native_dialog = true
+
+[node name="PluginDirectoryButton" type="Button" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1864306765]
+layout_mode = 2
+text = "SETTINGS_PLUGINS_OPEN_DIR"
+script = ExtResource("5_es4n0")
+
+[node name="TextEdit" type="LineEdit" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=512985128]
+visible = false
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search plug-ins..."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=643841030]
+visible = false
+layout_mode = 2
+
+[node name="LeftSpacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=1977387638]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=2071633452]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightSpacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=1665315557]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+
+[node name="PluginList" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=2071247505]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+script = ExtResource("4_gjs24")
+
+[node name="PluginItemTemplate" type="PanelContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList" unique_id=1171038761]
+layout_mode = 2
+theme_type_variation = &"InnerPanel"
+script = ExtResource("7_83j8s")
+metadata/id = ""
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate" unique_id=1100446209]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer" unique_id=1169708160]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer" unique_id=55247959]
+custom_minimum_size = Vector2(28, 25)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="PluginEnable" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/Control" unique_id=754389725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7kvyq")
+script = ExtResource("9_am25x")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer" unique_id=1399992364]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=381352649]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PluginIconContainer" type="AspectRatioContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=122554886]
+layout_mode = 2
+stretch_mode = 0
+
+[node name="PluginIcon" type="TextureRect" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/PluginIconContainer" unique_id=1588898504]
+texture_filter = 4
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = ExtResource("10_ql1j0")
+expand_mode = 1
+script = ExtResource("10_4ppmf")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1017603150]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PluginName" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=958647263]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Plug-in Name"
+autowrap_mode = 3
+script = ExtResource("11_uhhto")
+
+[node name="PluginDescription" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=676614388]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Plugin Description"
+autowrap_mode = 3
+script = ExtResource("12_7kvyq")
+
+[node name="Spacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1374469734]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1232450486]
+layout_mode = 2
+
+[node name="PluginVersion" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1895277052]
+visible = false
+layout_mode = 2
+text = "Plugin Version"
+script = ExtResource("13_ql1j0")
+
+[node name="PluginID" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=277696841]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "plugin:id"
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("14_6dbjw")
+
+[node name="PluginURL" type="LinkButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=532133730]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "https://example.com"
+uri = "https://example.com"
+script = ExtResource("15_g5y2q")
+
+[node name="PluginSettingsContainer" type="FoldableContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList/PluginItemTemplate/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1551437446]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+folded = true
+title = "Plugin Settings"
+script = ExtResource("16_k00b3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=1092496122]
+visible = false
+layout_mode = 2
+
+[node name="UnloadedPluginsLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/VBoxContainer" unique_id=937483693]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 2
+text = "+[x] unloaded plug-ins"
+vertical_alignment = 1
+script = ExtResource("23_gcetw")
+
+[node name="AdvancedSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=718244340]
+visible = false
+layout_mode = 2
+
+[node name="SectionAdvancedSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings" unique_id=1313008482]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings/SectionAdvancedSettings" unique_id=1476754527]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings/SectionAdvancedSettings/Header" unique_id=1686038640]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings/SectionAdvancedSettings/Header/HBoxContainer" unique_id=1126260464]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_ADVANCED_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings/SectionAdvancedSettings/Header/HBoxContainer" unique_id=596369130]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"
+
+[node name="DebugSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1229228048]
+visible = false
+layout_mode = 2
+
+[node name="SectionDebugSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings" unique_id=2117406184]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings/SectionDebugSettings" unique_id=141005269]
+layout_mode = 2
+theme_type_variation = &"SettingsHeader"
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings/SectionDebugSettings/Header" unique_id=1200980562]
+layout_mode = 2
+theme_type_variation = &"SettingsSeparatorContainer"
+alignment = 1
+
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings/SectionDebugSettings/Header/HBoxContainer" unique_id=1225638275]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SETTINGS_DEBUG_PAGE_TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings/SectionDebugSettings/Header/HBoxContainer" unique_id=1726208502]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"SettingsHeaderSeparatorRight"

@@ -1,10 +1,11 @@
-extends ScrollContainer
-
-func update_tree_size_limit() -> void:
-	var window_width = get_window().size.x
-	var new_size = window_width - 250
-	custom_minimum_size.x = new_size
+extends MarginContainer
 
 func _ready() -> void:
-	update_tree_size_limit()
-	get_parent().resized.connect(update_tree_size_limit)
+	var first_found = false
+	
+	for page in get_children():
+		if (not first_found):
+			page.visible = true
+			first_found = true
+		else:
+			page.visible = false
