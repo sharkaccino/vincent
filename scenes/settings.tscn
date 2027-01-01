@@ -47,19 +47,24 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="SidebarContainer" type="MarginContainer" parent="SettingsDialogRoot" unique_id=1760206834]
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsDialogRoot" unique_id=332215832]
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
+
+[node name="SidebarContainer" type="MarginContainer" parent="SettingsDialogRoot/ScrollContainer" unique_id=1760206834]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_type_variation = &"SubWindowMargin"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer" unique_id=1050608387]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer" unique_id=1050608387]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 script = ExtResource("2_aisiw")
 
-[node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1044126520]
+[node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=1044126520]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 placeholder_text = "Search..."
@@ -68,129 +73,129 @@ clear_button_enabled = true
 caret_blink = true
 caret_blink_interval = 0.5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=2093502699]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=2093502699]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryGeneral" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1142877430]
+[node name="CategoryGeneral" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1142877430]
 layout_mode = 2
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("2_6dg6e")
 text = "General"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/GeneralSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/GeneralSettings")
 
-[node name="CategoryDisplay" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1157718088]
+[node name="CategoryDisplay" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1157718088]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Interface"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/InterfaceSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/InterfaceSettings")
 
-[node name="CategoryLanguage" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=115085801]
+[node name="CategoryLanguage" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=115085801]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Language"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/LanguageSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/LanguageSettings")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=904051599]
+[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=904051599]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryTablet" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=1495060384]
+[node name="CategoryTablet" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=1495060384]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Tablet"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/TabletSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/TabletSettings")
 
-[node name="CategoryKeyMapping" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=68903962]
+[node name="CategoryKeyMapping" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=68903962]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Key Mapping"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/KeyMappingSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/KeyMappingSettings")
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=313589999]
+[node name="VBoxContainer3" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=313589999]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryPlugins" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer3" unique_id=1053819983]
+[node name="CategoryPlugins" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer3" unique_id=1053819983]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Plug-ins"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/PluginSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/PluginSettings")
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1470757049]
+[node name="VBoxContainer4" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=1470757049]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryAdvanced" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=562207808]
+[node name="CategoryAdvanced" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=562207808]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Advanced"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/AdvancedSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/AdvancedSettings")
 
-[node name="CategoryDebug" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=652274292]
+[node name="CategoryDebug" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=652274292]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
 text = "Debug"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/DebugSettings")
+metadata/linked_page = NodePath("../../../../../SettingsScroller/SettingsContainer/DebugSettings")
 
-[node name="Spacer" type="Control" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1908371625]
+[node name="Spacer" type="Control" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=1908371625]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RestartBanner" type="PanelContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1292929645]
+[node name="RestartBanner" type="PanelContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=1292929645]
 visible = false
 layout_mode = 2
 theme_type_variation = &"InfoBox"
 script = ExtResource("4_i24gk")
 
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner" unique_id=1247688555]
+[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/RestartBanner" unique_id=1247688555]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer" unique_id=338968398]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer" unique_id=338968398]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer" unique_id=346159739]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer" unique_id=346159739]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=368494920]
+[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=368494920]
 modulate = Color(0.14999998, 0.7591667, 1, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("4_f1e71")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1826441923]
+[node name="Label" type="Label" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1826441923]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "You must restart Vincent for all changes to apply."
 autowrap_mode = 3
 
-[node name="SaveButton" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=270607284]
+[node name="SaveButton" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=270607284]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 disabled = true
 text = "Save Changes"
 
-[node name="DiscardButton" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=691215922]
+[node name="DiscardButton" type="Button" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=691215922]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
