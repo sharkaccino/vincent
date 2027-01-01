@@ -13,7 +13,7 @@ func update_target_ratio() -> void:
 	var ratio_as_str = str(rounded)
 	var ratio_clean = float_cleaner.sub(ratio_as_str, "")
 	
-	target_ratio_label.text = tr("NEW_IMAGE_TARGET_RATIO").format({
+	target_ratio_label.text = tr("Target Ratio: {ratio}").format({
 		ratio = ratio_clean
 	})
 

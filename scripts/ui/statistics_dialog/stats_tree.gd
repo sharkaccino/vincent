@@ -1,5 +1,7 @@
 extends Tree
 
+# FIXME: localization strings
+
 @onready var no_project_label = $NoProjectLabel
 
 var raw_text: String

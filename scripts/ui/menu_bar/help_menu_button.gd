@@ -12,5 +12,5 @@ func _ready() -> void:
 	
 	about_window = PopupManager.create("res://scenes/about_dialog.tscn")
 	about_window.name = "AboutDialog"
-	about_window.title = "WINDOW_ABOUT"
+	about_window.title = tr("About")
 	add_child(about_window)

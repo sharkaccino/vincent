@@ -33,7 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "STATISTICS_NO_PROJECT"
+text = "No active project"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -45,12 +45,14 @@ alignment = 1
 [node name="CopyButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2001889275]
 custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
-text = "GENERIC_COPY"
+translation_context = &"Action"
+text = "Copy"
 script = ExtResource("4_eid2e")
 
 [node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1896060710]
 custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
+translation_context = &"Action"
 focus_mode = 0
-text = "GENERIC_CLOSE"
+text = "Close"
 script = ExtResource("5_qdlp3")

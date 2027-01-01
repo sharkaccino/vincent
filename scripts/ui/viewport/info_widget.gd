@@ -8,7 +8,7 @@ func update_visibility() -> void:
 	visible = StateManager.active_project_id != 0
 
 func update_pos(value: Vector2) -> void:
-	# TODO: make this configurable
+	# TODO: make this configurable?
 	#var step = 0.1
 	#var x_rounded = snapped(value.x, step)
 	#var y_rounded = snapped(value.y, step)
@@ -16,7 +16,7 @@ func update_pos(value: Vector2) -> void:
 	var x_rounded = int(floor(value.x))
 	var y_rounded = int(floor(value.y))
 	
-	node_pointer_pos.text = tr("INFO_WGT_POSITION").format({
+	node_pointer_pos.text = tr("Position: {x}, {y}").format({
 		x = x_rounded,
 		y = y_rounded
 	})
@@ -26,7 +26,7 @@ func update_layer_name() -> void:
 	var layer_index = active_project.active_layer_index
 	var active_layer: VincentProject.Layer = active_project.layers[layer_index]
 	
-	node_layer_name.text = tr("INFO_WGT_LAYER_NAME").format({
+	node_layer_name.text = tr("Layer: {layer_name}").format({
 		layer_name = active_layer.name
 	})
 
@@ -43,13 +43,13 @@ func update_flip_status() -> void:
 	node_flip.visible = true
 	
 	if flags == 2: 
-		node_flip.text = tr("INFO_WGT_FLIP_BOTH")
+		node_flip.text = tr("X + Y Flipped")
 		return
 	
 	if active_project.viewport.flip_x:
-		node_flip.text = tr("INFO_WGT_FLIP_X")
+		node_flip.text = tr("X Flipped")
 	else:
-		node_flip.text = tr("INFO_WGT_FLIP_Y")
+		node_flip.text = tr("Y Flipped")
 
 func update_all() -> void:
 	update_visibility()

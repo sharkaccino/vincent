@@ -1,0 +1,1 @@
+For the uninitiated: This is the Godot editor plug-ins directory. Please be careful to not mistake this for Vincent's plug-ins directory.

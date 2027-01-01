@@ -55,29 +55,30 @@ unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 button_mask = 3
-text = "NEW_IMAGE_KEEP_RATIO"
+text = "Keep Aspect Ratio"
 script = ExtResource("3_beosn")
 metadata/target_ratio = 0.0
 
 [node name="TargetRatioLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=349260307]
 unique_name_in_owner = true
+auto_translate_mode = 2
 visible = false
 layout_mode = 2
 size_flags_vertical = 1
 theme_type_variation = &"TargetRatioLabel"
-text = "NEW_IMAGE_TARGET_RATIO"
+text = "Target Ratio: {ratio}"
 horizontal_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1645035756]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1035960889]
 layout_mode = 2
-theme_override_constants/v_separation = 8
-columns = 3
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1053602003]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1053602003]
 layout_mode = 2
-text = "NEW_IMAGE_WIDTH"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Width"
 
-[node name="WidthInput" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1885629156]
+[node name="WidthInput" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1885629156]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
@@ -88,17 +89,21 @@ value = 600.0
 rounded = true
 alignment = 1
 update_on_text_changed = true
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 0
 script = ExtResource("4_1bnev")
 
-[node name="Label4" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=356093572]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=213351052]
 layout_mode = 2
-text = "NEW_IMAGE_PIXELS"
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=755478377]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=755478377]
 layout_mode = 2
-text = "NEW_IMAGE_HEIGHT"
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+text = "Height"
 
-[node name="HeightInput" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=968128707]
+[node name="HeightInput" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=968128707]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
@@ -109,18 +114,17 @@ value = 400.0
 rounded = true
 alignment = 1
 update_on_text_changed = true
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 0
 script = ExtResource("5_qnoot")
-
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=634139135]
-layout_mode = 2
-text = "NEW_IMAGE_PIXELS"
 
 [node name="SwapOrientationButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1355692044]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
-text = "NEW_IMAGE_SWAP_ORIENTATION"
+text = "Swap Orientation"
 script = ExtResource("6_j27eg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2057050427]
@@ -129,7 +133,7 @@ theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1187849785]
 layout_mode = 2
-text = "NEW_IMAGE_BG_COLOR"
+text = "Background Color"
 
 [node name="BackgroundColorButton" type="ColorPickerButton" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1653458190]
 unique_name_in_owner = true
@@ -189,6 +193,7 @@ stretch_mode = 1
 
 [node name="AspectRatioLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/AspectRatioContainer/PreviewBoxContainer/PreviewBoxBackground" unique_id=2025585222]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -208,7 +213,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8qgn5")
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
 theme_type_variation = &"NewImagePreviewLabel"
-text = "NEW_IMAGE_PREVIEW"
+text = "PREVIEW"
 scroll_active = false
 autowrap_mode = 0
 shortcut_keys_enabled = false
@@ -228,12 +233,12 @@ alignment = 1
 custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
 focus_mode = 0
-text = "GENERIC_OK"
+text = "OK"
 script = ExtResource("10_v2k65")
 
 [node name="CancelButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1910622383]
 custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
 focus_mode = 0
-text = "GENERIC_CANCEL"
+text = "Cancel"
 script = ExtResource("11_aopu8")

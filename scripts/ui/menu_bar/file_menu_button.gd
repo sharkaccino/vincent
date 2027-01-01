@@ -30,13 +30,14 @@ func _ready() -> void:
 	
 	new_project_window = PopupManager.create("res://scenes/new_image_dialog.tscn")
 	new_project_window.name = "NewImageDialog"
-	new_project_window.title = "WINDOW_NEW_IMAGE"
+	new_project_window.title = tr("Create Image")
 	add_child(new_project_window)
 	
-	# TODO: populate with recently opened files
+	# TODO: populate with recently opened files 
+	# (unless disallowed by config)
 	var recentPopup = PopupMenu.new()
 	recentPopup.set_name("RecentFilesSubmenu")
-	recentPopup.add_item("FILE_MENU_RECENT_FILES_NOT_FOUND")
+	recentPopup.add_item(tr("No recent files found."))
 	recentPopup.set_item_disabled(0, true)
 	
 	popup.set_item_submenu_node(2, recentPopup)

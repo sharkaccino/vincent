@@ -22,7 +22,7 @@ func update_coverage_string() -> void:
 	if !is_inside_tree(): return
 	await get_tree().process_frame
 	var coverage: float = LocaleCoverageTester.coverage[locale]
-	coverage_label.text = tr("SETTINGS_LANGUAGE_COVERAGE").format({
+	coverage_label.text = tr("Coverage: {percentage}%").format({
 		percentage = snappedf(coverage * 100, 0.1)
 	})
 

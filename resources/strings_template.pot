@@ -1,0 +1,548 @@
+# LANGUAGE translation for Vincent for the following files:
+# res://scenes/main.tscn
+# res://scenes/image_stats_dialog.tscn
+# res://scenes/about_dialog.tscn
+# res://scenes/popup.tscn
+# res://scenes/new_image_dialog.tscn
+# res://scenes/components/sidebar_panels/sidebar_panel.tscn
+# res://scenes/components/project_tabs/project_tab.tscn
+# res://scenes/components/draggable_items/draggable_item_list_h_resizable.tscn
+# res://scenes/components/draggable_items/draggable_item_spacer.tscn
+# res://scenes/components/draggable_items/draggable_item_list.tscn
+# res://scenes/components/draggable_items/draggable_item_list_v_resizable.tscn
+# res://scenes/settings.tscn
+# res://scripts/state_manager.gd
+# res://scripts/popup_manager.gd
+# res://scripts/locale_coverage_tester.gd
+# res://scripts/ui/sidebar_panels/left_sidebar.gd
+# res://scripts/ui/sidebar_panels/sidebar_panel_container.gd
+# res://scripts/ui/sidebar_panels/right_sidebar.gd
+# res://scripts/ui/about_dialog/toggle_license.gd
+# res://scripts/ui/about_dialog/license_container.gd
+# res://scripts/ui/settings_dialog/settings_container.gd
+# res://scripts/ui/settings_dialog/category_button.gd
+# res://scripts/ui/settings_dialog/language_settings/locale_list.gd
+# res://scripts/ui/settings_dialog/language_settings/locale_filter.gd
+# res://scripts/ui/settings_dialog/language_settings/locale_item.gd
+# res://scripts/ui/settings_dialog/plugin_settings/plugin_list.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/enable_button.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/url.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/name.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/plugin_list_item.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/version.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/icon.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/description.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/id.gd
+# res://scripts/ui/settings_dialog/plugin_settings/list_item/settings_builder.gd
+# res://scripts/ui/settings_dialog/plugin_settings/unloaded_plugins_label.gd
+# res://scripts/ui/settings_dialog/plugin_settings/plugin_support_toggle.gd
+# res://scripts/ui/settings_dialog/plugin_settings/plugin_directory_button.gd
+# res://scripts/ui/settings_dialog/plugin_settings/install_plugin.gd
+# res://scripts/ui/settings_dialog/interface_settings/font_selector.gd
+# res://scripts/ui/settings_dialog/restart_banner.gd
+# res://scripts/ui/settings_dialog/dismiss_warning.gd
+# res://scripts/ui/settings_dialog/save_discard.gd
+# res://scripts/ui/main_window.gd
+# res://scripts/ui/project_tabs/project_tab_carousel.gd
+# res://scripts/ui/project_tabs/project_tab.gd
+# res://scripts/ui/project_tabs/project_tab_thumbnail.gd
+# res://scripts/ui/project_tabs/close_project_button.gd
+# res://scripts/ui/project_tabs/project_tab_name.gd
+# res://scripts/ui/project_tabs/project_tab_resolution.gd
+# res://scripts/ui/new_image_dialog/height_input.gd
+# res://scripts/ui/new_image_dialog/keep_aspect_ratio_checkbox.gd
+# res://scripts/ui/new_image_dialog/cancel_button.gd
+# res://scripts/ui/new_image_dialog/confirm_button.gd
+# res://scripts/ui/new_image_dialog/bg_color_picker.gd
+# res://scripts/ui/new_image_dialog/preview_box_container.gd
+# res://scripts/ui/new_image_dialog/width_input.gd
+# res://scripts/ui/new_image_dialog/swap_orientation_button.gd
+# res://scripts/ui/menu_bar/view_menu_button.gd
+# res://scripts/ui/menu_bar/open_file_dialog.gd
+# res://scripts/ui/menu_bar/file_menu_button.gd
+# res://scripts/ui/menu_bar/image_menu_button.gd
+# res://scripts/ui/menu_bar/layers_menu_button.gd
+# res://scripts/ui/menu_bar/save_file_dialog.gd
+# res://scripts/ui/menu_bar/menu_bar.gd
+# res://scripts/ui/menu_bar/effects_menu_button.gd
+# res://scripts/ui/menu_bar/edit_menu_button.gd
+# res://scripts/ui/menu_bar/help_menu_button.gd
+# res://scripts/ui/popup_window.gd
+# res://scripts/ui/viewport/basic_brush_cursor.gd
+# res://scripts/ui/viewport/grid_toggle.gd
+# res://scripts/ui/viewport/zoom_input.gd
+# res://scripts/ui/viewport/rotation_input.gd
+# res://scripts/ui/viewport/canvas_content_container.gd
+# res://scripts/ui/viewport/rotation_reset.gd
+# res://scripts/ui/viewport/info_widget.gd
+# res://scripts/ui/viewport/canvas_grid.gd
+# res://scripts/ui/viewport/flip_vertically.gd
+# res://scripts/ui/viewport/canvas_chunk_grid.gd
+# res://scripts/ui/viewport/channel_mode.gd
+# res://scripts/ui/viewport/flip_horizontally.gd
+# res://scripts/ui/viewport/zoom_reset.gd
+# res://scripts/ui/viewport/viewport.gd
+# res://scripts/ui/viewport/canvas_background.gd
+# res://scripts/ui/viewport/viewport_overlay_container.gd
+# res://scripts/ui/components/draggable_items/draggable_item.gd
+# res://scripts/ui/components/draggable_items/draggable_item_carousel.gd
+# res://scripts/ui/components/draggable_items/draggable_list_scroller.gd
+# res://scripts/ui/components/draggable_items/draggable_item_spacer.gd
+# res://scripts/ui/statistics_dialog/close_button.gd
+# res://scripts/ui/statistics_dialog/copy_button.gd
+# res://scripts/ui/statistics_dialog/stats_tree.gd
+# res://scripts/ui/app_version_text.gd
+# res://scripts/shader_manager.gd
+# res://scripts/tool_manager.gd
+# res://scripts/panel_manager.gd
+# res://scripts/history_manager.gd
+# res://scripts/canvas_manager.gd
+# res://scripts/plugin_manager.gd
+# res://scripts/classes/draggable_item_carousel.gd
+# res://scripts/classes/project.gd
+# res://scripts/config_manager.gd
+# res://scripts/enums.gd
+# res://scripts/utils.gd
+# res://scripts/canvas_visibility.gd
+#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Vincent\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: scenes/main.tscn
+msgid "File"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "New..."
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Open..."
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Open Recent"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Save"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Save As..."
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Exit"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Open File(s)"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Open"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Save File"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Edit (asdf)"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Undo"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Redo"
+msgstr ""
+
+#: scenes/main.tscn
+#: scenes/settings.tscn
+msgid "Edit History"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Cut"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Copy"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Paste"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Settings..."
+msgstr ""
+
+#: scenes/main.tscn
+msgid "View"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Panels"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Image"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Statistics..."
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Layers"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Effects"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Help"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Report a Bug"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "About..."
+msgstr ""
+
+#: scenes/main.tscn
+#: scripts/ui/viewport/info_widget.gd:29
+msgid "Layer: {layer_name}"
+msgstr ""
+
+#: scenes/main.tscn
+#: scripts/ui/viewport/info_widget.gd:19
+msgid "Position: {x}, {y}"
+msgstr ""
+
+#: scenes/main.tscn
+#: scripts/ui/viewport/info_widget.gd:46
+msgid "X + Y Flipped"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "RGBA"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "RGB"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Red"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Green"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Blue"
+msgstr ""
+
+#: scenes/main.tscn
+msgid "Alpha"
+msgstr ""
+
+#: scenes/image_stats_dialog.tscn
+msgid "No active project"
+msgstr ""
+
+#: scenes/image_stats_dialog.tscn
+msgctxt "Action"
+msgid "Copy"
+msgstr ""
+
+#: scenes/image_stats_dialog.tscn
+#: scenes/about_dialog.tscn
+msgctxt "Action"
+msgid "Close"
+msgstr ""
+
+#: scenes/about_dialog.tscn
+msgid "Vincent is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License (version 3 or later) as published by the Free Software Foundation.\\n\\nVincent is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.\\n\\nYou should have received a copy of the GNU General Public License along with Vincent. If not, see: https://www.gnu.org/licenses/"
+msgstr ""
+
+#: scenes/about_dialog.tscn
+msgctxt "Action"
+msgid "Show License"
+msgstr ""
+
+#: scenes/popup.tscn
+#: scenes/new_image_dialog.tscn
+msgid "OK"
+msgstr ""
+
+#: scenes/popup.tscn
+#: scenes/new_image_dialog.tscn
+msgid "Cancel"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+msgid "Keep Aspect Ratio"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+#: scenes/settings.tscn
+msgid "Width"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+#: scenes/settings.tscn
+msgid "%s px"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+#: scenes/settings.tscn
+msgid "Height"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+msgid "Swap Orientation"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+msgid "Background Color"
+msgstr ""
+
+#: scenes/new_image_dialog.tscn
+msgid "PREVIEW"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Search..."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "General"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Interface"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Language"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Tablet"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Key Mapping"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Plug-ins"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Advanced"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Debug"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "You must restart Vincent for all changes to apply."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Save Changes"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Discard Changes"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "General Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Remember previously opened projects"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Always"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Only for current session"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Never"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "New Image Defaults"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Auto-Save"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Backup/Restore"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Interface Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Font"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Language Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Filter languages..."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "No matching languages found."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Tablet Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Key Mapping Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Plug-in Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "WARNING: Plug-ins are made by third-party developers, and are not sponsored or endorsed by the Vincent project. This is software capable of running arbitrary code on your system, which can result in irreversible damage, or even stolen personal data. Make sure you trust the author of a plug-in before installing it."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Enable plug-in support"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Install a Plug-in..."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Select Plug-in(s) to Install"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "ZIP Archive"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Godot Resource Pack"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Open Plug-ins Directory"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Search plug-ins..."
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Advanced Settings"
+msgstr ""
+
+#: scenes/settings.tscn
+msgid "Debug Settings"
+msgstr ""
+
+#: scripts/ui/about_dialog/toggle_license.gd:12
+msgid "Hide License"
+msgstr ""
+
+#: scripts/ui/about_dialog/toggle_license.gd:14
+msgid "Show License"
+msgstr ""
+
+#: scripts/ui/settings_dialog/language_settings/locale_item.gd:25
+msgid "Coverage: {percentage}%"
+msgstr ""
+
+#: scripts/ui/settings_dialog/plugin_settings/list_item/id.gd:17
+msgid "(built-in)"
+msgstr ""
+
+#: scripts/ui/settings_dialog/plugin_settings/unloaded_plugins_label.gd:8
+msgid "+%s unloaded plug-in"
+msgid_plural "+%s unloaded plug-ins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/new_image_dialog/keep_aspect_ratio_checkbox.gd:16
+msgid "Target Ratio: {ratio}"
+msgstr ""
+
+#: scripts/ui/new_image_dialog/confirm_button.gd:14
+#: scripts/classes/project.gd:91
+msgid "Untitled Project"
+msgstr ""
+
+#: scripts/ui/menu_bar/file_menu_button.gd:33
+msgid "Create Image"
+msgstr ""
+
+#: scripts/ui/menu_bar/file_menu_button.gd:40
+msgid "No recent files found."
+msgstr ""
+
+#: scripts/ui/menu_bar/image_menu_button.gd:15
+msgid "Image Statistics"
+msgstr ""
+
+#: scripts/ui/menu_bar/edit_menu_button.gd:14
+msgid "Settings"
+msgstr ""
+
+#: scripts/ui/menu_bar/help_menu_button.gd:15
+msgid "About"
+msgstr ""
+
+#: scripts/ui/viewport/zoom_input.gd:16
+msgid "Fit"
+msgstr ""
+
+#: scripts/ui/viewport/info_widget.gd:50
+msgid "X Flipped"
+msgstr ""
+
+#: scripts/ui/viewport/info_widget.gd:52
+msgid "Y Flipped"
+msgstr ""
+
+#: scripts/classes/project.gd:112
+msgid "Base Image"
+msgstr ""

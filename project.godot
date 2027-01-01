@@ -8,6 +8,10 @@
 
 config_version=5
 
+[addons]
+
+kenyoni/pot_generation/paths=Array[PackedStringArray]([PackedStringArray("res://scenes/", "*"), PackedStringArray("res://plugins/", "*{.tscn,.gd}"), PackedStringArray("res://scripts/", "*")])
+
 [application]
 
 config/name="Vincent"
@@ -54,6 +58,10 @@ window/vsync/vsync_mode=0
 
 project/assembly_name="Vincent"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/kenyoni/pot_generation/plugin.cfg", "res://addons/locale_helper/plugin.cfg")
+
 [gui]
 
 theme/custom="uid://n486m4af3wkh"
@@ -67,7 +75,8 @@ csv_translation={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://locale/de_DE.de_DE.translation", "res://locale/en_US.en_US.translation")
+locale/translations=PackedStringArray("res://locale/en_US.po")
+locale/translations_pot_files=PackedStringArray("res://scenes/main.tscn", "res://scenes/image_stats_dialog.tscn", "res://scenes/about_dialog.tscn", "res://scenes/popup.tscn", "res://scenes/new_image_dialog.tscn", "res://scenes/components/sidebar_panels/sidebar_panel.tscn", "res://scenes/components/project_tabs/project_tab.tscn", "res://scenes/components/draggable_items/draggable_item_list_h_resizable.tscn", "res://scenes/components/draggable_items/draggable_item_spacer.tscn", "res://scenes/components/draggable_items/draggable_item_list.tscn", "res://scenes/components/draggable_items/draggable_item_list_v_resizable.tscn", "res://scenes/settings.tscn", "res://scripts/state_manager.gd", "res://scripts/popup_manager.gd", "res://scripts/locale_coverage_tester.gd", "res://scripts/ui/sidebar_panels/left_sidebar.gd", "res://scripts/ui/sidebar_panels/sidebar_panel_container.gd", "res://scripts/ui/sidebar_panels/right_sidebar.gd", "res://scripts/ui/about_dialog/toggle_license.gd", "res://scripts/ui/about_dialog/license_container.gd", "res://scripts/ui/settings_dialog/settings_container.gd", "res://scripts/ui/settings_dialog/category_button.gd", "res://scripts/ui/settings_dialog/language_settings/locale_list.gd", "res://scripts/ui/settings_dialog/language_settings/locale_filter.gd", "res://scripts/ui/settings_dialog/language_settings/locale_item.gd", "res://scripts/ui/settings_dialog/plugin_settings/plugin_list.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/enable_button.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/url.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/name.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/plugin_list_item.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/version.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/icon.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/description.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/id.gd", "res://scripts/ui/settings_dialog/plugin_settings/list_item/settings_builder.gd", "res://scripts/ui/settings_dialog/plugin_settings/unloaded_plugins_label.gd", "res://scripts/ui/settings_dialog/plugin_settings/plugin_support_toggle.gd", "res://scripts/ui/settings_dialog/plugin_settings/plugin_directory_button.gd", "res://scripts/ui/settings_dialog/plugin_settings/install_plugin.gd", "res://scripts/ui/settings_dialog/interface_settings/font_selector.gd", "res://scripts/ui/settings_dialog/restart_banner.gd", "res://scripts/ui/settings_dialog/dismiss_warning.gd", "res://scripts/ui/settings_dialog/save_discard.gd", "res://scripts/ui/main_window.gd", "res://scripts/ui/project_tabs/project_tab_carousel.gd", "res://scripts/ui/project_tabs/project_tab.gd", "res://scripts/ui/project_tabs/project_tab_thumbnail.gd", "res://scripts/ui/project_tabs/close_project_button.gd", "res://scripts/ui/project_tabs/project_tab_name.gd", "res://scripts/ui/project_tabs/project_tab_resolution.gd", "res://scripts/ui/new_image_dialog/height_input.gd", "res://scripts/ui/new_image_dialog/keep_aspect_ratio_checkbox.gd", "res://scripts/ui/new_image_dialog/cancel_button.gd", "res://scripts/ui/new_image_dialog/confirm_button.gd", "res://scripts/ui/new_image_dialog/bg_color_picker.gd", "res://scripts/ui/new_image_dialog/preview_box_container.gd", "res://scripts/ui/new_image_dialog/width_input.gd", "res://scripts/ui/new_image_dialog/swap_orientation_button.gd", "res://scripts/ui/menu_bar/view_menu_button.gd", "res://scripts/ui/menu_bar/open_file_dialog.gd", "res://scripts/ui/menu_bar/file_menu_button.gd", "res://scripts/ui/menu_bar/image_menu_button.gd", "res://scripts/ui/menu_bar/layers_menu_button.gd", "res://scripts/ui/menu_bar/save_file_dialog.gd", "res://scripts/ui/menu_bar/menu_bar.gd", "res://scripts/ui/menu_bar/effects_menu_button.gd", "res://scripts/ui/menu_bar/edit_menu_button.gd", "res://scripts/ui/menu_bar/help_menu_button.gd", "res://scripts/ui/popup_window.gd", "res://scripts/ui/viewport/basic_brush_cursor.gd", "res://scripts/ui/viewport/grid_toggle.gd", "res://scripts/ui/viewport/zoom_input.gd", "res://scripts/ui/viewport/rotation_input.gd", "res://scripts/ui/viewport/canvas_content_container.gd", "res://scripts/ui/viewport/rotation_reset.gd", "res://scripts/ui/viewport/info_widget.gd", "res://scripts/ui/viewport/canvas_grid.gd", "res://scripts/ui/viewport/flip_vertically.gd", "res://scripts/ui/viewport/canvas_chunk_grid.gd", "res://scripts/ui/viewport/channel_mode.gd", "res://scripts/ui/viewport/flip_horizontally.gd", "res://scripts/ui/viewport/zoom_reset.gd", "res://scripts/ui/viewport/viewport.gd", "res://scripts/ui/viewport/canvas_background.gd", "res://scripts/ui/viewport/viewport_overlay_container.gd", "res://scripts/ui/components/draggable_items/draggable_item.gd", "res://scripts/ui/components/draggable_items/draggable_item_carousel.gd", "res://scripts/ui/components/draggable_items/draggable_list_scroller.gd", "res://scripts/ui/components/draggable_items/draggable_item_spacer.gd", "res://scripts/ui/statistics_dialog/close_button.gd", "res://scripts/ui/statistics_dialog/copy_button.gd", "res://scripts/ui/statistics_dialog/stats_tree.gd", "res://scripts/ui/app_version_text.gd", "res://scripts/shader_manager.gd", "res://scripts/tool_manager.gd", "res://scripts/panel_manager.gd", "res://scripts/history_manager.gd", "res://scripts/canvas_manager.gd", "res://scripts/plugin_manager.gd", "res://scripts/classes/draggable_item_carousel.gd", "res://scripts/classes/project.gd", "res://scripts/config_manager.gd", "res://scripts/enums.gd", "res://scripts/utils.gd", "res://scripts/canvas_visibility.gd")
 locale/fallback="en_US"
 locale/locale_filter_mode=0
 
@@ -77,4 +86,4 @@ rendering_device/fallback_to_opengl3=false
 renderer/rendering_method="mobile"
 textures/lossless_compression/force_png=true
 anti_aliasing/quality/msaa_2d=3
-environment/defaults/default_clear_color=Color(0.29803923, 0.29803923, 0.29803923, 1)
+environment/defaults/default_clear_color=Color(0.101960786, 0.101960786, 0.101960786, 1)

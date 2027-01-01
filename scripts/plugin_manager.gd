@@ -2,6 +2,8 @@ extends Node
 
 # TODO: docs
 
+# TODO: user config integration
+
 const effects_dir = "res://plugins/_builtin/effects"
 const filetypes_dir = "res://plugins/_builtin/filetypes"
 const panels_dir = "res://plugins/_builtin/panels"

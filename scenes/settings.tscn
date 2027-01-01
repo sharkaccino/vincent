@@ -47,156 +47,155 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TreeContainer" type="MarginContainer" parent="SettingsDialogRoot" unique_id=1760206834]
+[node name="SidebarContainer" type="MarginContainer" parent="SettingsDialogRoot" unique_id=1760206834]
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
 theme_type_variation = &"SubWindowMargin"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer" unique_id=1050608387]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer" unique_id=1050608387]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 script = ExtResource("2_aisiw")
 
-[node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1044126520]
+[node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1044126520]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
-placeholder_text = "GENERIC_PLACEHOLDER_SEARCH"
+placeholder_text = "Search..."
 emoji_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 caret_blink_interval = 0.5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=2093502699]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=2093502699]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryGeneral" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=1142877430]
+[node name="CategoryGeneral" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1142877430]
 layout_mode = 2
 toggle_mode = true
 button_pressed = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_GENERAL"
+text = "General"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/GeneralSettings")
 
-[node name="CategoryDisplay" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=1157718088]
+[node name="CategoryDisplay" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=1157718088]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_DISPLAY"
+text = "Interface"
 script = ExtResource("3_6dg6e")
-metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/DisplaySettings")
+metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/InterfaceSettings")
 
-[node name="CategoryLanguage" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer" unique_id=115085801]
+[node name="CategoryLanguage" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer" unique_id=115085801]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_LANGUAGE"
+text = "Language"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/LanguageSettings")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=904051599]
+[node name="VBoxContainer2" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=904051599]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryTablet" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer2" unique_id=1495060384]
+[node name="CategoryTablet" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=1495060384]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_TABLET"
+text = "Tablet"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/TabletSettings")
 
-[node name="CategoryKeyMapping" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer2" unique_id=68903962]
+[node name="CategoryKeyMapping" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer2" unique_id=68903962]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_KEYMAPPING"
+text = "Key Mapping"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/KeyMappingSettings")
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=313589999]
+[node name="VBoxContainer3" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=313589999]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryPlugins" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer3" unique_id=1053819983]
+[node name="CategoryPlugins" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer3" unique_id=1053819983]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_PLUGINS"
+text = "Plug-ins"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/PluginSettings")
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1470757049]
+[node name="VBoxContainer4" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1470757049]
 layout_mode = 2
 theme_type_variation = &"VButtonGroup"
 
-[node name="CategoryAdvanced" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer4" unique_id=562207808]
+[node name="CategoryAdvanced" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=562207808]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_ADVANCED"
+text = "Advanced"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/AdvancedSettings")
 
-[node name="CategoryDebug" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/VBoxContainer4" unique_id=652274292]
-visible = false
+[node name="CategoryDebug" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/VBoxContainer4" unique_id=652274292]
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("2_6dg6e")
-text = "SETTINGS_CATEGORY_DEBUG"
+text = "Debug"
 script = ExtResource("3_6dg6e")
 metadata/linked_page = NodePath("../../../../SettingsScroller/SettingsContainer/DebugSettings")
 
-[node name="Spacer" type="Control" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1908371625]
+[node name="Spacer" type="Control" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1908371625]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RestartBanner" type="PanelContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=1292929645]
+[node name="RestartBanner" type="PanelContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=1292929645]
 visible = false
 layout_mode = 2
 theme_type_variation = &"InfoBox"
 script = ExtResource("4_i24gk")
 
-[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner" unique_id=1247688555]
+[node name="MarginContainer" type="MarginContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner" unique_id=1247688555]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner/MarginContainer" unique_id=338968398]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer" unique_id=338968398]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer" unique_id=346159739]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer" unique_id=346159739]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=368494920]
+[node name="TextureRect" type="TextureRect" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=368494920]
 modulate = Color(0.14999998, 0.7591667, 1, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("4_f1e71")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/TreeContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1826441923]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer/RestartBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1826441923]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "SETTINGS_RESTART_REQUIRED"
+text = "You must restart Vincent for all changes to apply."
 autowrap_mode = 3
 
-[node name="SaveButton" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=270607284]
+[node name="SaveButton" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=270607284]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 disabled = true
-text = "SETTINGS_SAVE"
+text = "Save Changes"
 
-[node name="DiscardButton" type="Button" parent="SettingsDialogRoot/TreeContainer/VBoxContainer" unique_id=691215922]
+[node name="DiscardButton" type="Button" parent="SettingsDialogRoot/SidebarContainer/VBoxContainer" unique_id=691215922]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 disabled = true
-text = "SETTINGS_DISCARD"
+text = "Discard Changes"
 
 [node name="VSeparator" type="VSeparator" parent="SettingsDialogRoot" unique_id=1278030507]
 layout_mode = 2
@@ -237,7 +236,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/Header/HBoxContainer" unique_id=668978175]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_GENERAL_PAGE_TITLE"
+text = "General Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -254,7 +253,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/HBoxContainer" unique_id=1699661378]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "SETTINGS_GENERAL_REMEMBER_OPEN_PROJECTS"
+text = "Remember previously opened projects"
 
 [node name="OptionButton" type="OptionButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings/HBoxContainer" unique_id=911783985]
 layout_mode = 2
@@ -262,7 +261,7 @@ selected = 0
 item_count = 3
 popup/item_0/text = "Always"
 popup/item_0/id = 0
-popup/item_1/text = "Only for Current Session"
+popup/item_1/text = "Only for current session"
 popup/item_1/id = 1
 popup/item_2/text = "Never"
 popup/item_2/id = 2
@@ -270,7 +269,7 @@ popup/item_2/id = 2
 [node name="CheckBox2" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionGeneralSettings" unique_id=1920733195]
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
-text = "SETTINGS_GENERAL_AUTO_OPEN_PREVIOUS_PROJECTS"
+text = "Remember previously opened projects"
 
 [node name="SectionNewImageDefaults" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=1880630756]
 layout_mode = 2
@@ -287,7 +286,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/Header/HBoxContainer" unique_id=1451079278]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_GENERAL_SECTION_NEW_IMAGE_DEFAULTS"
+text = "New Image Defaults"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -302,24 +301,28 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer" unique_id=376083882]
 layout_mode = 2
-text = "Width:"
+text = "Width"
 
 [node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer" unique_id=1008620319]
 layout_mode = 2
 editable = false
-suffix = "px"
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults" unique_id=937849645]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer2" unique_id=864268462]
 layout_mode = 2
-text = "Height:"
+text = "Height"
 
 [node name="SpinBox" type="SpinBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionNewImageDefaults/HBoxContainer2" unique_id=1873237926]
 layout_mode = 2
 editable = false
-suffix = "px"
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 0
 
 [node name="SectionAutoSave" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings" unique_id=1077564641]
 layout_mode = 2
@@ -336,7 +339,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionAutoSave/Header/HBoxContainer" unique_id=884142108]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_GENERAL_SECTION_AUTO_SAVE"
+text = "Auto-Save"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -361,7 +364,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionEditHistory/Header/HBoxContainer" unique_id=273896321]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_GENERAL_SECTION_EDIT_HISTORY"
+text = "Edit History"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -386,7 +389,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/GeneralSettings/SectionBackupRestore/Header/HBoxContainer" unique_id=1881987675]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_GENERAL_SECTION_BACKUP_RESTORE"
+text = "Backup/Restore"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -396,42 +399,43 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="DisplaySettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1738970013]
+[node name="InterfaceSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=1738970013]
 visible = false
 layout_mode = 2
 
-[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings" unique_id=494372438]
+[node name="Header" type="MarginContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings" unique_id=494372438]
 layout_mode = 2
 theme_type_variation = &"SettingsHeader"
 theme_override_constants/margin_top = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header" unique_id=937916155]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings/Header" unique_id=937916155]
 layout_mode = 2
 theme_type_variation = &"SettingsSeparatorContainer"
 alignment = 1
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header/HBoxContainer" unique_id=1338993943]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings/Header/HBoxContainer" unique_id=1338993943]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_DISPLAY_PAGE_TITLE"
+text = "Interface Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/Header/HBoxContainer" unique_id=1773427327]
+[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings/Header/HBoxContainer" unique_id=1773427327]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_type_variation = &"SettingsHeaderSeparatorRight"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings" unique_id=1121786764]
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings" unique_id=1121786764]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/HBoxContainer" unique_id=1920905105]
+[node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings/HBoxContainer" unique_id=1920905105]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "SETTINGS_DISPLAY_FONT"
+text = "Font"
 
-[node name="FontSelector" type="OptionButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DisplaySettings/HBoxContainer" unique_id=366892120]
+[node name="FontSelector" type="OptionButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/InterfaceSettings/HBoxContainer" unique_id=366892120]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 selected = 0
@@ -461,7 +465,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/HeaderLanguageSettings/HBoxContainer" unique_id=1453544012]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_LANGUAGE_PAGE_TITLE"
+text = "Language Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -474,7 +478,7 @@ theme_type_variation = &"SettingsHeaderSeparatorRight"
 [node name="LocaleFilter" type="LineEdit" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings" unique_id=312545237]
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
-placeholder_text = "SETTINGS_LANGUAGE_FILTER"
+placeholder_text = "Filter languages..."
 script = ExtResource("6_nilcw")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings" unique_id=1658298492]
@@ -526,14 +530,16 @@ mouse_filter = 2
 button_group = ExtResource("6_3gwh8")
 
 [node name="LocaleNameLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1394296336]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 text = "locale_name"
 
 [node name="CoverageLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=555030221]
+auto_translate_mode = 2
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
-text = "SETTINGS_LANGUAGE_COVERAGE"
+text = "Coverage: {percentage}%"
 
 [node name="CoverageBar" type="ProgressBar" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/LanguageSettings/ScrollContainer/HBoxContainer/LocaleList/LocaleItemTemplate/MarginContainer/HBoxContainer" unique_id=1285111742]
 modulate = Color(1, 1, 0.33999997, 1)
@@ -553,7 +559,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 theme_type_variation = &"HeaderMedium"
-text = "SETTINGS_LANGUAGE_FILTER_NO_MATCHES"
+text = "No matching languages found."
 horizontal_alignment = 1
 
 [node name="TabletSettings" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer" unique_id=674649177]
@@ -576,7 +582,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/TabletSettings/SectionTabletSettings/Header/HBoxContainer" unique_id=206214755]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_TABLET_PAGE_TITLE"
+text = "Tablet Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -606,7 +612,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/KeyMappingSettings/SectionKeyMappingSettings/Header/HBoxContainer" unique_id=978312563]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_KEYMAPPING_PAGE_TITLE"
+text = "Key Mapping Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -635,7 +641,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/Header/HBoxContainer" unique_id=776134234]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_PLUGINS_PAGE_TITLE"
+text = "Plug-in Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -674,7 +680,7 @@ stretch_mode = 2
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "SETTINGS_PLUGINS_WARNING"
+text = "WARNING: Plug-ins are made by third-party developers, and are not sponsored or endorsed by the Vincent project. This is software capable of running arbitrary code on your system, which can result in irreversible damage, or even stolen personal data. Make sure you trust the author of a plug-in before installing it."
 autowrap_mode = 3
 
 [node name="DismissWarningButton" type="TextureButton" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/WarningBanner/MarginContainer/VBoxContainer/HBoxContainer" unique_id=54398891]
@@ -691,7 +697,7 @@ layout_mode = 2
 [node name="PluginSupportToggle" type="CheckBox" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=871768757]
 layout_mode = 2
 size_flags_horizontal = 0
-text = "SETTINGS_PLUGINS_ENABLE"
+text = "Enable plug-in support"
 script = ExtResource("6_6dbjw")
 
 [node name="Spacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1913701121]
@@ -701,12 +707,12 @@ size_flags_horizontal = 3
 [node name="InstallButton" type="Button" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1630325369]
 unique_name_in_owner = true
 layout_mode = 2
-text = "SETTINGS_PLUGINS_INSTALL"
+text = "Install a Plug-in..."
 script = ExtResource("5_gis3k")
 
 [node name="FileDialog" type="FileDialog" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2/InstallButton" unique_id=438210165]
 oversampling_override = 1.0
-title = "Open File(s)"
+title = "Select Plug-in(s) to Install"
 file_mode = 1
 access = 2
 filters = PackedStringArray("*.zip;ZIP Archive", "*.pck;Godot Resource Pack")
@@ -714,31 +720,15 @@ use_native_dialog = true
 
 [node name="PluginDirectoryButton" type="Button" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer2" unique_id=1864306765]
 layout_mode = 2
-text = "SETTINGS_PLUGINS_OPEN_DIR"
+text = "Open Plug-ins Directory"
 script = ExtResource("5_es4n0")
 
-[node name="TextEdit" type="LineEdit" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=512985128]
+[node name="PluginSearchBar" type="LineEdit" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=512985128]
 visible = false
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Search plug-ins..."
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=643841030]
-visible = false
-layout_mode = 2
-
-[node name="LeftSpacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=1977387638]
-custom_minimum_size = Vector2(8, 0)
-layout_mode = 2
-
-[node name="HSeparator" type="HSeparator" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=2071633452]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="RightSpacer" type="Control" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/HBoxContainer" unique_id=1665315557]
-custom_minimum_size = Vector2(8, 0)
-layout_mode = 2
 
 [node name="PluginList" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=2071247505]
 unique_name_in_owner = true
@@ -747,6 +737,7 @@ layout_mode = 2
 script = ExtResource("4_gjs24")
 
 [node name="PluginItemTemplate" type="PanelContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/PluginList" unique_id=1171038761]
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"InnerPanel"
 script = ExtResource("7_83j8s")
@@ -861,14 +852,14 @@ title = "Plugin Settings"
 script = ExtResource("16_k00b3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings" unique_id=1092496122]
-visible = false
 layout_mode = 2
 
 [node name="UnloadedPluginsLabel" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/PluginSettings/VBoxContainer" unique_id=937483693]
 unique_name_in_owner = true
+auto_translate_mode = 2
 modulate = Color(1, 1, 1, 0.5019608)
 layout_mode = 2
-text = "+[x] unloaded plug-ins"
+text = "+%s unloaded plug-ins"
 vertical_alignment = 1
 script = ExtResource("23_gcetw")
 
@@ -892,7 +883,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/AdvancedSettings/SectionAdvancedSettings/Header/HBoxContainer" unique_id=1126260464]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_ADVANCED_PAGE_TITLE"
+text = "Advanced Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -922,7 +913,7 @@ alignment = 1
 [node name="Label" type="Label" parent="SettingsDialogRoot/SettingsScroller/SettingsContainer/DebugSettings/SectionDebugSettings/Header/HBoxContainer" unique_id=1225638275]
 layout_mode = 2
 theme_type_variation = &"HeaderLarge"
-text = "SETTINGS_DEBUG_PAGE_TITLE"
+text = "Debug Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -88,7 +88,7 @@ var viewport: ViewportMetadata
 var layers: Array[Layer]
 var active_layer_index: int = 0
 
-func _init(base_image: Image, project_name: String = tr("DEFAULT_PROJECT_NAME")):
+func _init(base_image: Image, project_name: String = tr("Untitled Project")):
 	# set id
 	id = session_ids + 1
 	session_ids += 1
@@ -109,6 +109,6 @@ func _init(base_image: Image, project_name: String = tr("DEFAULT_PROJECT_NAME"))
 	# set initial layer
 	var initial_layer = Layer.new(size)
 	initial_layer.set_image(base_image)
-	initial_layer.name = tr("DEFAULT_PROJECT_LAYER_NAME")
+	initial_layer.name = tr("Base Image")
 		
 	layers.append(initial_layer)
