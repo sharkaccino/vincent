@@ -4,19 +4,19 @@
 # res://scenes/about_dialog.tscn
 # res://scenes/popup.tscn
 # res://scenes/new_image_dialog.tscn
-# res://scenes/components/sidebar_panels/sidebar_panel.tscn
-# res://scenes/components/project_tabs/project_tab.tscn
+# res://scenes/components/sidebar_panel.tscn
+# res://scenes/components/project_tab.tscn
 # res://scenes/components/draggable_items/draggable_item_list_h_resizable.tscn
 # res://scenes/components/draggable_items/draggable_item_spacer.tscn
 # res://scenes/components/draggable_items/draggable_item_list.tscn
 # res://scenes/components/draggable_items/draggable_item_list_v_resizable.tscn
 # res://scenes/settings.tscn
 # res://scripts/state_manager.gd
-# res://scripts/popup_manager.gd
 # res://scripts/locale_coverage_tester.gd
 # res://scripts/ui/sidebar_panels/left_sidebar.gd
 # res://scripts/ui/sidebar_panels/sidebar_panel_container.gd
 # res://scripts/ui/sidebar_panels/right_sidebar.gd
+# res://scripts/ui/subwindow.gd
 # res://scripts/ui/about_dialog/toggle_license.gd
 # res://scripts/ui/about_dialog/license_container.gd
 # res://scripts/ui/settings_dialog/settings_container.gd
@@ -67,7 +67,6 @@
 # res://scripts/ui/menu_bar/effects_menu_button.gd
 # res://scripts/ui/menu_bar/edit_menu_button.gd
 # res://scripts/ui/menu_bar/help_menu_button.gd
-# res://scripts/ui/popup_window.gd
 # res://scripts/ui/viewport/basic_brush_cursor.gd
 # res://scripts/ui/viewport/grid_toggle.gd
 # res://scripts/ui/viewport/zoom_input.gd
@@ -92,16 +91,16 @@
 # res://scripts/ui/statistics_dialog/copy_button.gd
 # res://scripts/ui/statistics_dialog/stats_tree.gd
 # res://scripts/ui/app_version_text.gd
-# res://scripts/shader_manager.gd
 # res://scripts/tool_manager.gd
 # res://scripts/panel_manager.gd
+# res://scripts/window_manager.gd
 # res://scripts/history_manager.gd
+# res://scripts/api.gd
 # res://scripts/canvas_manager.gd
 # res://scripts/plugin_manager.gd
 # res://scripts/classes/draggable_item_carousel.gd
 # res://scripts/classes/project.gd
 # res://scripts/config_manager.gd
-# res://scripts/enums.gd
 # res://scripts/utils.gd
 # res://scripts/canvas_visibility.gd
 #
@@ -156,7 +155,7 @@ msgid "Save File"
 msgstr ""
 
 #: scenes/main.tscn
-msgid "Edit (asdf)"
+msgid "Edit"
 msgstr ""
 
 #: scenes/main.tscn
@@ -515,7 +514,7 @@ msgstr ""
 msgid "Create Image"
 msgstr ""
 
-#: scripts/ui/menu_bar/file_menu_button.gd:40
+#: scripts/ui/menu_bar/file_menu_button.gd:41
 msgid "No recent files found."
 msgstr ""
 

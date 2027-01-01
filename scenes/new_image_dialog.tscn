@@ -29,7 +29,6 @@ offset_right = 400.0
 offset_bottom = 227.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-metadata/resizeable = false
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=816558429]
 layout_mode = 2

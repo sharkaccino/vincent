@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://wdapo1qiurhn" path="res://plugins/_builtin/tools/eraser/scripts/softness_control.gd" id="3_memq7"]
 
 [node name="EraserSettings" type="PanelContainer" unique_id=443640056]
+custom_minimum_size = Vector2(200, 0)
 offset_right = 185.0
 offset_bottom = 169.0
 theme = ExtResource("1_e8pgi")

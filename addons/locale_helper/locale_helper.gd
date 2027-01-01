@@ -3,6 +3,8 @@ extends EditorPlugin
 
 # TODO: auto-load translation files
 
+# TODO: create variants of the OS.execute commands specifically for windows systems
+
 var fs: EditorFileSystem
 var template_path := "res://resources/strings_template.pot"
 var template_path_absolute := ProjectSettings.globalize_path(template_path)

@@ -2,24 +2,40 @@ extends Node
 
 # TODO: docs
 
-# TODO: rename this to WindowManager
-
-# TODO: update to allow popup messages within subwindows
-
 # TODO: ensure only 1 subwindow is open at a time
 
 # TODO: move opening/closing logic to this manager
 
+var subwindow_script: GDScript = preload("res://scripts/ui/subwindow.gd")
+var subwindows: Array[Window] = []
+
+enum PopupType {
+	INFO,
+	WARN,
+	ERROR
+}
+
 # TODO: generic popup message generator
-func create_popup(type: Enums.PopupType = Enums.PopupType.INFO) -> void:
+func create_popup(type: PopupType = PopupType.INFO) -> void:
 	pass
 
-# TODO: rename this to create_subwindow
-func create(scene_name: String) -> Window:
-	var template = get_tree().current_scene.get_node("%PopupWindowTemplate")
-	var new_popup = template.duplicate()
-	new_popup.set_meta("target_scene", scene_name)
-	return new_popup
+func create_subwindow(scene_name: String) -> Window:
+	var subwindow = Window.new()
+	subwindow.set_script(subwindow_script)
+	subwindow.disable_3d = true
+	subwindow.visible = false
+	subwindow.set_meta("target_scene", scene_name)
+	
+	subwindow.about_to_popup.connect(dim_main_window)
+	subwindow.visibility_changed.connect(func(): dim_check())
+	
+	subwindows.append(subwindow)
+	return subwindow
+
+func dim_check() -> void:
+	for subwindow in subwindows:
+		if (subwindow.visible): return
+	undim_main_window()
 
 func dim_main_window() -> void:
 	var tree = get_tree()

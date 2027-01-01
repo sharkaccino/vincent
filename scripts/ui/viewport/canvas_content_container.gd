@@ -3,7 +3,7 @@ extends Control
 var ci_rid
 var chunks_rendered: Array[Vector2i] = []
 
-func update_view_mode(new_value: Enums.ViewMode) -> void:
+func update_view_mode(new_value: CanvasManager.ChannelFilter) -> void:
 	# default values
 	material.set_shader_parameter("single_channel", false)
 	material.set_shader_parameter("red_enabled", true)
@@ -11,24 +11,24 @@ func update_view_mode(new_value: Enums.ViewMode) -> void:
 	material.set_shader_parameter("blue_enabled", true)
 	material.set_shader_parameter("alpha_enabled", true)
 	match (new_value):
-		Enums.ViewMode.ONLY_COLOR:
+		CanvasManager.ChannelFilter.COLOR:
 			material.set_shader_parameter("alpha_enabled", false)
-		Enums.ViewMode.RED:
+		CanvasManager.ChannelFilter.RED:
 			material.set_shader_parameter("single_channel", true)
 			material.set_shader_parameter("green_enabled", false)
 			material.set_shader_parameter("blue_enabled", false)
 			material.set_shader_parameter("alpha_enabled", false)
-		Enums.ViewMode.GREEN:
+		CanvasManager.ChannelFilter.GREEN:
 			material.set_shader_parameter("single_channel", true)
 			material.set_shader_parameter("red_enabled", false)
 			material.set_shader_parameter("blue_enabled", false)
 			material.set_shader_parameter("alpha_enabled", false)
-		Enums.ViewMode.BLUE:
+		CanvasManager.ChannelFilter.BLUE:
 			material.set_shader_parameter("single_channel", true)
 			material.set_shader_parameter("red_enabled", false)
 			material.set_shader_parameter("green_enabled", false)
 			material.set_shader_parameter("alpha_enabled", false)
-		Enums.ViewMode.ALPHA:
+		CanvasManager.ChannelFilter.ALPHA:
 			material.set_shader_parameter("single_channel", true)
 			material.set_shader_parameter("red_enabled", false)
 			material.set_shader_parameter("green_enabled", false)

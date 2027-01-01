@@ -8,7 +8,7 @@ func check_control_activation() -> void:
 	var project_opened = StateManager.active_project_id != 0
 	disabled = !project_opened
 	if (!project_opened): 
-		selected = Enums.ViewMode.ALL_CHANNELS
+		selected = CanvasManager.ChannelFilter.ALL
 		StateManager.view_mode_changed.emit(selected)
 
 func _ready() -> void:

@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cvpaakfwqtouv" path="res://scripts/ui/menu_bar/help_menu_button.gd" id="4_tefeu"]
 [ext_resource type="Script" uid="uid://duaiqk3luk2rp" path="res://scripts/ui/menu_bar/open_file_dialog.gd" id="4_tipki"]
 [ext_resource type="Script" uid="uid://6u3md3u260ov" path="res://scripts/ui/menu_bar/menu_bar.gd" id="4_vxglm"]
-[ext_resource type="Script" uid="uid://bn7a4d1in5nmi" path="res://scripts/ui/popup_window.gd" id="5_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://c7hpyc6jjllem" path="res://resources/icons/folder-open.svg" id="5_jscy8"]
 [ext_resource type="Script" uid="uid://ctbulxiamq28j" path="res://scripts/ui/viewport/viewport.gd" id="5_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://be2icase8uahf" path="res://resources/icons/photo-plus.svg" id="5_yq6so"]
@@ -112,14 +111,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0wfyh")
-
-[node name="PopupWindowTemplate" type="Window" parent="." unique_id=444904668]
-unique_name_in_owner = true
-disable_3d = true
-visible = false
-unresizable = true
-script = ExtResource("5_dp3eg")
-metadata/target_scene = ""
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=388876757]
 layout_mode = 2
@@ -277,20 +268,26 @@ script = ExtResource("4_tefeu")
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/TopBar/MainToolBar" unique_id=1673116548]
 layout_mode = 2
 
-[node name="FavoritesBar" type="HBoxContainer" parent="VBoxContainer/TopBar/MainToolBar" unique_id=1341943452]
+[node name="FavoritesBar" type="MarginContainer" parent="VBoxContainer/TopBar/MainToolBar" unique_id=714147551]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="VBoxContainer/TopBar/MainToolBar/FavoritesBar" unique_id=753358605]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/MainToolBar/FavoritesBar" unique_id=1628048490]
 auto_translate_mode = 2
 visible = false
-custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
-text = "dev notes:
-zoom in/out with scroll wheel, pan with middle mouse
 
-WARNING: there may be a memory leak issue on Windows systems, see codeberg issue #13 for details."
-autowrap_mode = 3
+[node name="Button" type="Button" parent="VBoxContainer/TopBar/MainToolBar/FavoritesBar/HBoxContainer" unique_id=134298262]
+layout_mode = 2
+text = "info popup"
+
+[node name="Button2" type="Button" parent="VBoxContainer/TopBar/MainToolBar/FavoritesBar/HBoxContainer" unique_id=1117578194]
+layout_mode = 2
+text = "warn popup"
+
+[node name="Button3" type="Button" parent="VBoxContainer/TopBar/MainToolBar/FavoritesBar/HBoxContainer" unique_id=995685743]
+layout_mode = 2
+text = "error popup"
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/TopBar" unique_id=1697183111]
 layout_mode = 2

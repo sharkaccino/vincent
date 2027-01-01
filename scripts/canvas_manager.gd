@@ -13,6 +13,42 @@ var compiler_wg_size = 32
 var shader_size = 32
 var rd_groups = ceili(float(VincentProject.chunk_size) / shader_size)
 
+enum ChannelFilter {
+	ALL,
+	COLOR,
+	RED,
+	GREEN,
+	BLUE,
+	ALPHA
+}
+
+enum BlendMode {
+	NORMAL,
+	ADD,
+	SUBTRACT,
+	MULTIPLY,
+	DIVIDE,
+	SCREEN,
+	OVERLAY,
+	DARKEN,
+	LIGHTEN,
+	COLOR_DODGE,
+	COLOR_BURN,
+	HARD_LIGHT,
+	SOFT_LIGHT,
+	DIFFERENCE,
+	EXCLUSION,
+	HUE,
+	SATURATION,
+	COLOR,
+	LUMINOSITY,
+	HSV_HUE,
+	HSV_SATURATION,
+	HSV_COLOR,
+	VALUE,
+	NO_BLEND
+}
+
 # blend normal shader
 const shader_file_blend_normal: RDShaderFile = preload("res://resources/shaders/blend_normal.glsl")
 var shader_normal := rd.shader_create_from_spirv(shader_file_blend_normal.get_spirv())
@@ -325,7 +361,7 @@ func get_workspace_chunk(x: int, y: int) -> RID:
 	workspace_chunks.append(ws_chunk)
 	return ws_chunk.rid
 
-func draw_ws_chunk(x: int, y: int, blend: Enums.BlendMode) -> void:
+func draw_ws_chunk(x: int, y: int, blend: BlendMode) -> void:
 	var ws_chunk: WorkspaceChunk = null
 	for find_chunk in workspace_chunks:
 		if (find_chunk.x == x && find_chunk.y == y):
@@ -363,95 +399,95 @@ func draw_ws_chunk(x: int, y: int, blend: Enums.BlendMode) -> void:
 	var target_shader: RID
 	var target_shader_pipeline: RID
 	
-	if (blend == Enums.BlendMode.NORMAL):
+	if (blend == BlendMode.NORMAL):
 		target_shader = shader_normal
 		target_shader_pipeline = pipeline_shader_normal
 	
-	if (blend == Enums.BlendMode.ADD):
+	if (blend == BlendMode.ADD):
 		target_shader = shader_add
 		target_shader_pipeline = pipeline_shader_add
 	
-	if (blend == Enums.BlendMode.SUBTRACT):
+	if (blend == BlendMode.SUBTRACT):
 		target_shader = shader_subtract
 		target_shader_pipeline = pipeline_shader_subtract
 	
-	if (blend == Enums.BlendMode.MULTIPLY):
+	if (blend == BlendMode.MULTIPLY):
 		target_shader = shader_multiply
 		target_shader_pipeline = pipeline_shader_multiply
 	
-	if (blend == Enums.BlendMode.DIVIDE):
+	if (blend == BlendMode.DIVIDE):
 		target_shader = shader_divide
 		target_shader_pipeline = pipeline_shader_divide
 	
-	if (blend == Enums.BlendMode.SCREEN):
+	if (blend == BlendMode.SCREEN):
 		target_shader = shader_screen
 		target_shader_pipeline = pipeline_shader_screen
 	
-	if (blend == Enums.BlendMode.OVERLAY):
+	if (blend == BlendMode.OVERLAY):
 		target_shader = shader_overlay
 		target_shader_pipeline = pipeline_shader_overlay
 	
-	if (blend == Enums.BlendMode.DARKEN):
+	if (blend == BlendMode.DARKEN):
 		target_shader = shader_darken
 		target_shader_pipeline = pipeline_shader_darken
 	
-	if (blend == Enums.BlendMode.LIGHTEN):
+	if (blend == BlendMode.LIGHTEN):
 		target_shader = shader_lighten
 		target_shader_pipeline = pipeline_shader_lighten
 	
-	if (blend == Enums.BlendMode.COLOR_DODGE):
+	if (blend == BlendMode.COLOR_DODGE):
 		target_shader = shader_color_dodge
 		target_shader_pipeline = pipeline_shader_color_dodge
 	
-	if (blend == Enums.BlendMode.COLOR_BURN):
+	if (blend == BlendMode.COLOR_BURN):
 		target_shader = shader_color_burn
 		target_shader_pipeline = pipeline_shader_color_burn
 	
-	if (blend == Enums.BlendMode.HARD_LIGHT):
+	if (blend == BlendMode.HARD_LIGHT):
 		target_shader = shader_hard_light
 		target_shader_pipeline = pipeline_shader_hard_light
 	
-	if (blend == Enums.BlendMode.SOFT_LIGHT):
+	if (blend == BlendMode.SOFT_LIGHT):
 		target_shader = shader_soft_light
 		target_shader_pipeline = pipeline_shader_soft_light
 	
-	if (blend == Enums.BlendMode.DIFFERENCE):
+	if (blend == BlendMode.DIFFERENCE):
 		target_shader = shader_difference
 		target_shader_pipeline = pipeline_shader_difference
 	
-	if (blend == Enums.BlendMode.EXCLUSION):
+	if (blend == BlendMode.EXCLUSION):
 		target_shader = shader_exclusion
 		target_shader_pipeline = pipeline_shader_exclusion
 	
-	if (blend == Enums.BlendMode.HUE):
+	if (blend == BlendMode.HUE):
 		target_shader = shader_hue
 		target_shader_pipeline = pipeline_shader_hue
 		
-	if (blend == Enums.BlendMode.SATURATION):
+	if (blend == BlendMode.SATURATION):
 		target_shader = shader_saturation
 		target_shader_pipeline = pipeline_shader_saturation
 	
-	if (blend == Enums.BlendMode.COLOR):
+	if (blend == BlendMode.COLOR):
 		target_shader = shader_color
 		target_shader_pipeline = pipeline_shader_color
 	
-	if (blend == Enums.BlendMode.LUMINOSITY):
+	if (blend == BlendMode.LUMINOSITY):
 		target_shader = shader_luminosity
 		target_shader_pipeline = pipeline_shader_luminosity
 	
-	if (blend == Enums.BlendMode.HSV_HUE):
+	if (blend == BlendMode.HSV_HUE):
 		target_shader = shader_hsv_hue
 		target_shader_pipeline = pipeline_shader_hsv_hue
 	
-	if (blend == Enums.BlendMode.HSV_SATURATION):
+	if (blend == BlendMode.HSV_SATURATION):
 		target_shader = shader_hsv_saturation
 		target_shader_pipeline = pipeline_shader_hsv_saturation
 	
-	if (blend == Enums.BlendMode.HSV_COLOR):
+	if (blend == BlendMode.HSV_COLOR):
 		target_shader = shader_hsv_color
 		target_shader_pipeline = pipeline_shader_hsv_color
 	
-	if (blend == Enums.BlendMode.VALUE):
+	if (blend == BlendMode.VALUE):
 		target_shader = shader_value
 		target_shader_pipeline = pipeline_shader_value
 	

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://diejfapixv12l" path="res://plugins/_builtin/tools/pencil/scripts/pencil.gd" id="2_jxnny"]
 
 [node name="PencilSettings" type="PanelContainer" unique_id=443640056]
+custom_minimum_size = Vector2(200, 0)
 offset_right = 185.0
 offset_bottom = 169.0
 theme = ExtResource("1_eetky")

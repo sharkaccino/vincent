@@ -10,7 +10,7 @@ func _ready() -> void:
 	var popup = get_popup()
 	popup.id_pressed.connect(_on_id_pressed)
 	
-	about_window = PopupManager.create("res://scenes/about_dialog.tscn")
+	about_window = WindowManager.create_subwindow("res://scenes/about_dialog.tscn")
 	about_window.name = "AboutDialog"
 	about_window.title = tr("About")
 	add_child(about_window)

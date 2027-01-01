@@ -40,7 +40,6 @@ offset_right = 800.0
 offset_bottom = 600.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-metadata/resizeable = true
 
 [node name="SettingsDialogRoot" type="HBoxContainer" parent="." unique_id=355834159]
 unique_name_in_owner = true
@@ -65,6 +64,7 @@ theme_override_constants/separation = 8
 script = ExtResource("2_aisiw")
 
 [node name="SearchBar" type="LineEdit" parent="SettingsDialogRoot/ScrollContainer/SidebarContainer/VBoxContainer" unique_id=1044126520]
+modulate = Color(1, 1, 1, 0.5019608)
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 placeholder_text = "Search..."

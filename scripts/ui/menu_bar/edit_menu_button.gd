@@ -9,7 +9,7 @@ func _on_id_pressed(id) -> void:
 func _ready() -> void:
 	var popup = get_popup()
 	
-	settings_window = PopupManager.create("res://scenes/settings.tscn")
+	settings_window = WindowManager.create_subwindow("res://scenes/settings.tscn")
 	settings_window.name = "SettingsDialog"
 	settings_window.title = tr("Settings")
 	add_child(settings_window)

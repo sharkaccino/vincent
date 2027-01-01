@@ -4,107 +4,107 @@ extends OptionButton
 var items = [
 	{
 		title = "Normal",
-		id = Enums.BlendMode.NORMAL
+		id = CanvasManager.BlendMode.NORMAL
 	},
 	{
 		title = "Add",
-		id = Enums.BlendMode.ADD
+		id = CanvasManager.BlendMode.ADD
 	},
 	{
 		title = "Subtract",
-		id = Enums.BlendMode.SUBTRACT
+		id = CanvasManager.BlendMode.SUBTRACT
 	},
 	{
 		title = "Multiply",
-		id = Enums.BlendMode.MULTIPLY
+		id = CanvasManager.BlendMode.MULTIPLY
 	},
 	{
 		title = "Divide",
-		id = Enums.BlendMode.DIVIDE
+		id = CanvasManager.BlendMode.DIVIDE
 	},
 	{
 		title = "---"
 	},
 	{
 		title = "Screen",
-		id = Enums.BlendMode.SCREEN
+		id = CanvasManager.BlendMode.SCREEN
 	},
 	{
 		title = "Overlay",
-		id = Enums.BlendMode.OVERLAY
+		id = CanvasManager.BlendMode.OVERLAY
 	},
 	{
 		title = "Darken",
-		id = Enums.BlendMode.DARKEN
+		id = CanvasManager.BlendMode.DARKEN
 	},
 	{
 		title = "Lighten",
-		id = Enums.BlendMode.LIGHTEN
+		id = CanvasManager.BlendMode.LIGHTEN
 	},
 	{
 		title = "---"
 	},
 	{
 		title = "Color Dodge",
-		id = Enums.BlendMode.COLOR_DODGE
+		id = CanvasManager.BlendMode.COLOR_DODGE
 	},
 	{
 		title = "Color Burn",
-		id = Enums.BlendMode.COLOR_BURN
+		id = CanvasManager.BlendMode.COLOR_BURN
 	},
 	{
 		title = "Hard Light",
-		id = Enums.BlendMode.HARD_LIGHT
+		id = CanvasManager.BlendMode.HARD_LIGHT
 	},
 	{
 		title = "Soft Light",
-		id = Enums.BlendMode.SOFT_LIGHT
+		id = CanvasManager.BlendMode.SOFT_LIGHT
 	},
 	{
 		title = "---"
 	},
 	{
 		title = "Difference",
-		id = Enums.BlendMode.DIFFERENCE
+		id = CanvasManager.BlendMode.DIFFERENCE
 	},
 	{
 		title = "Exclusion",
-		id = Enums.BlendMode.EXCLUSION
+		id = CanvasManager.BlendMode.EXCLUSION
 	},
 	{
 		title = "---"
 	},
 	{
 		title = "Hue",
-		id = Enums.BlendMode.HUE
+		id = CanvasManager.BlendMode.HUE
 	},
 	{
 		title = "Saturation",
-		id = Enums.BlendMode.SATURATION
+		id = CanvasManager.BlendMode.SATURATION
 	},
 	{
 		title = "Color",
-		id = Enums.BlendMode.COLOR
+		id = CanvasManager.BlendMode.COLOR
 	},
 	{
 		title = "Luminosity",
-		id = Enums.BlendMode.LUMINOSITY
+		id = CanvasManager.BlendMode.LUMINOSITY
 	},
 	{
 		title = "HSV Hue",
-		id = Enums.BlendMode.HSV_HUE
+		id = CanvasManager.BlendMode.HSV_HUE
 	},
 	{
 		title = "HSV Saturation",
-		id = Enums.BlendMode.HSV_SATURATION
+		id = CanvasManager.BlendMode.HSV_SATURATION
 	},
 	{
 		title = "HSV Color",
-		id = Enums.BlendMode.HSV_COLOR
+		id = CanvasManager.BlendMode.HSV_COLOR
 	},
 	{
 		title = "HSV Value",
-		id = Enums.BlendMode.VALUE
+		id = CanvasManager.BlendMode.VALUE
 	}
 ]
 
