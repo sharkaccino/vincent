@@ -2,24 +2,6 @@ extends Node
 
 # TODO: docs
 
-enum ToolType {
-	CURSOR,
-	TRANSFORM,
-	PAINTBRUSH,
-	PENCIL,
-	ERASER,
-	EYEDROPPER,
-	PAINTBUCKET,
-	RECTANGLE_SELECT,
-	BRUSH_SELECT,
-	LASSO_SELECT,
-	MAGIC_WAND,
-	PAN,
-	ZOOM,
-	TEXT,
-	SHAPES
-}
-
 enum PopupType {
 	INFO,
 	WARN,
